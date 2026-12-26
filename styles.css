@@ -692,12 +692,37 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .photo-slot-wide{ aspect-ratio:16/9; }
 .crop-detail .photo-slot{ flex:none; margin-bottom:var(--sp-1); }
 .timeline + .photo-slot{ margin-top:var(--sp-4); }
+/* 실사 사진이 들어간 슬롯 */
+.photo-slot-filled{
+  padding:0; border:1px solid var(--line); border-style:solid; background:var(--fill);
+}
+.photo-slot-filled::before{ display:none; }
+.photo-slot-filled img{ display:block; width:100%; height:100%; object-fit:cover; }
+.photo-slot-43{ aspect-ratio:4/3; }
+.photo-slot-sm{ aspect-ratio:16/9; max-width:360px; margin-bottom:0; }
+.photo-slot[data-slot="crop-grape"] img{ object-position:50% 46%; }
+.photo-slot[data-slot="crop-lettuce"] img{ object-position:50% 52%; }
+.photo-slot[data-slot="crop-melon"] img{ object-position:50% 58%; }
+.photo-slot[data-slot="crop-fig-prep"] img{ object-position:50% 45%; }
+.photo-slot[data-slot="story-hands"] img{ object-position:50% 50%; }
+.photo-slot[data-slot="home-hero"] img{ object-position:50% 50%; }
+.photo-section-photo{ max-width:560px; margin-top:var(--sp-5); }
+.photo-section-photo + .grid{ margin-top:var(--sp-4); }
+/* 양상추(실사) + 봄 양배추(빈 슬롯) 2장 배열 */
+.photo-pair{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.photo-pair .photo-slot{ aspect-ratio:4/3; padding:12px; margin:0; }
+.photo-pair .photo-slot-icon{ display:none; }
+.photo-pair .photo-slot-name{ font-size:var(--fs-3); }
+@media (min-width:560px){ .photo-pair{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; } }
 @media (min-width:720px){
   .photo-slot{ padding:var(--sp-4); gap:8px; }
   .photo-slot-icon{ width:44px; height:44px; }
   .photo-slot-hero{ aspect-ratio:21/9; margin-top:var(--sp-7); }
   .photo-slot-wide{ aspect-ratio:21/9; }
 }
+/* 실사 사진 슬롯은 프레임 패딩 없이 사진이 꽉 차게 (미디어쿼리 뒤에 둬야 우선함) */
+.photo-slot.photo-slot-filled,
+.photo-pair .photo-slot.photo-slot-filled{ padding:0; }
 
 /* ==========================================================================
    무농약 인증 정보 — story.html 인증 카드 · 홈 인증 밴드
