@@ -52,6 +52,11 @@
   --note-ink:#6A5324;
   --note-line:#C9B27C;
 
+  /* 사진 슬롯(사진 자리) — 점선 프레임 */
+  --slot-bg:#F5F2E9;
+  --slot-line:#C9C2B0;
+  --slot-mat:#E4DFD1;
+
   /* ② 폰트 — 헤딩은 명조(serif), 본문은 산세리프 */
   --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
                "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
@@ -89,6 +94,7 @@
     --fig-accent:#C98A9C;   --fig-ink:#EDC0CD;   --fig-soft:#2F1F25;
     --neutral-ink:#C3BFB2;  --neutral-soft:#262922;
     --note-bg:#2A2518; --note-ink:#E8D49C; --note-line:#6B5C3A;
+    --slot-bg:#1D1F19; --slot-line:#4A5044; --slot-mat:#2C3027;
   }
 }
 
@@ -650,3 +656,72 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 
 /* 4열 카드(작목·원칙)는 폭이 좁아 패딩을 한 단계 낮춤 */
 .grid-4 .card{ padding:var(--sp-4); }
+
+/* ==========================================================================
+   사진 슬롯 — 빈칸 + 필요 사진 안내 (원본 사진이 오면 <figure> 안을 <img>로 교체)
+   ========================================================================== */
+.photo-slot{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:6px; width:100%; margin:0; padding:var(--sp-3); overflow:hidden;
+  aspect-ratio:16/10;
+  background:var(--slot-bg);
+  border:1.5px dashed var(--slot-line);
+  border-radius:var(--r-card);
+}
+.photo-slot::before{
+  content:""; position:absolute; inset:8px; border:1px solid var(--slot-mat); border-radius:1px;
+  pointer-events:none;
+}
+.photo-slot-icon{ width:32px; height:32px; flex:none; color:var(--slot-line); }
+.photo-slot-cap{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:4px;
+  text-align:center; max-width:100%;
+}
+.photo-slot-tag{
+  display:inline-flex; align-items:center; min-height:22px; padding:1px 10px;
+  border:1px solid var(--slot-line); border-radius:var(--r-pill);
+  background:var(--bg); color:var(--quiet);
+  font-size:12px; font-weight:700; letter-spacing:.04em; line-height:1.4;
+}
+.photo-slot-name{
+  font-family:var(--font-serif); font-size:var(--fs-4); font-weight:700;
+  letter-spacing:-.01em; line-height:1.35; color:var(--text); text-wrap:balance;
+}
+.photo-slot-need{ font-size:var(--fs-1); color:var(--quiet); line-height:1.6; }
+.photo-slot-hero{ aspect-ratio:16/9; margin-top:var(--sp-5); }
+.photo-slot-wide{ aspect-ratio:16/9; }
+.crop-detail .photo-slot{ flex:none; margin-bottom:var(--sp-1); }
+.timeline + .photo-slot{ margin-top:var(--sp-4); }
+@media (min-width:720px){
+  .photo-slot{ padding:var(--sp-4); gap:8px; }
+  .photo-slot-icon{ width:44px; height:44px; }
+  .photo-slot-hero{ aspect-ratio:21/9; margin-top:var(--sp-7); }
+  .photo-slot-wide{ aspect-ratio:21/9; }
+}
+
+/* ==========================================================================
+   무농약 인증 정보 — story.html 인증 카드 · 홈 인증 밴드
+   ========================================================================== */
+.cert-list{ display:grid; margin-top:var(--sp-2); border-top:1px solid var(--line); }
+.cert-list > div{
+  display:grid; grid-template-columns:72px minmax(0,1fr); gap:var(--sp-3);
+  padding-block:10px; border-bottom:1px solid var(--line);
+}
+.cert-list dt{ font-size:var(--fs-1); font-weight:700; color:var(--quiet); padding-top:3px; }
+.cert-list dd{ font-size:var(--fs-2); line-height:1.7; color:var(--text); }
+.cert-list dd b{ font-weight:700; }
+.cert-sub{ display:block; font-size:var(--fs-1); color:var(--quiet); line-height:1.6; }
+.cert-band{
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:var(--sp-2) var(--sp-4);
+  margin-top:var(--sp-4); padding:var(--sp-4);
+  background:var(--fill); border-left:3px solid var(--salad-accent); border-radius:var(--r-card);
+}
+.cert-band-main{ display:grid; gap:2px; min-width:0; }
+.cert-band-title{
+  font-family:var(--font-serif); font-size:var(--fs-4); font-weight:700;
+  letter-spacing:-.01em; line-height:1.35; color:var(--text);
+}
+.cert-band-meta{ font-size:var(--fs-2); color:var(--quiet); line-height:1.65; }
+.cert-band .card-link{ margin-top:0; }
+@media (min-width:720px){ .cert-band{ padding:var(--sp-5); } }
