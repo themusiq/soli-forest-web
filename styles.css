@@ -81,9 +81,12 @@
   --wrap:1040px;
 }
 
-/* 다크 모드 — 차분한 먹색 + 짙은 밤 톤. 변수 이름만 다시 정의 */
+/* 다크 모드 — 차분한 먹색 + 짙은 밤 톤. 변수 이름만 다시 정의
+   같은 변수 세트를 두 셀렉터에 그대로 적용합니다(값을 바꿀 때는 둘 다 함께)
+   ① OS가 다크이고 사용자가 '라이트'를 고르지 않았을 때의 자동 모드
+   ② 사용자가 헤더 버튼으로 직접 '다크'를 골랐을 때(:root[data-theme="dark"]) */
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme="light"]){
     color-scheme: dark;
     --bg:#12130F; --card:#1A1C17; --fill:#23261F; --line:#363A31;
     --text:#EFEBE1; --quiet:#C3BFB2; --faint:#A7A396;
@@ -96,6 +99,19 @@
     --note-bg:#2A2518; --note-ink:#E8D49C; --note-line:#6B5C3A;
     --slot-bg:#1D1F19; --slot-line:#4A5044; --slot-mat:#2C3027;
   }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#12130F; --card:#1A1C17; --fill:#23261F; --line:#363A31;
+  --text:#EFEBE1; --quiet:#C3BFB2; --faint:#A7A396;
+  --cta-bg:#E8E1CE; --cta-text:#1A1C17; --cta-bg-hover:#F4EEDD; --focus:#E8E1CE;
+  --salad-accent:#8FB998; --salad-ink:#C3E0C5; --salad-soft:#1E2A1E;
+  --melon-accent:#D98B80; --melon-ink:#F3C4BD; --melon-soft:#32201D;
+  --grape-accent:#B798CC; --grape-ink:#DCC7EA; --grape-soft:#2A2232;
+  --fig-accent:#C98A9C;   --fig-ink:#EDC0CD;   --fig-soft:#2F1F25;
+  --neutral-ink:#C3BFB2;  --neutral-soft:#262922;
+  --note-bg:#2A2518; --note-ink:#E8D49C; --note-line:#6B5C3A;
+  --slot-bg:#1D1F19; --slot-line:#4A5044; --slot-mat:#2C3027;
 }
 
 /* ==========================================================================
@@ -175,6 +191,39 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   .site-nav a{ padding:0 12px; font-size:var(--fs-2); }
   .site-nav .full{ display:inline; }
   .site-nav .short{ display:none; }
+  .theme-toggle{ margin-left:-12px; }
+}
+/* 720~767px: 테마 버튼까지 한 줄에 들어가도록 메뉴 좌우 여백만 살짝 줄임 */
+@media (min-width:720px) and (max-width:767.98px){
+  .site-nav{ gap:4px; }
+  .site-nav a{ padding:0 8px; }
+}
+
+/* 테마 전환 버튼 — 헤더 우측 끝, 조용한 44×44 아이콘 버튼.
+   아이콘은 '누르면 바뀔 테마'를 가리킨다: 라이트면 달(다크로), 다크면 해(라이트로). */
+.theme-toggle{
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:44px; height:44px; padding:0; border:1px solid var(--line); border-radius:var(--r-btn);
+  background:transparent; color:var(--quiet); cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.theme-toggle:hover{ color:var(--text); border-color:var(--text); background:var(--fill); }
+.theme-toggle svg{
+  width:18px; height:18px; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+}
+.theme-toggle .icon-sun{ display:none; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun{ display:block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon{ display:none; }
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun{ display:block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon{ display:none; }
+@media (max-width:719.98px){
+  .brand{ margin-right:auto; }
+  .theme-toggle{ order:2; }
+  .site-nav{ order:3; }
 }
 
 /* ==========================================================================

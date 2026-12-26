@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>농장 이야기 — 15년 포도밭에서 무농약으로 | 솔이숲농장</title>
 <meta name="description" content="15년 관행농 포도밭을 이어받아 2026년부터 무농약으로 전환한 솔이숲농장의 이야기와 무농약농산물(유기전환중) 인증 정보.">
-<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12130F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)" data-theme-color="light">
+<meta name="theme-color" content="#12130F" media="(prefers-color-scheme: dark)" data-theme-color="dark">
+<script>try{var t=localStorage.getItem('soli_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="canonical" href="https://soli-forest-web.vercel.app/story.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -34,6 +35,7 @@
     <nav class="site-nav" aria-label="주 메뉴">
       <a href="index.html" aria-label="홈"><span class="full">홈</span><span class="short" aria-hidden="true">홈</span></a><a href="story.html" aria-label="농장 이야기" aria-current="page"><span class="full">농장 이야기</span><span class="short" aria-hidden="true">이야기</span></a><a href="crops.html" aria-label="작목·시즌"><span class="full">작목·시즌</span><span class="short" aria-hidden="true">작목·시즌</span></a><a href="faq.html" aria-label="자주 묻는 질문"><span class="full">자주 묻는 질문</span><span class="short" aria-hidden="true">질문</span></a><a href="order.html" aria-label="구매·예약"><span class="full">구매·예약</span><span class="short" aria-hidden="true">구매</span></a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="화면 테마 전환"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8Z"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
   </div>
 </header>
 <main id="main">
@@ -130,5 +132,29 @@
     <p class="copy">© 2026 솔이숲농장</p>
   </div>
 </footer>
+<script>
+(function(){
+  var KEY='soli_theme', root=document.documentElement;
+  var btn=document.querySelector('.theme-toggle');
+  var metas=document.querySelectorAll('meta[name="theme-color"][data-theme-color]');
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function syncMeta(theme){
+    for(var i=0;i<metas.length;i++){
+      var on=metas[i].getAttribute('data-theme-color')===theme;
+      metas[i].setAttribute('media', on ? 'all' : 'not all');
+    }
+  }
+  function apply(theme){ root.dataset.theme=theme; syncMeta(theme); }
+  var saved=null;
+  try{ saved=localStorage.getItem(KEY); }catch(e){}
+  if(saved==='light'||saved==='dark'){ apply(saved); }
+  if(btn){ btn.addEventListener('click', function(){
+    var now=root.dataset.theme || (mq.matches ? 'dark' : 'light');
+    var next=now==='dark' ? 'light' : 'dark';
+    try{ localStorage.setItem(KEY, next); }catch(e){}
+    apply(next);
+  }); }
+})();
+</script>
 </body>
 </html>
