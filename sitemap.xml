@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 도메인 자리표시: https://soliforest.kr/ — 실제 도메인 확정 시 build_site.py의 SITE_URL을 바꿔 다시 생성하면 이 파일의 URL과 canonical·og:url·JSON-LD가 한 번에 치환됩니다. -->
+<!-- 실제 도메인 확정 시 status.json의 site_url을 바꿔 다시 생성하면 이 파일의 URL과 canonical·og:url·JSON-LD가 한 번에 치환됩니다. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://soliforest.kr/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://soli-forest-web.vercel.app/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://soliforest.kr/story.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://soli-forest-web.vercel.app/story.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://soliforest.kr/crops.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://soli-forest-web.vercel.app/crops.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://soliforest.kr/faq.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://soli-forest-web.vercel.app/faq.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://soliforest.kr/order.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://soli-forest-web.vercel.app/order.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

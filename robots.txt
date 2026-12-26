@@ -1,6 +1,19 @@
-# 솔이숲농장 공식 웹사이트 v1 — robots.txt
-# 도메인 자리표시: https://soliforest.kr/ (실제 도메인 확정 시 build_site.py의 SITE_URL만 교체)
+# 솔이숲농장 공식 웹사이트 — robots.txt
+# 실제 도메인 확정 시 status.json의 "site_url"만 교체
 User-agent: *
 Allow: /
 
-Sitemap: https://soliforest.kr/sitemap.xml
+# AI 검색·크롤러 명시 허용
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://soli-forest-web.vercel.app/sitemap.xml

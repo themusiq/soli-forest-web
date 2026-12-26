@@ -1,0 +1,29 @@
+# 솔이숲농장 (Soli Forest Farm)
+
+> 충남 부여군에서 가족이 직접 짓는 제철 채소·포도 농장. 농약·제초제·화학비료 없이 재배해 제철에만 수확하고 직거래합니다.
+
+기준일: 2026-12-27 · 도메인: https://soli-forest-web.vercel.app
+
+## 현재 상태
+- 비수기 · 스마트스토어 상품 모두 품절
+- 겨울 양상추와 샐러드 채소 출하가 끝나 비수기입니다. 다음 출하는 2027년 5월 봄 양배추입니다.
+- 재배: 무농약 전환 2년차 준비 중 (2027년 시즌)
+- 배송비: 박스당 4,500원 (여러 박스 합배송 가능)
+
+## 작물과 수확 시기
+- 샐러드 채소(양상추 · 양배추): 양상추 11월 중순~12월 초 · 양배추 5월 · 현재 상태 시즌 종료 · 품절
+- 캠벨 포도: 7월 말 ~ 9월 초 · 현재 상태 시즌 종료 · 품절
+- 애플수박: 7~8월 · 현재 상태 시즌 종료 · 품절
+- 무화과: 첫 출하 시기 미정 · 현재 상태 신규 준비 중
+
+## 핵심 페이지
+- 홈: https://soli-forest-web.vercel.app/
+- 농장 이야기: https://soli-forest-web.vercel.app/story.html
+- 작목·시즌: https://soli-forest-web.vercel.app/crops.html
+- 자주 묻는 질문: https://soli-forest-web.vercel.app/faq.html
+- 구매·예약: https://soli-forest-web.vercel.app/order.html
+
+## 채널
+- 네이버 스마트스토어: https://m.smartstore.naver.com/soli_forest
+- 스레드: https://www.threads.com/@soli_forest
+- 문의: 스레드 DM(@soli_forest) 또는 네이버 스마트스토어 문의

@@ -52,10 +52,6 @@
   --note-ink:#6A5324;
   --note-line:#C9B27C;
 
-  /* 로고 */
-  --logo-leaf:#5E8767;
-  --logo-grape:#7C5A8F;
-
   /* ② 폰트 — 헤딩은 명조(serif), 본문은 산세리프 */
   --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
                "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
@@ -93,7 +89,6 @@
     --fig-accent:#C98A9C;   --fig-ink:#EDC0CD;   --fig-soft:#2F1F25;
     --neutral-ink:#C3BFB2;  --neutral-soft:#262922;
     --note-bg:#2A2518; --note-ink:#E8D49C; --note-line:#6B5C3A;
-    --logo-leaf:#8FB998; --logo-grape:#B798CC;
   }
 }
 
@@ -146,7 +141,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   display:inline-flex; align-items:center; gap:10px; min-height:44px;
   text-decoration:none; color:var(--text);
 }
-.brand-mark{ width:32px; height:32px; flex:none; }
+.brand-mark{ width:32px; height:32px; flex:none; color:var(--text); }
 .brand-name{
   font-family:var(--font-serif); font-size:20px; font-weight:700; letter-spacing:.04em;
 }
@@ -174,6 +169,31 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   .site-nav a{ padding:0 12px; font-size:var(--fs-2); }
   .site-nav .full{ display:inline; }
   .site-nav .short{ display:none; }
+}
+
+/* ==========================================================================
+   홈 상단 현재 상태 바 (status.json에서 생성)
+   ========================================================================== */
+.status-bar{ background:var(--fill); border-bottom:1px solid var(--line); }
+.status-bar-inner{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:0 var(--sp-4); padding-block:6px;
+}
+.status-bar-main{
+  display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px;
+  font-size:var(--fs-1); line-height:1.55; color:var(--text);
+}
+.status-bar-main b{ font-weight:800; }
+.status-bar-main .status-note{ color:var(--quiet); }
+.status-dot{
+  width:8px; height:8px; flex:none; border-radius:50%;
+  background:var(--fig-accent);
+}
+.status-bar-links{ display:flex; flex-wrap:wrap; gap:0 var(--sp-3); }
+.status-bar-links a{
+  display:inline-flex; align-items:center; gap:4px; min-height:44px;
+  font-size:var(--fs-1); font-weight:700; color:var(--text);
+  text-decoration:underline; text-underline-offset:4px;
 }
 
 /* ==========================================================================
@@ -326,6 +346,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .note-card h2{ font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.35; }
 .note-card p{ color:var(--quiet); font-size:var(--fs-3); max-width:64ch; }
 .note-card .actions{ margin-top:var(--sp-4); }
+.status-sub{
+  margin-top:var(--sp-5); font-family:var(--font-serif); font-size:var(--fs-3);
+  font-weight:700; letter-spacing:.01em; color:var(--text);
+}
+.status-history{ list-style:none; padding:0; margin-top:var(--sp-2); border-top:1px solid var(--line); }
+.status-history li{
+  display:grid; grid-template-columns:74px minmax(0,1fr); gap:2px 12px;
+  padding-block:10px; border-bottom:1px solid var(--line);
+  font-size:var(--fs-2); line-height:1.55;
+}
+.h-date{ font-size:var(--fs-1); font-weight:700; color:var(--quiet); padding-top:3px; letter-spacing:.02em; }
+.h-crop{ font-weight:700; color:var(--text); }
+.h-state{ grid-column:2; color:var(--quiet); }
+@media (min-width:720px){
+  .status-history li{ grid-template-columns:84px 110px minmax(0,1fr); align-items:baseline; }
+  .h-state{ grid-column:3; }
+}
 
 .summary h2{ margin-top:var(--sp-2); font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.38; }
 .card.summary p{ margin-top:var(--sp-3); font-size:var(--fs-3); line-height:1.85; color:var(--text); }
@@ -433,6 +470,56 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 .cal-note{ margin-top:var(--sp-3); font-size:var(--fs-1); color:var(--quiet); line-height:1.65; }
 
+/* 3초 요약 표 (crops.html 상단) — 좁은 화면에서는 카드형태로 펼침 */
+.crop-table{
+  width:100%; margin-top:var(--sp-5); border-collapse:collapse;
+  background:var(--card); border:1px solid var(--line);
+}
+.crop-table th, .crop-table td{
+  padding:14px 16px; border-top:1px solid var(--line);
+  text-align:left; vertical-align:top;
+  font-size:var(--fs-2); line-height:1.6; color:var(--text);
+}
+.crop-table thead th{
+  border-top:0; background:var(--fill); color:var(--quiet);
+  font-size:var(--fs-1); font-weight:700; letter-spacing:.02em; white-space:nowrap;
+}
+.crop-table tbody th{
+  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
+  letter-spacing:-.01em; line-height:1.4;
+}
+.crop-table tbody th small{
+  display:block; font-family:var(--font-sans); font-size:var(--fs-1);
+  font-weight:600; color:var(--quiet); letter-spacing:0; line-height:1.5;
+}
+.state{
+  display:inline-flex; align-items:center; justify-self:start; min-height:24px; padding:2px 10px;
+  border-radius:var(--r-pill); background:var(--neutral-soft); color:var(--neutral-ink);
+  font-size:var(--fs-1); font-weight:700; line-height:1.4;
+}
+@media (max-width:639px){
+  .crop-table{ border:0; background:transparent; }
+  .crop-table thead{
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+  .crop-table, .crop-table tbody, .crop-table tr, .crop-table th, .crop-table td{ display:block; }
+  .crop-table tr{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r-card); padding:14px 16px;
+  }
+  .crop-table tr + tr{ margin-top:10px; }
+  .crop-table tbody th{ padding:0 0 8px; border-top:0; }
+  .crop-table tbody td{
+    display:grid; grid-template-columns:76px minmax(0,1fr); gap:10px;
+    padding:6px 0 0; border-top:0;
+  }
+  .crop-table tbody td::before{
+    content:attr(data-label); font-size:var(--fs-1); font-weight:700;
+    color:var(--quiet); padding-top:2px;
+  }
+}
+
 /* 작목 상세 — 테이스트 노트 (귤메달식 카드) */
 .crop-detail{
   display:flex; flex-direction:column; gap:var(--sp-2);
@@ -440,6 +527,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 .crop-detail .badges{ display:flex; flex-wrap:wrap; gap:6px; }
 .crop-detail h3{ font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.32; }
+.card p.taste-summary{ margin-top:var(--sp-1); font-size:var(--fs-2); color:var(--text); line-height:1.75; }
 .taste-kicker{
   font-family:var(--font-sans); font-size:12px; font-weight:700;
   letter-spacing:.18em; color:var(--faint); text-transform:uppercase; line-height:1.4;
