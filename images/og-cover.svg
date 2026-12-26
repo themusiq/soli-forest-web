@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="솔이숲농장 — 계절을 담은 친환경 농장">
+  <rect width="1200" height="630" fill="#FAF8F3"/>
+
+  <!-- 포도 마크 -->
+  <g transform="translate(88 80) scale(2)">
+    <path d="M33 19c1-6 6-10 13-10 0 7-5 11-11 11" fill="#5E8767"/>
+    <path d="M33 21c0-4 1-7 3-10" fill="none" stroke="#1F241F" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="32" cy="26" r="5.4" fill="#7C5A8F"/>
+    <circle cx="25.4" cy="32.6" r="5.4" fill="#7C5A8F"/>
+    <circle cx="38.6" cy="32.6" r="5.4" fill="#7C5A8F"/>
+    <circle cx="28.7" cy="39.6" r="5.4" fill="#7C5A8F"/>
+    <circle cx="35.3" cy="39.6" r="5.4" fill="#7C5A8F"/>
+    <circle cx="32" cy="46.6" r="5.4" fill="#7C5A8F"/>
+  </g>
+  <text x="248" y="140" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="22" font-weight="700" letter-spacing="6" fill="#606A61">SOLI FOREST FARM · BUYEO</text>
+
+  <line x1="88" y1="210" x2="1112" y2="210" stroke="#E5E0D4" stroke-width="1.5"/>
+
+  <text x="88" y="360" font-family="'Noto Serif KR','AppleMyungjo','Noto Serif CJK KR',serif" font-size="112" font-weight="700" fill="#1F241F" letter-spacing="-2">솔이숲농장</text>
+  <text x="88" y="440" font-family="'Noto Serif KR','AppleMyungjo','Noto Serif CJK KR',serif" font-size="40" font-weight="600" fill="#2E4234">계절을 담은 친환경 농장</text>
+  <text x="88" y="496" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="27" fill="#525A52">우리 아이 먹일 마음으로 제철 채소와 과일을 키워요</text>
+
+  <line x1="88" y1="548" x2="1112" y2="548" stroke="#E5E0D4" stroke-width="1.5"/>
+
+  <text x="88" y="596" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="24" fill="#525A52">봄·겨울 샐러드 채소 · 여름 애플수박 · 캠벨 포도 · 무화과 준비 중</text>
+</svg>
