@@ -50,7 +50,7 @@
   --fig-accent:#8A4A5B;    --fig-ink:#5E2A3B;    --fig-soft:#F3E3E8;     /* 무화과 버건디 */
   --neutral-ink:#4E554E;   --neutral-soft:#EFEBE2;
 
-  /* 자리표시(확정 시 표기 예정) — 조용한 황토색 */
+  /* 자리표시(2027 수확철 안내) — 조용한 황토색 */
   --note-bg:#F5EEDF;
   --note-ink:#6A5324;
   --note-line:#C9B27C;
@@ -366,8 +366,37 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   background:#12150f; color:#ffffff;
 }
 @media (min-width:720px){ .hero-full{ min-height:78vh; } }
-.hero-figure{ position:absolute; inset:0; z-index:-2; margin:0; }
-.hero-img{ width:100%; height:100%; object-fit:cover; object-position:50% 55%; }
+.hero-figure{ position:absolute; inset:0; z-index:-2; margin:0; overflow:hidden; }
+.hero-img{ width:100%; height:100%; object-fit:cover; object-position:50% 50%; }
+/* 2026-12-28 21번 개선 — 농장 내부 풍경 3장 크로스페이드 슬라이드쇼 (JS가 6초마다 .is-active 교체) */
+.hero-slide{ position:absolute; inset:0; opacity:0; transition:opacity 1.5s ease; }
+.hero-slide.is-active{ opacity:1; }
+.hero-controls{
+  position:absolute; top:12px; right:14px; z-index:2;
+  display:flex; align-items:center; gap:0; padding:2px 4px;
+  background:rgba(8,10,7,.42); border-radius:var(--r-pill);
+}
+.hero-dot{
+  display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px;
+  padding:0; border:0; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.hero-dot::before{
+  content:""; width:9px; height:9px; border-radius:50%;
+  background:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.9);
+  transition:background-color .2s ease, transform .2s ease;
+}
+.hero-dot.is-active::before{ background:#ffffff; transform:scale(1.25); }
+.hero-dot:focus-visible{ outline:2px solid #ffffff; outline-offset:-6px; border-radius:50%; }
+.hero-pause{
+  display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px;
+  padding:0; border:0; border-radius:50%; background:transparent; color:#ffffff; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.hero-pause:hover{ background:rgba(255,255,255,.14); }
+.hero-ico{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.hero-ico-play{ display:none; fill:currentColor; stroke:none; }
+.hero-pause[aria-pressed="true"] .hero-ico-pause{ display:none; }
+.hero-pause[aria-pressed="true"] .hero-ico-play{ display:block; }
 .hero-scrim{
   position:absolute; inset:0; z-index:-1; pointer-events:none;
   background:linear-gradient(to top,
@@ -529,11 +558,39 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   .h-state{ grid-column:3; }
 }
 
+/* 2026-12-28 21번 개선 — 손그림 선화 배경 워터마크: 영역 한쪽 모서리에 크게(220~360px) 아주 희미하게(0.06)
+   라이트/다크 자동 반전은 .botanical-art 필터 그대로 · pointer-events:none · aria-hidden · 부모 overflow hidden으로 가로 넘침 0 */
+.has-bg-art{ position:relative; overflow:hidden; }
+.has-bg-art > *:not(.bg-art){ position:relative; z-index:1; }
+.bg-art{
+  position:absolute; z-index:0; width:clamp(220px, 30vw, 360px); height:auto; max-width:none;
+  opacity:.06; pointer-events:none; user-select:none;
+}
+.bg-art--br{ right:clamp(-12px, 2vw, 40px); bottom:-40px; }
+.bg-art--bl{ left:clamp(-12px, 2vw, 40px); bottom:-40px; }
+
 .summary-wrap{ max-width:900px; }
 .summary-text{
   margin-top:var(--sp-3); font-size:var(--fs-3); line-height:1.9; color:var(--text);
 }
 .summary-text .link-inline{ white-space:nowrap; }
+/* ABOUT THE FARM — 한눈에 스캔되는 사실 그리드 4항목 (모바일 2×2 / PC 4열) */
+.fact-grid{
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--sp-4);
+  margin-top:var(--sp-4); border-top:1px solid var(--line);
+}
+.fact-item{ display:grid; gap:3px; padding:var(--sp-3) 0; border-bottom:1px solid var(--line); min-width:0; }
+.fact-item dt{ font-size:var(--fs-1); font-weight:700; letter-spacing:.06em; color:var(--quiet); line-height:1.5; }
+.fact-item dd{ display:grid; gap:2px; min-width:0; }
+.fact-item dd b{
+  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
+  letter-spacing:-.01em; line-height:1.4; color:var(--text);
+}
+.fact-item dd span{ font-size:var(--fs-1); color:var(--quiet); line-height:1.6; }
+@media (min-width:800px){
+  .fact-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); column-gap:var(--sp-4); }
+}
+.fact-links{ display:flex; flex-wrap:wrap; gap:0 var(--sp-4); margin-top:var(--sp-2); }
 
 /* 주문 안내의 현재 상태 카드 (order.html) — 카드 상자 없이 헤어라인 블록 */
 .note-card .status-line{
@@ -722,6 +779,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 .cal-note{ margin-top:var(--sp-3); font-size:var(--fs-1); color:var(--quiet); line-height:1.65; }
 
+/* 3초 요약 — <details> 접기 블록 (기본 접힘 · PC/모바일 모두 클릭 시 펼침 · DOM에 표 그대로 남아 크롤러도 읽음) */
+.section-quick{ padding-block:clamp(20px, 3vw, 40px); }
+.quick-details{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.quick-summary{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:var(--sp-4);
+  padding-block:18px; cursor:pointer; list-style:none;
+}
+.quick-summary::-webkit-details-marker{ display:none; }
+.quick-summary-text{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.quick-summary .section-lead{ display:block; }
+.quick-toggle{
+  display:inline-flex; align-items:center; gap:4px; margin-left:8px; vertical-align:middle;
+  font-family:var(--font-sans); font-size:var(--fs-1); font-weight:700; letter-spacing:.04em;
+  color:var(--cta-bg); white-space:nowrap;
+}
+.quick-toggle::after{ content:"▾"; font-size:14px; line-height:1; }
+.quick-details[open] .quick-toggle::after{ content:"▴"; }
+.quick-toggle-close{ display:none; }
+.quick-details[open] .quick-toggle-open{ display:none; }
+.quick-details[open] .quick-toggle-close{ display:inline; }
+.quick-body{ padding-bottom:var(--sp-4); }
+.quick-body .crop-table{ margin-top:0; }
+.quick-summary .art-stamp{ margin-top:2px; }
+
 /* 3초 요약 표 — 좁은 화면에서는 카드형태로 펼침 */
 .crop-table{
   width:100%; margin-top:var(--sp-5); border-collapse:collapse;
@@ -773,32 +854,36 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 .price-ref{ font-weight:700; color:var(--text); }
 
-/* 잡지형 1:1 실사 작물 그리드 — PC 3열 / 모바일 1열, 상자 없이 사진 힘 80% */
+/* 2026-12-28 21번 개선 — 바둑판(컴팩트) 작물 그리드: 모바일 2열 / 640px↑ 3열 / 1000px↑ 4열
+   각 타일은 <button> → <dialog> 팝업으로 큰 사진·수확 시기·가격·평점·작목 메모가 한눈에 */
 .store-grid{
-  display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(28px, 4vw, 48px) var(--sp-4);
-  margin-top:var(--sp-6);
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px 12px;
+  margin-top:var(--sp-5);
 }
-@media (min-width:600px){ .store-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--sp-4); } }
-@media (min-width:1000px){ .store-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:var(--sp-5); } }
-.store-card{
-  display:flex; flex-direction:column; min-width:0; scroll-margin-top:80px;
+@media (min-width:640px){ .store-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px 20px; } }
+@media (min-width:1000px){ .store-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:32px 24px; } }
+.crop-tile{ min-width:0; scroll-margin-top:80px; }
+.crop-open{
+  display:flex; flex-direction:column; align-items:stretch; width:100%; min-height:44px;
+  padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:left;
+  cursor:pointer; -webkit-tap-highlight-color:transparent; border-radius:var(--r-card);
 }
+.crop-open:focus-visible{ outline:2px solid var(--focus); outline-offset:3px; }
 .store-thumb{
   position:relative; display:block; width:100%; aspect-ratio:1/1; margin:0;
   overflow:hidden; background:var(--thumb-bg);
 }
-.store-thumb img{ display:block; width:100%; height:100%; object-fit:cover; }
-.store-card:hover .store-thumb img,
-.store-card:focus-within .store-thumb img{ transform:scale(1.035); }
-.store-body{
-  display:flex; flex-direction:column; align-items:flex-start; gap:4px;
-  flex:1 1 auto; padding:var(--sp-3) 2px 0;
-}
-.store-card h3{
-  display:flex; align-items:center; gap:8px;
-  font-family:var(--font-serif); font-size:21px; font-weight:700;
+.store-thumb img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.2,.6,.2,1); }
+.crop-open:hover .store-thumb img,
+.crop-open:focus-visible .store-thumb img{ transform:scale(1.035); }
+.crop-tile-body{ display:flex; flex-direction:column; gap:2px; padding:10px 2px 0; }
+.crop-tile-name{
+  display:flex; align-items:center; gap:6px;
+  font-family:var(--font-serif); font-size:clamp(16px, 1.2vw + 10px, 20px); font-weight:700;
   letter-spacing:-.01em; line-height:1.35; color:var(--text);
 }
+.crop-tile-price{ font-size:var(--fs-1); font-weight:700; color:var(--text); line-height:1.55; }
+.crop-tile-meta{ font-size:12px; color:var(--quiet); line-height:1.5; }
 .crop-dot{
   display:inline-block; width:8px; height:8px; border-radius:50%; flex:none;
   background:var(--dot-sage);
@@ -807,21 +892,52 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .crop-dot.tone-fresh{ background:var(--dot-fresh); }
 .crop-dot.tone-butter{ background:var(--dot-butter); }
 .crop-dot.tone-sage{ background:var(--dot-sage); }
-.store-product{ font-size:var(--fs-1); color:var(--quiet); line-height:1.5; }
-.store-price{
-  margin-top:2px; font-size:var(--fs-2); font-weight:700; color:var(--text); line-height:1.55;
-}
 .store-price-tag{
   display:inline-block; margin-right:4px; font-size:var(--fs-1); font-weight:600; color:var(--quiet);
 }
-.store-rating{ font-size:var(--fs-1); color:var(--quiet); line-height:1.55; }
-.btn-store{
-  margin-top:12px; align-self:stretch; width:100%;
-  min-height:46px; padding:0 var(--sp-3);
-  border:1px solid var(--cta-bg); color:var(--cta-bg); background:transparent;
-  font-size:var(--fs-2); font-weight:700;
+
+/* 작물 상세 팝업(<dialog>) — ESC·배경 클릭·닫기 버튼으로 닫힘, 모바일은 사진 위·내용 아래 / PC는 2열 */
+.crop-dialog{
+  width:min(880px, calc(100vw - 24px)); max-width:none; max-height:calc(100svh - 24px);
+  padding:0; border:0; border-radius:var(--r-card); background:var(--card); color:var(--text);
+  overflow:hidden; box-shadow:0 24px 80px rgba(0,0,0,.38);
 }
-.btn-store:hover{ background:var(--cta-bg); color:var(--cta-text); border-color:var(--cta-bg); }
+.crop-dialog::backdrop{ background:rgba(8,10,7,.64); }
+.crop-dialog-inner{
+  display:grid; grid-template-columns:minmax(0,1fr); max-height:calc(100svh - 24px);
+  overflow-y:auto; overscroll-behavior:contain;
+}
+.crop-dialog-photo{ margin:0; background:var(--thumb-bg); aspect-ratio:4/3; overflow:hidden; }
+.crop-dialog-photo img{ display:block; width:100%; height:100%; object-fit:cover; }
+.crop-dialog-close{
+  position:absolute; top:8px; right:8px; z-index:2; display:inline-flex; align-items:center; justify-content:center;
+  width:44px; height:44px; padding:0; border:0; border-radius:50%;
+  background:rgba(8,10,7,.66); color:#ffffff; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.crop-dialog-close:hover{ background:rgba(8,10,7,.86); }
+.crop-dialog-close:focus-visible{ outline:2px solid #ffffff; outline-offset:-4px; }
+.crop-dialog-close svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.crop-dialog-body{
+  display:flex; flex-direction:column; align-items:flex-start; gap:10px;
+  padding:20px 20px 24px; min-width:0;
+}
+.crop-dialog-kicker{ font-size:var(--fs-1); font-weight:700; letter-spacing:.06em; color:var(--quiet); line-height:1.5; }
+.crop-dialog-title{ font-size:clamp(24px, 3.4vw, 34px); line-height:1.25; letter-spacing:-.02em; }
+.crop-dialog-facts{ display:grid; width:100%; margin-top:4px; border-top:1px solid var(--line); }
+.crop-dialog-facts > div{
+  display:grid; grid-template-columns:94px minmax(0,1fr); gap:12px;
+  padding-block:10px; border-bottom:1px solid var(--line);
+}
+.crop-dialog-facts dt{ font-size:var(--fs-1); font-weight:700; color:var(--quiet); padding-top:2px; }
+.crop-dialog-facts dd{ font-size:var(--fs-2); font-weight:700; line-height:1.6; color:var(--text); }
+.crop-dialog-note{ font-size:var(--fs-2); color:var(--quiet); line-height:1.75; }
+.crop-dialog-disclaimer{ font-size:var(--fs-1); color:var(--quiet); line-height:1.6; }
+.crop-dialog-cta{ margin-top:6px; align-self:stretch; }
+@media (min-width:720px){
+  .crop-dialog-inner{ grid-template-columns:46fr 54fr; }
+  .crop-dialog-photo{ aspect-ratio:auto; height:100%; }
+  .crop-dialog-body{ padding:28px; }
+}
 
 /* 작목 메모 · 그 밖의 제철 작물 — 카드 상자 없이 미니 캡션 리스트 */
 .memo-grid{
@@ -987,4 +1103,7 @@ html.reveal-ready .reveal.is-in{
   html{ scroll-behavior:auto; }
   *, *::before, *::after{ transition:none !important; animation:none !important; }
   html.reveal-ready .reveal{ opacity:1 !important; transform:none !important; }
+  /* 히어로 슬라이드쇼: 1번 컷 고정(JS도 자동 넘김을 시작하지 않음) · 컨트롤 숨김 */
+  .hero-slide{ transition:none !important; }
+  .hero-controls{ display:none; }
 }
