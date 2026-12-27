@@ -13,6 +13,7 @@
 <link rel="canonical" href="https://soliforest.com/faq.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="솔이숲농장">
 <meta property="og:locale" content="ko_KR">
@@ -91,6 +92,18 @@
     <p class="copy">© 2026 솔이숲농장</p>
   </div>
 </footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!els.length||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('reveal-ready');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  for(var i=0;i<els.length;i++){ io.observe(els[i]); }
+})();
+</script>
 <script>
 (function(){
   var KEY='soli_theme', root=document.documentElement;

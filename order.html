@@ -13,6 +13,7 @@
 <link rel="canonical" href="https://soliforest.com/order.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="솔이숲농장">
 <meta property="og:locale" content="ko_KR">
@@ -43,11 +44,17 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">ORDER &amp; RESERVATION · 구매·예약</p>
-      <h1>구매와 예약 안내</h1>
-      <p class="lead">지금은 네이버 스마트스토어에서, 수확철에는 직거래 예약으로 만나요.</p>
+  <section class="page-head story-head">
+    <div class="wrap story-head-grid">
+      <div class="story-head-text">
+        <p class="eyebrow">ORDER &amp; RESERVATION · 구매·예약</p>
+        <h1>구매와 예약 안내</h1>
+        <p class="page-lead">지금은 네이버 스마트스토어에서, 수확철에는 직거래 예약으로 만나요.</p>
+      </div>
+      <figure class="story-photo story-lead-photo" data-shot="order-harvest">
+        <img src="images/order-harvest.jpg" alt="하우스 안에서 갓 수확해 바구니에 담은 봄 양배추" width="800" height="1000" decoding="async">
+        <figcaption>수확한 날의 바구니 · 봄 양배추</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -228,6 +235,18 @@
     <p class="copy">© 2026 솔이숲농장</p>
   </div>
 </footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!els.length||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('reveal-ready');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  for(var i=0;i<els.length;i++){ io.observe(els[i]); }
+})();
+</script>
 <script>
 (function(){
   var KEY='soli_theme', root=document.documentElement;

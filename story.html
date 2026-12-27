@@ -13,6 +13,7 @@
 <link rel="canonical" href="https://soliforest.com/story.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="솔이숲농장">
 <meta property="og:locale" content="ko_KR">
@@ -43,15 +44,21 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">농장 이야기</p>
-      <h1>수년간 관행농법으로 운영해 온 농장을 이어받아</h1>
-      <p class="lead">2026년부터 친환경농법을 시작한 솔이숲농장의 이야기입니다.</p>
+  <section class="page-head story-head">
+    <div class="wrap story-head-grid">
+      <div class="story-head-text">
+        <p class="eyebrow">FARM STORY · 농장 이야기</p>
+        <h1>수년간 관행농법으로 운영해 온 농장을 이어받아</h1>
+        <p class="page-lead">2026년부터 친환경농법을 시작한 솔이숲농장의 이야기입니다.</p>
+      </div>
+      <figure class="story-photo story-lead-photo" data-shot="story-tunnel">
+        <img src="images/story-tunnel.jpg" alt="포도 하우스 터널 가운데를 수레와 함께 걸어가는 농부의 뒷모습" width="800" height="1000" fetchpriority="high" decoding="async">
+        <figcaption>포도 터널 · 2026년 여름, 캠벨 포도 하우스</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="timeline-title">
+  <section class="section reveal" aria-labelledby="timeline-title">
     <div class="wrap">
       <div class="section-head">
         <p class="kicker" aria-hidden="true">TIMELINE</p>
@@ -80,12 +87,25 @@
           <p>포도밭은 친환경농법 첫해를 보냈고, 무화과는 삽목으로 키워 가고 있습니다. 2024년 겨울 스레드 직거래로 시작한 농산물 판매는 2026년으로 3년차입니다. 2027년 시즌은 친환경농법 2년차로, 애플수박·멜론 전용 비파괴 당도계로 실제 당도를 측정해 판매하고 추석 멜론을 소량 시험 재배할 예정입니다. 작황에 따라 해마다 다르지만, 수확한 만큼만 제철에 보내는 방식은 그대로입니다.</p>
         </li>
       </ol>
-      <!-- 사진 story-hands · site/images/farm-harvest-hand.jpg (EXIF/GPS 제거) -->
-<figure class="photo-slot photo-slot-filled photo-slot-wide" data-slot="story-hands"><img src="images/farm-harvest-hand.jpg" alt="작업 장갑을 끼고 수확한 레몬그라스와 하우스 안 무화과 나무" width="1000" height="562" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
-  <section class="section" id="cert" aria-labelledby="cert-title">
+  <section class="section reveal" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-head section-head-art">
+        <div class="section-head-text">
+          <p class="kicker" aria-hidden="true">MOMENTS</p>
+          <h2 class="section-title" id="gallery-title">농장의 순간들</h2>
+        </div>
+        <span class="art-stamp" aria-hidden="true"><img class="botanical-art stamp-art" src="images/art-grape.png" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async"></span>
+      </div>
+      <div class="story-gallery">
+        <figure class="gallery-photo" data-shot="story-grape-tunnel"><img src="images/story-grape-tunnel.jpg" alt="초록 잎이 아치를 이룬 캠벨 포도 하우스 터널" width="720" height="900" loading="lazy" decoding="async"><figcaption>포도 터널</figcaption></figure><figure class="gallery-photo" data-shot="story-watermelon-tunnel"><img src="images/story-watermelon-tunnel.jpg" alt="하우스 천장마다 애플수박이 매달린 터널 전경" width="820" height="820" loading="lazy" decoding="async"><figcaption>애플수박 하우스</figcaption></figure><figure class="gallery-photo" data-shot="story-pea-flower"><img src="images/story-pea-flower.jpg" alt="손끝에 올린 흰 완두콩 꽃 한 송이" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>흰 완두콩 꽃</figcaption></figure><figure class="gallery-photo" data-shot="story-harvest-baskets"><img src="images/story-harvest-baskets.jpg" alt="체크무늬 식탁보 위 수확 바구니에 담긴 브로콜리·보라색 콜리플라워·적채·양상추" width="800" height="1000" loading="lazy" decoding="async"><figcaption>수확 바구니</figcaption></figure><figure class="gallery-photo" data-shot="story-salad-basket"><img src="images/story-salad-basket.jpg" alt="한 바구니에 모은 시금치·케일·적로메인·양상추 등 샐러드 잎채소" width="800" height="1000" loading="lazy" decoding="async"><figcaption>모듬 샐러드 바구니</figcaption></figure><figure class="gallery-photo" data-shot="story-seedlings"><img src="images/story-seedlings.jpg" alt="하우스 안 가득히 자란 어린 양상추 모종" width="800" height="1000" loading="lazy" decoding="async"><figcaption>어린 모종</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="cert" aria-labelledby="cert-title">
     <div class="wrap">
       <div class="section-head">
         <p class="kicker" aria-hidden="true">CERTIFICATION</p>
@@ -140,6 +160,18 @@
     <p class="copy">© 2026 솔이숲농장</p>
   </div>
 </footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!els.length||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('reveal-ready');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  for(var i=0;i<els.length;i++){ io.observe(els[i]); }
+})();
+</script>
 <script>
 (function(){
   var KEY='soli_theme', root=document.documentElement;

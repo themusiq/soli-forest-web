@@ -1,13 +1,16 @@
 /* ==========================================================================
-   솔이숲농장 공식 웹사이트 v1 — styles.css
+   솔이숲농장 공식 웹사이트 — styles.css (2026-12-27 매거진형 전면 리디자인)
    --------------------------------------------------------------------------
-   디자인 방향: 曽我農園(SOGA FARM) 감성 + 한국식 깔끔한 모바일 UX
-     ① 넉넉한 미색 오프화이트 여백 (다크 : 차분한 먹색)
-     ② 조용한 명조(serif) 헤딩 + 산세리프 본문
-     ③ 장식 색 최소화 — 작물 색(캠벨 포도 퍼플 · 샐러드 그린 · 애플수박 레드 · 무화과 버건디)만 포인트
+   방향: 브랜드/매거진형 — 큰 여백 · 큰 명조 헤드라인 · 풀블리드 사진 · 에디토리얼 2열 교차 띠
+     ① 바탕: 미색 오프화이트(#FAF8F3) / 다크: 차분한 먹색(#12130F)
+     ② 조용한 명조(Soli Serif) 헤딩 + 산세리프 본문
+     ③ 포인트 색: 잉크 그린 1색 + 작목 점(8px) 4색만
+     ④ 순수 CSS 미세 모션 3종 (외부 라이브러리 0 · prefers-reduced-motion 100% 준수)
+        — ① 스크롤 reveal(IntersectionObserver 인라인 12줄 + JS 꺼짐 시 opacity 1 안전장치)
+        — ② 작물 카드/사진 띠 호버 시 사진 scale(1.035)
+        — ③ 손그림 선화 5종 호버/포커스 시 미세 끄덕임(@keyframes art-nod)
 
    비주얼 톤은 전부 아래 :root 변수로만 관리합니다.
-   레퍼런스가 또 바뀌면 ① 색 ② 폰트 스케일 ③ 모서리·간격 세 묶음만 바꾸면 됩니다.
    ========================================================================== */
 
 /* 명조 헤딩용 자체 호스팅 웹폰트 — Noto Serif KR (가변 굵기 200~900, SIL OFL 1.1)
@@ -52,7 +55,6 @@
   --note-ink:#6A5324;
   --note-line:#C9B27C;
 
-  /* 사진 슬롯(사진 자리) — 점선 프레임 */
   /* 작목 포인트 점(6~8px) 전용 색 — 카드 제목 앞 점 하나에만 */
   --dot-sage:#5E8767; --dot-plum:#7A5A82; --dot-fresh:#86A95C; --dot-butter:#D6BE73;
   --thumb-bg:#F5F1E6;      /* 사진 없는 카드의 따뜻한 미색 썸네일 바탕 */
@@ -66,22 +68,23 @@
   --font-serif: "Soli Serif", "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo",
                 "Noto Serif CJK KR", Batang, 바탕, Georgia, "Times New Roman", serif;
 
-  /* 타입 스케일 (5단계) */
+  /* 타입 스케일 */
   --fs-1:13px;                              /* 캡션 · 배지 · 각주 */
   --fs-2:15px;                              /* 보조 본문 · 버튼 */
   --fs-3:17px;                              /* 본문 */
-  --fs-4:clamp(20px, 2.6vw, 28px);          /* 섹션 제목 · 리드 */
-  --fs-5:clamp(34px, 5.8vw, 56px);          /* 히어로 제목 */
+  --fs-4:clamp(22px, 2.9vw, 32px);          /* 섹션 제목 */
+  --fs-5:clamp(32px, 5.4vw, 60px);          /* 히어로 제목 */
   --lh-body:1.78;
 
-  /* ④ 모서리 · 간격 (4·8·16·24·32·48·64·96) */
+  /* ④ 모서리 · 간격 */
   --r-card:2px;
   --r-inner:2px;
   --r-btn:2px;
   --r-pill:999px;
   --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px;
   --sp-5:32px; --sp-6:48px; --sp-7:64px; --sp-8:96px;
-  --wrap:1040px;
+  --wrap:1120px;
+  --section-pad:clamp(56px, 8.5vw, 112px);
 }
 
 /* 다크 모드 — 차분한 먹색 + 짙은 밤 톤. 변수 이름만 다시 정의
@@ -137,7 +140,7 @@ body{
   word-break:keep-all;
   overflow-wrap:anywhere;
 }
-h1,h2,h3,p,ul,ol,dl,dd,figure{ margin:0; }
+h1,h2,h3,p,ul,ol,dl,dd,figure,figcaption{ margin:0; }
 h1,h2,h3{ font-family:var(--font-serif); font-weight:700; letter-spacing:-.02em; }
 img,svg{ display:block; max-width:100%; }
 a{ color:inherit; }
@@ -208,13 +211,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 
 /* 테마 전환 버튼 — 헤더 우측 끝, 조용한 44×44 아이콘 버튼.
    아이콘은 '누르면 바뀔 테마'를 가리킨다: 라이트면 달(다크로), 다크면 해(라이트로). */
-.theme-toggle{
-  display:inline-flex; align-items:center; justify-content:center; flex:none;
-  width:44px; height:44px; padding:0; border:1px solid var(--line); border-radius:var(--r-btn);
-  background:transparent; color:var(--quiet); cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  transition:background-color .15s ease, color .15s ease, border-color .15s ease;
-}
+.theme-toggle{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:44px; height:44px; padding:0; border:1px solid var(--line); border-radius:var(--r-btn); background:transparent; color:var(--quiet); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background-color .15s ease, color .15s ease, border-color .15s ease; }
 .theme-toggle:hover{ color:var(--text); border-color:var(--text); background:var(--fill); }
 .theme-toggle svg{
   width:18px; height:18px; fill:none; stroke:currentColor;
@@ -234,12 +231,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 
 /* ==========================================================================
-   홈 상단 현재 상태 바 (status.json에서 생성)
+   홈 상단 비수기 상태 띠 (status.json에서 생성) — 과하지 않은 1줄 바
    ========================================================================== */
 .status-bar{ background:var(--fill); border-bottom:1px solid var(--line); }
 .status-bar-inner{
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-  gap:0 var(--sp-4); padding-block:6px;
+  gap:0 var(--sp-4); padding-block:4px;
 }
 .status-bar-main{
   display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px;
@@ -284,7 +281,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   border-radius:var(--r-pill); font-size:var(--fs-1); font-weight:700; line-height:1.4;
   letter-spacing:0; background:transparent; color:var(--quiet);
 }
-/* 60-30-10 — 배지에 작물색을 칠하지 않고 1px 선과 잉크 글자만 */
 .badge-salad, .badge-melon, .badge-grape, .badge-fig,
 .badge-neutral{ background:transparent; color:var(--quiet); border-color:var(--line); }
 .badge-note{ background:var(--note-bg); color:var(--note-ink); border-color:var(--note-line); }
@@ -294,87 +290,48 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .crop-melon{ --crop:var(--melon-accent); --crop-ink:var(--melon-ink); --crop-soft:var(--melon-soft); }
 .crop-grape{ --crop:var(--grape-accent); --crop-ink:var(--grape-ink); --crop-soft:var(--grape-soft); }
 .crop-fig{   --crop:var(--fig-accent);   --crop-ink:var(--fig-ink);   --crop-soft:var(--fig-soft); }
-.crop-salad .badge, .crop-melon .badge, .crop-grape .badge, .crop-fig .badge{
-  background:transparent; color:var(--quiet); border-color:var(--line);
-}
 
+/* 카드 — 작은 상자(회색·테두리 박스) 걷어낸 잡지식 블록: 위 1px 선 + 큰 여백 */
 .card{
-  background:var(--card); border:1px solid var(--line); border-radius:var(--r-card);
-  padding:var(--sp-4);
+  background:transparent; border:0; border-top:1px solid var(--line);
+  border-radius:0; padding:var(--sp-4) 0 0;
 }
-@media (min-width:720px){ .card{ padding:var(--sp-5); } }
+@media (min-width:720px){ .card{ padding-top:var(--sp-5); } }
 .card h3{ font-size:var(--fs-3); font-weight:700; letter-spacing:-.01em; line-height:1.45; }
 .card p{ font-size:var(--fs-2); color:var(--quiet); line-height:1.72; }
 
-.grid{ display:grid; gap:var(--sp-3); }
+.grid{ display:grid; gap:var(--sp-4); }
 .grid-2{ grid-template-columns:minmax(0,1fr); }
 .grid-3{ grid-template-columns:minmax(0,1fr); }
 .grid-4{ grid-template-columns:minmax(0,1fr); }
 @media (min-width:640px){
-  .grid-2{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--sp-4); }
-  .grid-3{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--sp-4); }
-  .grid-4{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--sp-4); }
+  .grid-2{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--sp-5); }
+  .grid-3{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--sp-5); }
+  .grid-4{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--sp-5); }
 }
 @media (min-width:1024px){
   .grid-4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
 }
 
 /* ==========================================================================
-   히어로 · 섹션 머리
+   공통 타이포 — 섹션 머리 · kicker · 소제목 옆 손그림 도장
    ========================================================================== */
-.hero{ padding-block:var(--sp-6) var(--sp-5); }
-@media (min-width:720px){ .hero{ padding-block:var(--sp-8) var(--sp-7); } }
 .eyebrow{
   display:inline-flex; align-items:center; gap:10px;
   font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
   color:var(--quiet); line-height:1.4;
 }
 .eyebrow::before{ content:""; display:inline-block; width:28px; height:1px; background:var(--faint); }
-.hero h1{
-  margin-top:var(--sp-4); font-size:var(--fs-5); line-height:1.24;
-  letter-spacing:-.035em; text-wrap:balance;
-}
-.hero .lead{
-  margin-top:var(--sp-4); font-family:var(--font-serif); font-size:var(--fs-4);
-  font-weight:600; line-height:1.55; letter-spacing:-.015em;
-  max-width:24ch; color:var(--text); text-wrap:balance;
-}
-.hero .hero-sub{
-  margin-top:var(--sp-3); color:var(--quiet); font-size:var(--fs-2);
-  max-width:54ch; line-height:1.75;
-}
 
-/* 계절 인덱스 (히어로 하단) */
-.hero-facts{
-  list-style:none; padding:0; margin-top:var(--sp-6);
-  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--sp-4);
-}
-.hero-facts li{
-  border-top:1px solid var(--line); padding-top:12px;
-  font-size:var(--fs-1); color:var(--quiet); line-height:1.55;
-}
-.hero-facts b{
-  display:block; margin-bottom:2px;
-  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
-  letter-spacing:.02em; color:var(--text);
-}
-@media (min-width:720px){
-  .hero-facts{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--sp-5); margin-top:var(--sp-7); }
-}
-
-.section{ padding-block:var(--sp-6); }
-@media (min-width:720px){ .section{ padding-block:var(--sp-7); } }
+.section{ padding-block:var(--section-pad); }
+.section-tight{ padding-top:clamp(28px, 4vw, 48px); }
 .section-head{ display:flex; flex-direction:column; gap:var(--sp-2); }
 .kicker{
   font-family:var(--font-sans); font-size:12px; font-weight:700;
   letter-spacing:.18em; text-transform:uppercase; color:var(--faint); line-height:1.4;
 }
-.card .kicker{
-  font-family:var(--font-sans); font-size:12px; font-weight:700;
-  letter-spacing:.18em; text-transform:uppercase; color:var(--faint); line-height:1.4;
-}
 .section-title{
-  font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.38;
+  font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.32;
   text-wrap:balance;
 }
 .section-lead{ color:var(--quiet); font-size:var(--fs-2); max-width:60ch; line-height:1.7; }
@@ -384,31 +341,178 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .section-head + .legend{ margin-top:var(--sp-5); }
 .legend + .cal{ margin-top:var(--sp-3); }
 
+/* 소제목 옆 손그림 도장 — 손그림 선화 5종은 주인공이 아니라 조용한 보조 */
+.section-head-art{
+  flex-direction:row; align-items:flex-start; justify-content:space-between; gap:var(--sp-4);
+}
+.section-head-text{ display:flex; flex-direction:column; gap:var(--sp-2); min-width:0; }
+.art-stamp{
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:48px; height:48px; margin-top:2px; border-radius:50%;
+  border:1px solid var(--line);
+}
+.stamp-art{ width:30px; height:30px; opacity:.82; }
+@media (min-width:720px){
+  .art-stamp{ width:56px; height:56px; }
+  .stamp-art{ width:34px; height:34px; }
+}
+
 /* ==========================================================================
-   홈 — 작목 카드 · 원칙 카드 · 상태 카드 · 요약
+   홈 — 100% 풀블리드 히어로 (IMG_8265 · 하단 다크 그라데이션 스크림 위 흰 명조 카피)
    ========================================================================== */
-.crop-card{
-  display:flex; flex-direction:column; gap:var(--sp-3);
+.hero-full{
+  position:relative; display:flex; flex-direction:column; justify-content:flex-end;
+  min-height:72svh; overflow:hidden; isolation:isolate;
+  background:#12150f; color:#ffffff;
+}
+@media (min-width:720px){ .hero-full{ min-height:78vh; } }
+.hero-figure{ position:absolute; inset:0; z-index:-2; margin:0; }
+.hero-img{ width:100%; height:100%; object-fit:cover; object-position:50% 55%; }
+.hero-scrim{
+  position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(to top,
+    rgba(8,10,7,.92) 0%, rgba(8,10,7,.74) 30%, rgba(8,10,7,.46) 56%,
+    rgba(8,10,7,.14) 80%, rgba(8,10,7,0) 100%);
+}
+.hero-copy{ position:relative; padding-top:64px; padding-bottom:clamp(28px, 4.5vw, 56px); }
+.hero-eyebrow{
+  font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  color:#ffffff; line-height:1.5; text-shadow:0 1px 14px rgba(0,0,0,.45);
+}
+.hero-title{
+  margin-top:10px; font-family:var(--font-serif); color:#ffffff;
+  font-size:var(--fs-5); font-weight:700; line-height:1.16; letter-spacing:-.03em;
+  text-shadow:0 2px 22px rgba(0,0,0,.4);
+}
+.hero-sub{
+  margin-top:16px; color:#ffffff; font-size:var(--fs-2); line-height:1.72;
+  max-width:46ch; text-shadow:0 1px 12px rgba(0,0,0,.5);
+}
+.hero-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.btn-hero-primary{ background:#FBF9F3; border-color:#FBF9F3; color:#1B201B; }
+.btn-hero-primary:hover{ background:#ffffff; border-color:#ffffff; }
+.btn-hero-ghost{ background:rgba(8,10,7,.28); border-color:#ffffff; color:#ffffff; }
+.btn-hero-ghost:hover{ background:rgba(255,255,255,.16); }
+
+/* 홈 — 계절의 순서 (큼직한 헤어라인 인덱스) */
+.section-season{ padding-top:clamp(40px, 5.5vw, 72px); }
+.season-head{ display:flex; flex-direction:column; gap:var(--sp-2); }
+.season-index{
+  list-style:none; padding:0; margin-top:var(--sp-4);
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--sp-4);
   border-top:1px solid var(--line);
 }
-.crop-card .badge{ align-self:flex-start; }
-.crop-card h3{ display:flex; align-items:center; gap:8px; font-size:var(--fs-4); letter-spacing:-.02em; line-height:1.3; }
-.crop-card p{ flex:1 1 auto; }
-.card-link{
-  display:inline-flex; align-items:center; gap:6px; min-height:44px; align-self:flex-start;
-  color:var(--text); font-size:var(--fs-2); font-weight:700;
-  text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px;
+.season-index a{
+  display:flex; flex-direction:column; gap:2px; min-height:44px;
+  padding-block:16px; border-bottom:1px solid var(--line); text-decoration:none;
 }
-.card-link:hover{ text-decoration-thickness:2px; }
+.season-index a:hover .s-v{ text-decoration:underline; text-underline-offset:5px; }
+.season-index .s-k{
+  font-size:var(--fs-1); font-weight:700; letter-spacing:.06em; color:var(--quiet); line-height:1.5;
+}
+.season-index .s-v{
+  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
+  letter-spacing:-.01em; color:var(--text); line-height:1.4;
+}
+@media (min-width:800px){
+  .season-index{ grid-template-columns:repeat(4, minmax(0,1fr)); column-gap:var(--sp-5); }
+}
 
-.note-card .status-line{
-  display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2) var(--sp-3); margin-bottom:var(--sp-3);
+/* 홈 — 에디토리얼 2열 교차 띠 (사진 57% / 짧은 글 43%) */
+.editorial{
+  display:flex; flex-direction:column; gap:clamp(56px, 9vw, 128px);
+  padding-block:clamp(48px, 8vw, 104px);
 }
-.note-card h2{ font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.35; }
-.note-card p{ color:var(--quiet); font-size:var(--fs-3); max-width:64ch; }
-.note-card .actions{ margin-top:var(--sp-4); }
+.edit-band{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-4);
+  align-items:center; width:100%; max-width:1320px; margin-inline:auto;
+  padding-inline:var(--sp-4);
+}
+.edit-photo{
+  margin:0; position:relative; overflow:hidden; aspect-ratio:4/5;
+  background:var(--fill);
+}
+.edit-photo img{
+  display:block; width:100%; height:100%; object-fit:cover;
+  transition:transform .7s cubic-bezier(.2,.6,.2,1);
+}
+.edit-band:hover .edit-photo img,
+.edit-band:focus-within .edit-photo img{ transform:scale(1.035); }
+.edit-copy{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--sp-2); min-width:0; }
+.edit-no{
+  font-family:var(--font-serif); font-size:var(--fs-1); font-weight:700;
+  letter-spacing:.14em; color:var(--faint); line-height:1.4;
+}
+.edit-title{
+  font-size:clamp(28px, 3.6vw, 44px); font-weight:700; line-height:1.22;
+  letter-spacing:-.03em; margin-top:2px;
+}
+.edit-text{
+  margin-top:var(--sp-2); color:var(--quiet); font-size:var(--fs-3);
+  line-height:1.82; max-width:34ch;
+}
+.edit-copy .card-link{ margin-top:var(--sp-2); }
+@media (min-width:860px){
+  .edit-band{
+    grid-template-columns:57fr 43fr; gap:clamp(32px, 5vw, 80px);
+    padding-inline:var(--sp-6);
+  }
+  .edit-band.reverse .edit-photo{ order:2; }
+  .edit-band.reverse .edit-copy{ order:1; }
+  .edit-copy{ padding-block:var(--sp-5); }
+}
+
+/* 홈 — 이렇게 키웁니다 (헤어라인 넘버 리스트) · 인증 밴드 */
+.principles{
+  list-style:none; padding:0; margin-top:var(--sp-5);
+  display:grid; grid-template-columns:minmax(0,1fr);
+  border-top:1px solid var(--line);
+}
+.principles li{
+  display:grid; grid-template-columns:40px minmax(0,1fr); column-gap:8px;
+  padding-block:var(--sp-4); border-bottom:1px solid var(--line);
+}
+.principles .p-num{
+  grid-row:1; font-family:var(--font-serif); font-size:var(--fs-1); font-weight:700;
+  letter-spacing:.08em; color:var(--faint); line-height:1.5; padding-top:5px;
+}
+.principles h3{ grid-column:2; font-size:var(--fs-3); font-weight:700; letter-spacing:-.01em; line-height:1.45; }
+.principles p{ grid-column:2; margin-top:6px; color:var(--quiet); font-size:var(--fs-2); line-height:1.75; }
+@media (max-width:719.98px){
+  .principles li:last-child{ border-bottom:0; }
+}
+@media (min-width:720px){
+  .principles{ grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--sp-6); border-top:0; }
+  .principles li{ border-top:1px solid var(--line); border-bottom:0; padding-block:var(--sp-4); }
+}
+
+.cert-band{
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:var(--sp-2) var(--sp-4);
+  margin-top:var(--sp-6); padding-block:var(--sp-4);
+  background:transparent; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.cert-band-main{ display:grid; gap:2px; min-width:0; }
+.cert-band-title{
+  font-family:var(--font-serif); font-size:var(--fs-4); font-weight:700;
+  letter-spacing:-.01em; line-height:1.35; color:var(--text);
+}
+.cert-band-meta{ font-size:var(--fs-2); color:var(--quiet); line-height:1.65; }
+.cert-band .card-link{ margin-top:0; }
+
+/* 홈 — 지금은 비수기 · 최근 상태 기록 · AT A GLANCE 요약 */
+.now-block{ max-width:780px; }
+.now-block .section-title{ margin-top:var(--sp-2); }
+.now-lead{ margin-top:var(--sp-3); color:var(--quiet); font-size:var(--fs-3); line-height:1.82; max-width:62ch; }
+.season-brief{
+  margin-top:var(--sp-4); padding-top:var(--sp-3); border-top:1px solid var(--line);
+  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
+  letter-spacing:-.01em; color:var(--text);
+}
+.price-link-row{ margin-top:var(--sp-2); }
+.now-actions{ display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-4); }
 .status-sub{
-  margin-top:var(--sp-5); font-family:var(--font-serif); font-size:var(--fs-3);
+  margin-top:var(--sp-6); font-family:var(--font-serif); font-size:var(--fs-3);
   font-weight:700; letter-spacing:.01em; color:var(--text);
 }
 .status-history{ list-style:none; padding:0; margin-top:var(--sp-2); border-top:1px solid var(--line); }
@@ -425,39 +529,108 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   .h-state{ grid-column:3; }
 }
 
-/* 지난 시즌(2026년) 참고가 — 홈 짧은 목록 · 표 강값 */
-.price-ref-list{ list-style:none; padding:0; margin-top:var(--sp-2); border-top:1px solid var(--line); }
-.price-ref-list li{
-  display:flex; flex-wrap:wrap; gap:2px 12px; align-items:baseline;
-  padding-block:9px; border-bottom:1px solid var(--line);
-  font-size:var(--fs-2); line-height:1.55; color:var(--text);
+.summary-wrap{ max-width:900px; }
+.summary-text{
+  margin-top:var(--sp-3); font-size:var(--fs-3); line-height:1.9; color:var(--text);
 }
-.price-ref-list b{ font-weight:700; }
-.price-ref-list span{ color:var(--quiet); }
-.price-ref{ font-weight:700; color:var(--text); }
+.summary-text .link-inline{ white-space:nowrap; }
 
-.summary h2{ margin-top:var(--sp-2); font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.38; }
-.card.summary p{ margin-top:var(--sp-3); font-size:var(--fs-3); line-height:1.85; color:var(--text); }
+/* 주문 안내의 현재 상태 카드 (order.html) — 카드 상자 없이 헤어라인 블록 */
+.note-card .status-line{
+  display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2) var(--sp-3); margin-bottom:var(--sp-3);
+}
+.note-card h2{ font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.35; }
+.note-card p{ color:var(--quiet); font-size:var(--fs-3); max-width:64ch; }
+.note-card .actions{ margin-top:var(--sp-4); }
+
+/* 인증 정보 목록 (story.html) */
+.cert-list{ display:grid; margin-top:var(--sp-2); border-top:1px solid var(--line); }
+.cert-list > div{
+  display:grid; grid-template-columns:72px minmax(0,1fr); gap:var(--sp-3);
+  padding-block:10px; border-bottom:1px solid var(--line);
+}
+.cert-list dt{ font-size:var(--fs-1); font-weight:700; color:var(--quiet); padding-top:3px; }
+.cert-list dd{ font-size:var(--fs-2); line-height:1.7; color:var(--text); }
+.cert-list dd b{ font-weight:700; }
+.cert-sub{ display:block; font-size:var(--fs-1); color:var(--quiet); line-height:1.6; }
 
 /* ==========================================================================
-   농장 이야기 — 타임라인 · 흐름 도식 · 자리표시 · 본문 카드
+   서브 페이지 공통 머리 (작목·시즌 / FAQ / 구매·예약) + story 대표 프레임
    ========================================================================== */
-.timeline{ list-style:none; padding:0; display:grid; gap:var(--sp-3); }
-.t-item{
-  padding:var(--sp-4); background:var(--card); border:1px solid var(--line);
-  border-radius:var(--r-card);
+.hero, .page-head{ padding-block:clamp(36px, 6vw, 84px) clamp(16px, 3vw, 40px); }
+.hero h1, .page-head h1{
+  margin-top:var(--sp-4); font-size:clamp(28px, 4.4vw, 48px); line-height:1.22;
+  letter-spacing:-.035em; text-wrap:balance;
 }
-@media (min-width:720px){ .t-item{ padding:var(--sp-4) var(--sp-5); } }
+.hero .lead, .page-lead{
+  margin-top:var(--sp-4); font-family:var(--font-serif); font-size:var(--fs-4);
+  font-weight:600; line-height:1.5; letter-spacing:-.015em;
+  max-width:26ch; color:var(--text); text-wrap:balance;
+}
+.hero .hero-sub, .page-sub{
+  margin-top:var(--sp-3); color:var(--quiet); font-size:var(--fs-2);
+  max-width:58ch; line-height:1.78;
+}
+
+/* story 대표 프레임 — 포도 터널 속 농부 뒷모습(IMG_8144)을 넓게 */
+.story-head{ padding-bottom:clamp(28px, 5vw, 72px); }
+.story-head-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-5); align-items:end; }
+.story-head-text{ min-width:0; }
+.story-lead-photo{
+  margin:0; overflow:hidden; background:var(--fill);
+  display:flex; flex-direction:column;
+}
+.story-lead-photo img{
+  display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover;
+  transition:transform .9s cubic-bezier(.2,.6,.2,1);
+}
+.story-lead-photo:hover img{ transform:scale(1.035); }
+.story-lead-photo figcaption, .gallery-photo figcaption{
+  padding:10px 2px 0; font-size:var(--fs-1); color:var(--quiet); line-height:1.55;
+  letter-spacing:.01em;
+}
+@media (min-width:860px){
+  .story-head-grid{ grid-template-columns:44fr 56fr; gap:clamp(32px, 5vw, 72px); }
+  .story-lead-photo img{ aspect-ratio:4/5; }
+}
+
+/* ==========================================================================
+   농장 이야기 — 타임라인 · 스토리 갤러리 · 인증
+   ========================================================================== */
+.timeline{ list-style:none; padding:0; display:grid; gap:0; border-top:1px solid var(--line); }
+.t-item{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:6px;
+  padding-block:var(--sp-5); border-bottom:1px solid var(--line);
+  background:transparent; border-left:0; border-right:0; border-top:0;
+}
 .t-year{
-  display:inline-block; padding-bottom:6px;
-  font-size:var(--fs-1); font-weight:700; letter-spacing:.08em; color:var(--quiet);
-  border-bottom:1px solid var(--line);
+  font-size:var(--fs-1); font-weight:700; letter-spacing:.1em; color:var(--quiet);
 }
 .t-item h3{
-  margin-top:var(--sp-3); font-family:var(--font-serif); font-size:var(--fs-4);
-  font-weight:700; letter-spacing:-.02em; line-height:1.38;
+  margin-top:2px; font-family:var(--font-serif); font-size:var(--fs-4);
+  font-weight:700; letter-spacing:-.02em; line-height:1.32;
 }
 .t-item p{ margin-top:var(--sp-2); color:var(--quiet); font-size:var(--fs-3); line-height:1.85; }
+@media (min-width:820px){
+  .t-item{ grid-template-columns:200px minmax(0,1fr); column-gap:var(--sp-5); align-items:start; }
+  .t-year{ grid-column:1; grid-row:1 / span 2; padding-top:8px; }
+  .t-item h3{ grid-column:2; margin-top:0; }
+  .t-item p{ grid-column:2; }
+}
+
+.story-gallery{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-4); margin-top:var(--sp-5);
+}
+.gallery-photo{ margin:0; overflow:hidden; }
+.gallery-photo img{
+  display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover;
+  background:var(--fill); transition:transform .7s cubic-bezier(.2,.6,.2,1);
+}
+.gallery-photo:hover img{ transform:scale(1.035); }
+@media (min-width:720px){
+  .story-gallery{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--sp-4); align-items:start; }
+  .gallery-photo img{ aspect-ratio:3/4; }
+}
 
 .flow{
   display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-2); align-items:stretch;
@@ -492,6 +665,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   color:var(--note-ink); font-size:12px; font-weight:700; letter-spacing:.04em; line-height:1.4;
   white-space:nowrap;
 }
+.card-link{
+  display:inline-flex; align-items:center; gap:6px; min-height:44px; align-self:flex-start;
+  color:var(--text); font-size:var(--fs-2); font-weight:700;
+  text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px;
+}
+.card-link:hover{ text-decoration-thickness:2px; }
+
 .card-note{
   margin-top:var(--sp-4); color:var(--quiet); font-size:var(--fs-2); line-height:1.75; max-width:64ch;
 }
@@ -500,7 +680,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 
 /* ==========================================================================
-   작목 · 시즌 캘린더
+   작목 · 시즌 — 작물 달력 · 3초 요약 표 · 잡지형 1:1 작물 그리드
    ========================================================================== */
 .legend{
   display:flex; flex-wrap:wrap; gap:var(--sp-2) var(--sp-4);
@@ -542,7 +722,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 .cal-note{ margin-top:var(--sp-3); font-size:var(--fs-1); color:var(--quiet); line-height:1.65; }
 
-/* 3초 요약 표 (crops.html 상단) — 좁은 화면에서는 카드형태로 펼침 */
+/* 3초 요약 표 — 좁은 화면에서는 카드형태로 펼침 */
 .crop-table{
   width:100%; margin-top:var(--sp-5); border-collapse:collapse;
   background:var(--card); border:1px solid var(--line);
@@ -591,54 +771,81 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
     color:var(--quiet); padding-top:2px;
   }
 }
+.price-ref{ font-weight:700; color:var(--text); }
 
-/* 작목 상세 — 테이스트 노트 (귤메달식 카드) */
-.crop-detail{
-  display:flex; flex-direction:column; gap:var(--sp-2);
-  border-top:1px solid var(--line);
+/* 잡지형 1:1 실사 작물 그리드 — PC 3열 / 모바일 1열, 상자 없이 사진 힘 80% */
+.store-grid{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(28px, 4vw, 48px) var(--sp-4);
+  margin-top:var(--sp-6);
 }
-.crop-detail .badges{ display:flex; flex-wrap:wrap; gap:6px; }
-.crop-detail h3{ font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.32; }
-.card p.taste-summary{ margin-top:var(--sp-1); font-size:var(--fs-2); color:var(--text); line-height:1.75; }
-.taste-kicker{
-  font-family:var(--font-sans); font-size:12px; font-weight:700;
-  letter-spacing:.18em; color:var(--faint); text-transform:uppercase; line-height:1.4;
+@media (min-width:600px){ .store-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--sp-4); } }
+@media (min-width:1000px){ .store-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:var(--sp-5); } }
+.store-card{
+  display:flex; flex-direction:column; min-width:0; scroll-margin-top:80px;
 }
-.card p.taste-kicker{ font-size:12px; color:var(--faint); letter-spacing:.18em; line-height:1.4; }
-.taste{ display:grid; margin-top:var(--sp-1); border-top:1px solid var(--line); }
-.taste > div{
-  display:grid; grid-template-columns:92px minmax(0,1fr); gap:var(--sp-3);
-  padding-block:10px; border-bottom:1px solid var(--line);
+.store-thumb{
+  position:relative; display:block; width:100%; aspect-ratio:1/1; margin:0;
+  overflow:hidden; background:var(--thumb-bg);
 }
-.taste dt{ font-size:var(--fs-1); font-weight:700; color:var(--crop-ink, var(--quiet)); padding-top:2px; line-height:1.5; }
-.taste dd{ font-size:var(--fs-2); line-height:1.7; color:var(--text); }
-.facts{ display:grid; }
-.facts > div{
-  display:grid; grid-template-columns:72px minmax(0,1fr); gap:var(--sp-3);
-  padding-block:10px; border-top:1px solid var(--line);
+.store-thumb img{ display:block; width:100%; height:100%; object-fit:cover; }
+.store-card:hover .store-thumb img,
+.store-card:focus-within .store-thumb img{ transform:scale(1.035); }
+.store-body{
+  display:flex; flex-direction:column; align-items:flex-start; gap:4px;
+  flex:1 1 auto; padding:var(--sp-3) 2px 0;
 }
-.facts dt{ font-size:var(--fs-1); font-weight:700; color:var(--quiet); padding-top:3px; }
-.facts dd{ font-size:var(--fs-2); line-height:1.7; color:var(--text); }
-.card p.note-line{ margin-top:auto; font-size:var(--fs-1); color:var(--quiet); line-height:1.65; }
+.store-card h3{
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--font-serif); font-size:21px; font-weight:700;
+  letter-spacing:-.01em; line-height:1.35; color:var(--text);
+}
+.crop-dot{
+  display:inline-block; width:8px; height:8px; border-radius:50%; flex:none;
+  background:var(--dot-sage);
+}
+.crop-dot.tone-plum{ background:var(--dot-plum); }
+.crop-dot.tone-fresh{ background:var(--dot-fresh); }
+.crop-dot.tone-butter{ background:var(--dot-butter); }
+.crop-dot.tone-sage{ background:var(--dot-sage); }
+.store-product{ font-size:var(--fs-1); color:var(--quiet); line-height:1.5; }
+.store-price{
+  margin-top:2px; font-size:var(--fs-2); font-weight:700; color:var(--text); line-height:1.55;
+}
+.store-price-tag{
+  display:inline-block; margin-right:4px; font-size:var(--fs-1); font-weight:600; color:var(--quiet);
+}
+.store-rating{ font-size:var(--fs-1); color:var(--quiet); line-height:1.55; }
+.btn-store{
+  margin-top:12px; align-self:stretch; width:100%;
+  min-height:46px; padding:0 var(--sp-3);
+  border:1px solid var(--cta-bg); color:var(--cta-bg); background:transparent;
+  font-size:var(--fs-2); font-weight:700;
+}
+.btn-store:hover{ background:var(--cta-bg); color:var(--cta-text); border-color:var(--cta-bg); }
 
-/* 선별·포장 원칙 */
-.principle{ display:flex; flex-direction:column; gap:var(--sp-2); }
-.principle-head{ display:flex; align-items:center; gap:12px; }
-.num{
-  flex:none; display:inline-grid; place-items:center; width:30px; height:30px;
-  border-radius:50%; border:1px solid var(--line); color:var(--quiet);
-  font-family:var(--font-serif); font-size:var(--fs-2); font-weight:700; line-height:1;
+/* 작목 메모 · 그 밖의 제철 작물 — 카드 상자 없이 미니 캡션 리스트 */
+.memo-grid{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-5);
+  margin-top:clamp(40px, 6vw, 72px);
 }
-
-/* 그 밖의 제철 작물 */
-.plain-list{ list-style:none; padding:0; margin-top:var(--sp-3); display:grid; }
+.subsection-title{
+  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
+  letter-spacing:-.01em; line-height:1.4;
+}
+.plain-list{ list-style:none; padding:0; margin-top:var(--sp-2); display:grid; }
 .plain-list li{
   display:flex; flex-wrap:wrap; gap:2px 12px; align-items:baseline;
   padding-block:12px; border-top:1px solid var(--line);
   font-size:var(--fs-2); color:var(--text); line-height:1.65;
 }
+.plain-list li:last-child{ border-bottom:1px solid var(--line); }
 .plain-list b{ font-weight:700; }
 .plain-list span{ color:var(--quiet); }
+.memo-list li{ align-items:flex-start; }
+.memo-list b{ flex:none; }
+@media (min-width:800px){
+  .memo-grid{ grid-template-columns:1.45fr 1fr; gap:var(--sp-6); }
+}
 
 /* ==========================================================================
    FAQ — 잡지식 구분선 리스트
@@ -674,10 +881,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   font-size:12px; font-weight:700; line-height:1;
 }
 
+/* 계절 인덱스 (FAQ 상단 한눈에) */
+.hero-facts{
+  list-style:none; padding:0; margin-top:var(--sp-6);
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--sp-4);
+}
+.hero-facts li{
+  border-top:1px solid var(--line); padding-top:12px;
+  font-size:var(--fs-1); color:var(--quiet); line-height:1.55;
+}
+.hero-facts b{
+  display:block; margin-bottom:2px;
+  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
+  letter-spacing:.02em; color:var(--text);
+}
+@media (min-width:720px){
+  .hero-facts{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--sp-5); }
+}
+
 /* ==========================================================================
    구매 · 예약
    ========================================================================== */
-.order-panel{ display:flex; flex-direction:column; gap:var(--sp-3); }
+.order-panel{ display:flex; flex-direction:column; gap:var(--sp-2); }
 .order-panel .badge{ align-self:flex-start; }
 .order-panel h3{ font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.35; }
 .order-panel p{ font-size:var(--fs-2); color:var(--quiet); line-height:1.75; }
@@ -697,7 +922,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
    푸터
    ========================================================================== */
 .site-footer{
-  margin-top:var(--sp-6); padding-block:var(--sp-6);
+  margin-top:var(--sp-6); padding-block:var(--sp-6) var(--sp-7);
   border-top:1px solid var(--line);
 }
 .footer-inner{ display:grid; gap:var(--sp-3); }
@@ -711,118 +936,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   text-decoration:underline; text-underline-offset:5px;
 }
 .copy{ font-size:var(--fs-1); color:var(--quiet); letter-spacing:.04em; }
+.footer-mark{
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding-bottom:var(--sp-2);
+}
+.footer-art{ width:36px; height:36px; opacity:.65; }
+.site-footer p.footer-date{
+  max-width:none; text-align:center; font-size:var(--fs-1);
+  color:var(--quiet); letter-spacing:.04em;
+}
 
 /* ==========================================================================
-   모션 최소화 설정 존중
+   손그림 단색 선화 — 다크모드 자동 반전 (먹색 선 → 크림색 선)
    ========================================================================== */
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior:auto; }
-  *{ transition:none !important; animation:none !important; }
-}
-
-/* 4열 카드(작목·원칙)는 폭이 좁아 패딩을 한 단계 낮춤 */
-.grid-4 .card{ padding:var(--sp-4); }
-
-/* ==========================================================================
-   사진 슬롯 — 빈칸 + 필요 사진 안내 (원본 사진이 오면 <figure> 안을 <img>로 교체)
-   ========================================================================== */
-.photo-slot{
-  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:6px; width:100%; margin:0; padding:var(--sp-3); overflow:hidden;
-  aspect-ratio:16/10;
-  background:var(--slot-bg);
-  border:1.5px dashed var(--slot-line);
-  border-radius:var(--r-card);
-}
-.photo-slot::before{
-  content:""; position:absolute; inset:8px; border:1px solid var(--slot-mat); border-radius:1px;
-  pointer-events:none;
-}
-.photo-slot-icon{ width:32px; height:32px; flex:none; color:var(--slot-line); }
-.photo-slot-cap{
-  position:relative; display:flex; flex-direction:column; align-items:center; gap:4px;
-  text-align:center; max-width:100%;
-}
-.photo-slot-tag{
-  display:inline-flex; align-items:center; min-height:22px; padding:1px 10px;
-  border:1px solid var(--slot-line); border-radius:var(--r-pill);
-  background:var(--bg); color:var(--quiet);
-  font-size:12px; font-weight:700; letter-spacing:.04em; line-height:1.4;
-}
-.photo-slot-name{
-  font-family:var(--font-serif); font-size:var(--fs-4); font-weight:700;
-  letter-spacing:-.01em; line-height:1.35; color:var(--text); text-wrap:balance;
-}
-.photo-slot-need{ font-size:var(--fs-1); color:var(--quiet); line-height:1.6; }
-.photo-slot-hero{ aspect-ratio:16/9; margin-top:var(--sp-5); }
-.photo-slot-wide{ aspect-ratio:16/9; }
-.crop-detail .photo-slot{ flex:none; margin-bottom:var(--sp-1); }
-.timeline + .photo-slot{ margin-top:var(--sp-4); }
-/* 실사 사진이 들어간 슬롯 */
-.photo-slot-filled{
-  padding:0; border:1px solid var(--line); border-style:solid; background:var(--fill);
-}
-.photo-slot-filled::before{ display:none; }
-.photo-slot-filled img{ display:block; width:100%; height:100%; object-fit:cover; }
-.photo-slot-43{ aspect-ratio:4/3; }
-.photo-slot-sm{ aspect-ratio:16/9; max-width:360px; margin-bottom:0; }
-.photo-slot[data-slot="crop-grape"] img{ object-position:50% 46%; }
-.photo-slot[data-slot="crop-lettuce"] img{ object-position:50% 52%; }
-.photo-slot[data-slot="crop-melon"] img{ object-position:50% 58%; }
-.photo-slot[data-slot="crop-fig-prep"] img{ object-position:50% 45%; }
-.photo-slot[data-slot="story-hands"] img{ object-position:50% 50%; }
-.photo-slot[data-slot="home-hero"] img{ object-position:50% 50%; }
-.photo-section-photo{ max-width:560px; margin-top:var(--sp-5); }
-.photo-section-photo + .grid{ margin-top:var(--sp-4); }
-/* 양상추(실사) + 봄 양배추(빈 슬롯) 2장 배열 */
-.photo-pair{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
-.photo-pair .photo-slot{ aspect-ratio:4/3; padding:12px; margin:0; }
-.photo-pair .photo-slot-icon{ display:none; }
-.photo-pair .photo-slot-name{ font-size:var(--fs-3); }
-@media (min-width:560px){ .photo-pair{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; } }
-@media (min-width:720px){
-  .photo-slot{ padding:var(--sp-4); gap:8px; }
-  .photo-slot-icon{ width:44px; height:44px; }
-  .photo-slot-hero{ aspect-ratio:21/9; margin-top:var(--sp-7); }
-  .photo-slot-wide{ aspect-ratio:21/9; }
-}
-/* 실사 사진 슬롯은 프레임 패딩 없이 사진이 꽉 차게 (미디어쿼리 뒤에 둬야 우선함) */
-.photo-slot.photo-slot-filled,
-.photo-pair .photo-slot.photo-slot-filled{ padding:0; }
-
-/* ==========================================================================
-   무농약 인증 정보 — story.html 인증 카드 · 홈 인증 밴드
-   ========================================================================== */
-.cert-list{ display:grid; margin-top:var(--sp-2); border-top:1px solid var(--line); }
-.cert-list > div{
-  display:grid; grid-template-columns:72px minmax(0,1fr); gap:var(--sp-3);
-  padding-block:10px; border-bottom:1px solid var(--line);
-}
-.cert-list dt{ font-size:var(--fs-1); font-weight:700; color:var(--quiet); padding-top:3px; }
-.cert-list dd{ font-size:var(--fs-2); line-height:1.7; color:var(--text); }
-.cert-list dd b{ font-weight:700; }
-.cert-sub{ display:block; font-size:var(--fs-1); color:var(--quiet); line-height:1.6; }
-.cert-band{
-  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
-  gap:var(--sp-2) var(--sp-4);
-  margin-top:var(--sp-4); padding:var(--sp-4);
-  background:var(--fill); border-left:2px solid var(--cta-bg); border-radius:var(--r-card);
-}
-.cert-band-main{ display:grid; gap:2px; min-width:0; }
-.cert-band-title{
-  font-family:var(--font-serif); font-size:var(--fs-4); font-weight:700;
-  letter-spacing:-.01em; line-height:1.35; color:var(--text);
-}
-.cert-band-meta{ font-size:var(--fs-2); color:var(--quiet); line-height:1.65; }
-.cert-band .card-link{ margin-top:0; }
-@media (min-width:720px){ .cert-band{ padding:var(--sp-5); } }
-
-/* ==========================================================================
-   1차 개편 (2026-12-27) — 손그림 선화 · 그래도팜식 차분한 60-30-10 · 앱인앱 카드
-   ========================================================================== */
-/* ── 손그림 단색 선화 ─────────────────────────────────────────────────────── */
 .botanical-art{ display:block; height:auto; flex:none; object-fit:contain; }
-/* 다크모드: 먹색 선화를 크림색 선으로 자동 반전 (brightness 0 → invert → 살짝 sepia) */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]) .botanical-art{
     filter: brightness(0) invert(0.92) sepia(0.08);
@@ -832,117 +959,32 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   filter: brightness(0) invert(0.92) sepia(0.08);
 }
 
-/* 홈 섹션 머리 오른쪽 여백 선화 (art-grape · art-lettuce 48~56px, opacity .78) */
-.section-head-art{
-  flex-direction:row; align-items:flex-start; justify-content:space-between; gap:var(--sp-4);
-}
-.section-head-text{ display:flex; flex-direction:column; gap:var(--sp-2); min-width:0; }
-.section-art{ width:48px; height:48px; opacity:.78; margin-top:2px; }
-@media (min-width:720px){ .section-art{ width:56px; height:56px; } }
-
-/* crops.html 3초 요약 표 위 — 5개 작물 선화 한 줄 (36~44px, 여유 간격) */
-.art-lead{
-  display:flex; align-items:center; justify-content:center;
-  gap:clamp(18px, 5vw, 44px); margin-top:var(--sp-5);
-}
-.art-lead-img{ width:36px; height:36px; }
-@media (min-width:720px){ .art-lead-img{ width:44px; height:44px; } }
-
-/* ── 홈 히어로 — 에디토리얼 풀와이드 ──────────────────────────────────────── */
-.hero-editorial{ padding-bottom:var(--sp-5); }
-.hero-editorial .actions{ margin-top:var(--sp-4); }
-.hero-editorial .hero-facts{ margin-top:var(--sp-5); }
-.hero-media{ margin-top:var(--sp-6); }
-.hero-media .photo-slot.photo-slot-hero{
-  margin:0; border-radius:0; border-left:0; border-right:0; aspect-ratio:4/3;
-}
-@media (min-width:720px){
-  .hero-media{ max-width:1360px; margin:var(--sp-7) auto 0; padding-inline:var(--sp-5); }
-  .hero-media .photo-slot.photo-slot-hero{
-    aspect-ratio:21/9; border:1px solid var(--line); border-radius:var(--r-card);
-  }
-  .hero-editorial .hero-facts{ margin-top:var(--sp-6); }
+/* ==========================================================================
+   순수 CSS 미세 모션 3종 (외부 라이브러리 0)
+   ① 스크롤 reveal — JS가 html.reveal-ready를 붙였을 때만 숨김(JS 꺼짐 = opacity 1)
+   ② 사진 호버/포커스 확대 scale(1.035) — .edit-photo / .store-thumb / .gallery-photo
+   ③ 손그림 선화 끄덕임 @keyframes art-nod — 호버/포커스 시 한 번 살짝 기울었다 돌아옴
+   ========================================================================== */
+html.reveal-ready .reveal{ opacity:0; transform:translateY(22px); }
+html.reveal-ready .reveal.is-in{
+  opacity:1; transform:none;
+  transition:opacity .8s cubic-bezier(.2,.6,.2,1), transform .8s cubic-bezier(.2,.6,.2,1);
 }
 
-/* 홈 비수기 카드 — 한 줄 요약 + 지난 시즌 참고가 링크 */
-.note-card p.season-brief{
-  margin-top:var(--sp-3); padding-top:var(--sp-3); border-top:1px solid var(--line);
-  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
-  letter-spacing:-.01em; color:var(--text);
+@keyframes art-nod{
+  0%{ transform:rotate(0deg); }
+  30%{ transform:rotate(-6deg); }
+  62%{ transform:rotate(3deg); }
+  100%{ transform:rotate(0deg); }
 }
-.price-link-row{ margin-top:var(--sp-2); }
+.botanical-art:hover,
+.art-stamp:hover .botanical-art,
+.section-head:focus-within .section-art,
+.site-footer:focus-within .footer-art{ animation:art-nod .8s ease; }
 
-/* ── crops.html 앱인앱 스마트스토어 카드 그리드 ───────────────────────────── */
-.store-grid{
-  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-3); margin-top:var(--sp-5);
-}
-@media (min-width:600px){ .store-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--sp-4); } }
-@media (min-width:1000px){ .store-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
-.store-card{
-  display:flex; flex-direction:column; min-width:0; overflow:hidden;
-  background:var(--card); border:1px solid var(--line); border-radius:var(--r-card);
-  scroll-margin-top:80px;
-}
-.store-thumb{
-  position:relative; width:100%; aspect-ratio:1/1; overflow:hidden;
-  background:var(--thumb-bg); border-bottom:1px solid var(--line);
-}
-.store-thumb .photo-slot,
-.photo-slot.photo-slot-square{
-  width:100%; height:100%; aspect-ratio:1/1; margin:0; padding:0;
-  border:0; border-radius:0; background:var(--thumb-bg);
-}
-.photo-slot-square img{ width:100%; height:100%; object-fit:cover; }
-.art-thumb{
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:10px; width:100%; height:100%; margin:0;
-}
-.art-thumb-img{ width:36%; max-width:112px; min-width:80px; opacity:.9; }
-.art-thumb-cap{ font-size:var(--fs-1); color:var(--quiet); letter-spacing:.02em; line-height:1.4; }
-.store-body{
-  display:flex; flex-direction:column; align-items:flex-start; gap:6px;
-  flex:1 1 auto; padding:var(--sp-4);
-}
-.store-card h3{
-  display:flex; align-items:center; gap:8px;
-  font-family:var(--font-serif); font-size:19px; font-weight:700;
-  letter-spacing:-.01em; line-height:1.4; color:var(--text);
-}
-.crop-dot{
-  display:inline-block; width:8px; height:8px; border-radius:50%; flex:none;
-  background:var(--dot-sage);
-}
-.crop-dot.tone-plum{ background:var(--dot-plum); }
-.crop-dot.tone-fresh{ background:var(--dot-fresh); }
-.crop-dot.tone-butter{ background:var(--dot-butter); }
-.crop-dot.tone-sage{ background:var(--dot-sage); }
-.store-product{ font-size:var(--fs-1); color:var(--quiet); line-height:1.5; }
-.store-price{
-  font-size:var(--fs-2); font-weight:700; color:var(--text); line-height:1.55;
-}
-.store-price-tag{
-  display:inline-block; margin-right:4px; font-size:var(--fs-1); font-weight:600; color:var(--quiet);
-}
-.store-rating{ font-size:var(--fs-1); color:var(--quiet); line-height:1.55; }
-.btn-store{
-  margin-top:auto; align-self:stretch; width:100%;
-  min-height:46px; padding:0 var(--sp-3);
-  border:1px solid var(--cta-bg); color:var(--cta-bg); background:transparent;
-  font-size:var(--fs-2); font-weight:700;
-}
-.btn-store:hover{ background:var(--cta-bg); color:var(--cta-text); border-color:var(--cta-bg); }
-.store-body .btn-store{ margin-top:var(--sp-2); }
-.memo-grid{ margin-top:var(--sp-4); align-items:start; }
-.memo-list li{ align-items:flex-start; }
-.memo-list b{ flex:none; }
-
-/* ── 푸터 — 선화 도장 + 기준일 ───────────────────────────────────────────── */
-.footer-mark{
-  display:flex; flex-direction:column; align-items:center; gap:6px;
-  padding-bottom:var(--sp-2);
-}
-.footer-art{ width:36px; height:36px; opacity:.65; }
-.site-footer p.footer-date{
-  max-width:none; text-align:center; font-size:var(--fs-1);
-  color:var(--quiet); letter-spacing:.04em;
+/* 모션 최소화 설정 존중 — 모든 전환·애니메이션·이동 멈춤, reveal은 즉시 표시 */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *, *::before, *::after{ transition:none !important; animation:none !important; }
+  html.reveal-ready .reveal{ opacity:1 !important; transform:none !important; }
 }
