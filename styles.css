@@ -53,6 +53,9 @@
   --note-line:#C9B27C;
 
   /* 사진 슬롯(사진 자리) — 점선 프레임 */
+  /* 작목 포인트 점(6~8px) 전용 색 — 카드 제목 앞 점 하나에만 */
+  --dot-sage:#5E8767; --dot-plum:#7A5A82; --dot-fresh:#86A95C; --dot-butter:#D6BE73;
+  --thumb-bg:#F5F1E6;      /* 사진 없는 카드의 따뜻한 미색 썸네일 바탕 */
   --slot-bg:#F5F2E9;
   --slot-line:#C9C2B0;
   --slot-mat:#E4DFD1;
@@ -97,6 +100,8 @@
     --fig-accent:#C98A9C;   --fig-ink:#EDC0CD;   --fig-soft:#2F1F25;
     --neutral-ink:#C3BFB2;  --neutral-soft:#262922;
     --note-bg:#2A2518; --note-ink:#E8D49C; --note-line:#6B5C3A;
+    --dot-sage:#8FB998; --dot-plum:#B798CC; --dot-fresh:#A9C883; --dot-butter:#E4CE8A;
+    --thumb-bg:#1D201A;
     --slot-bg:#1D1F19; --slot-line:#4A5044; --slot-mat:#2C3027;
   }
 }
@@ -111,6 +116,8 @@
   --fig-accent:#C98A9C;   --fig-ink:#EDC0CD;   --fig-soft:#2F1F25;
   --neutral-ink:#C3BFB2;  --neutral-soft:#262922;
   --note-bg:#2A2518; --note-ink:#E8D49C; --note-line:#6B5C3A;
+  --dot-sage:#8FB998; --dot-plum:#B798CC; --dot-fresh:#A9C883; --dot-butter:#E4CE8A;
+  --thumb-bg:#1D201A;
   --slot-bg:#1D1F19; --slot-line:#4A5044; --slot-mat:#2C3027;
 }
 
@@ -242,7 +249,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .status-bar-main .status-note{ color:var(--quiet); }
 .status-dot{
   width:8px; height:8px; flex:none; border-radius:50%;
-  background:var(--fig-accent);
+  background:var(--cta-bg);
 }
 .status-bar-links{ display:flex; flex-wrap:wrap; gap:0 var(--sp-3); }
 .status-bar-links a{
@@ -273,15 +280,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 
 .badge{
   display:inline-flex; align-items:center; min-height:24px; padding:2px 10px;
+  border:1px solid var(--line);
   border-radius:var(--r-pill); font-size:var(--fs-1); font-weight:700; line-height:1.4;
-  letter-spacing:0; background:var(--neutral-soft); color:var(--neutral-ink);
+  letter-spacing:0; background:transparent; color:var(--quiet);
 }
-.badge-salad{ background:var(--salad-soft); color:var(--salad-ink); }
-.badge-melon{ background:var(--melon-soft); color:var(--melon-ink); }
-.badge-grape{ background:var(--grape-soft); color:var(--grape-ink); }
-.badge-fig{ background:var(--fig-soft); color:var(--fig-ink); }
-.badge-neutral{ background:var(--neutral-soft); color:var(--neutral-ink); }
-.badge-note{ background:var(--note-bg); color:var(--note-ink); }
+/* 60-30-10 — 배지에 작물색을 칠하지 않고 1px 선과 잉크 글자만 */
+.badge-salad, .badge-melon, .badge-grape, .badge-fig,
+.badge-neutral{ background:transparent; color:var(--quiet); border-color:var(--line); }
+.badge-note{ background:var(--note-bg); color:var(--note-ink); border-color:var(--note-line); }
 
 /* 작물 색 변수 묶음 — 카드·배지에만 상속 */
 .crop-salad{ --crop:var(--salad-accent); --crop-ink:var(--salad-ink); --crop-soft:var(--salad-soft); }
@@ -289,7 +295,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .crop-grape{ --crop:var(--grape-accent); --crop-ink:var(--grape-ink); --crop-soft:var(--grape-soft); }
 .crop-fig{   --crop:var(--fig-accent);   --crop-ink:var(--fig-ink);   --crop-soft:var(--fig-soft); }
 .crop-salad .badge, .crop-melon .badge, .crop-grape .badge, .crop-fig .badge{
-  background:var(--crop-soft); color:var(--crop-ink);
+  background:transparent; color:var(--quiet); border-color:var(--line);
 }
 
 .card{
@@ -383,10 +389,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
    ========================================================================== */
 .crop-card{
   display:flex; flex-direction:column; gap:var(--sp-3);
-  border-top:3px solid var(--crop, var(--line));
+  border-top:1px solid var(--line);
 }
 .crop-card .badge{ align-self:flex-start; }
-.crop-card h3{ font-size:var(--fs-4); letter-spacing:-.02em; line-height:1.3; }
+.crop-card h3{ display:flex; align-items:center; gap:8px; font-size:var(--fs-4); letter-spacing:-.02em; line-height:1.3; }
 .crop-card p{ flex:1 1 auto; }
 .card-link{
   display:inline-flex; align-items:center; gap:6px; min-height:44px; align-self:flex-start;
@@ -589,7 +595,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 /* 작목 상세 — 테이스트 노트 (귤메달식 카드) */
 .crop-detail{
   display:flex; flex-direction:column; gap:var(--sp-2);
-  border-top:3px solid var(--crop, var(--line));
+  border-top:1px solid var(--line);
 }
 .crop-detail .badges{ display:flex; flex-wrap:wrap; gap:6px; }
 .crop-detail h3{ font-size:var(--fs-4); font-weight:700; letter-spacing:-.02em; line-height:1.32; }
@@ -800,7 +806,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
   gap:var(--sp-2) var(--sp-4);
   margin-top:var(--sp-4); padding:var(--sp-4);
-  background:var(--fill); border-left:3px solid var(--salad-accent); border-radius:var(--r-card);
+  background:var(--fill); border-left:2px solid var(--cta-bg); border-radius:var(--r-card);
 }
 .cert-band-main{ display:grid; gap:2px; min-width:0; }
 .cert-band-title{
@@ -810,3 +816,133 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .cert-band-meta{ font-size:var(--fs-2); color:var(--quiet); line-height:1.65; }
 .cert-band .card-link{ margin-top:0; }
 @media (min-width:720px){ .cert-band{ padding:var(--sp-5); } }
+
+/* ==========================================================================
+   1차 개편 (2026-12-27) — 손그림 선화 · 그래도팜식 차분한 60-30-10 · 앱인앱 카드
+   ========================================================================== */
+/* ── 손그림 단색 선화 ─────────────────────────────────────────────────────── */
+.botanical-art{ display:block; height:auto; flex:none; object-fit:contain; }
+/* 다크모드: 먹색 선화를 크림색 선으로 자동 반전 (brightness 0 → invert → 살짝 sepia) */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .botanical-art{
+    filter: brightness(0) invert(0.92) sepia(0.08);
+  }
+}
+:root[data-theme="dark"] .botanical-art{
+  filter: brightness(0) invert(0.92) sepia(0.08);
+}
+
+/* 홈 섹션 머리 오른쪽 여백 선화 (art-grape · art-lettuce 48~56px, opacity .78) */
+.section-head-art{
+  flex-direction:row; align-items:flex-start; justify-content:space-between; gap:var(--sp-4);
+}
+.section-head-text{ display:flex; flex-direction:column; gap:var(--sp-2); min-width:0; }
+.section-art{ width:48px; height:48px; opacity:.78; margin-top:2px; }
+@media (min-width:720px){ .section-art{ width:56px; height:56px; } }
+
+/* crops.html 3초 요약 표 위 — 5개 작물 선화 한 줄 (36~44px, 여유 간격) */
+.art-lead{
+  display:flex; align-items:center; justify-content:center;
+  gap:clamp(18px, 5vw, 44px); margin-top:var(--sp-5);
+}
+.art-lead-img{ width:36px; height:36px; }
+@media (min-width:720px){ .art-lead-img{ width:44px; height:44px; } }
+
+/* ── 홈 히어로 — 에디토리얼 풀와이드 ──────────────────────────────────────── */
+.hero-editorial{ padding-bottom:var(--sp-5); }
+.hero-editorial .actions{ margin-top:var(--sp-4); }
+.hero-editorial .hero-facts{ margin-top:var(--sp-5); }
+.hero-media{ margin-top:var(--sp-6); }
+.hero-media .photo-slot.photo-slot-hero{
+  margin:0; border-radius:0; border-left:0; border-right:0; aspect-ratio:4/3;
+}
+@media (min-width:720px){
+  .hero-media{ max-width:1360px; margin:var(--sp-7) auto 0; padding-inline:var(--sp-5); }
+  .hero-media .photo-slot.photo-slot-hero{
+    aspect-ratio:21/9; border:1px solid var(--line); border-radius:var(--r-card);
+  }
+  .hero-editorial .hero-facts{ margin-top:var(--sp-6); }
+}
+
+/* 홈 비수기 카드 — 한 줄 요약 + 지난 시즌 참고가 링크 */
+.note-card p.season-brief{
+  margin-top:var(--sp-3); padding-top:var(--sp-3); border-top:1px solid var(--line);
+  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
+  letter-spacing:-.01em; color:var(--text);
+}
+.price-link-row{ margin-top:var(--sp-2); }
+
+/* ── crops.html 앱인앱 스마트스토어 카드 그리드 ───────────────────────────── */
+.store-grid{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-3); margin-top:var(--sp-5);
+}
+@media (min-width:600px){ .store-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--sp-4); } }
+@media (min-width:1000px){ .store-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+.store-card{
+  display:flex; flex-direction:column; min-width:0; overflow:hidden;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r-card);
+  scroll-margin-top:80px;
+}
+.store-thumb{
+  position:relative; width:100%; aspect-ratio:1/1; overflow:hidden;
+  background:var(--thumb-bg); border-bottom:1px solid var(--line);
+}
+.store-thumb .photo-slot,
+.photo-slot.photo-slot-square{
+  width:100%; height:100%; aspect-ratio:1/1; margin:0; padding:0;
+  border:0; border-radius:0; background:var(--thumb-bg);
+}
+.photo-slot-square img{ width:100%; height:100%; object-fit:cover; }
+.art-thumb{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; width:100%; height:100%; margin:0;
+}
+.art-thumb-img{ width:36%; max-width:112px; min-width:80px; opacity:.9; }
+.art-thumb-cap{ font-size:var(--fs-1); color:var(--quiet); letter-spacing:.02em; line-height:1.4; }
+.store-body{
+  display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+  flex:1 1 auto; padding:var(--sp-4);
+}
+.store-card h3{
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--font-serif); font-size:19px; font-weight:700;
+  letter-spacing:-.01em; line-height:1.4; color:var(--text);
+}
+.crop-dot{
+  display:inline-block; width:8px; height:8px; border-radius:50%; flex:none;
+  background:var(--dot-sage);
+}
+.crop-dot.tone-plum{ background:var(--dot-plum); }
+.crop-dot.tone-fresh{ background:var(--dot-fresh); }
+.crop-dot.tone-butter{ background:var(--dot-butter); }
+.crop-dot.tone-sage{ background:var(--dot-sage); }
+.store-product{ font-size:var(--fs-1); color:var(--quiet); line-height:1.5; }
+.store-price{
+  font-size:var(--fs-2); font-weight:700; color:var(--text); line-height:1.55;
+}
+.store-price-tag{
+  display:inline-block; margin-right:4px; font-size:var(--fs-1); font-weight:600; color:var(--quiet);
+}
+.store-rating{ font-size:var(--fs-1); color:var(--quiet); line-height:1.55; }
+.btn-store{
+  margin-top:auto; align-self:stretch; width:100%;
+  min-height:46px; padding:0 var(--sp-3);
+  border:1px solid var(--cta-bg); color:var(--cta-bg); background:transparent;
+  font-size:var(--fs-2); font-weight:700;
+}
+.btn-store:hover{ background:var(--cta-bg); color:var(--cta-text); border-color:var(--cta-bg); }
+.store-body .btn-store{ margin-top:var(--sp-2); }
+.memo-grid{ margin-top:var(--sp-4); align-items:start; }
+.memo-list li{ align-items:flex-start; }
+.memo-list b{ flex:none; }
+
+/* ── 푸터 — 선화 도장 + 기준일 ───────────────────────────────────────────── */
+.footer-mark{
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding-bottom:var(--sp-2);
+}
+.footer-art{ width:36px; height:36px; opacity:.65; }
+.site-footer p.footer-date{
+  max-width:none; text-align:center; font-size:var(--fs-1);
+  color:var(--quiet); letter-spacing:.04em;
+}
