@@ -16,4 +16,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://soli-forest-web.vercel.app/sitemap.xml
+Sitemap: https://soliforest.com/sitemap.xml
