@@ -1,5 +1,5 @@
 # 솔이숲농장 공식 웹사이트 — robots.txt
-# 실제 도메인 확정 시 status.json의 "site_url"만 교체
+# 운영 도메인: https://soliforest.com · 기준일: 2026-12-27
 User-agent: *
 Allow: /
 

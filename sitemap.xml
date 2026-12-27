@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 실제 도메인 확정 시 status.json의 site_url을 바꿔 다시 생성하면 이 파일의 URL과 canonical·og:url·JSON-LD가 한 번에 치환됩니다. -->
+<!-- 솔이숲농장 공식 웹사이트 — https://soliforest.com 기준 (status.json의 site_url에서 생성) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://soliforest.com/</loc>
