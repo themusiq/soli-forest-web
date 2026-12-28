@@ -7,9 +7,9 @@
 <meta name="description" content="솔이숲농장에 많이 들어온 질문 20개. 주문, 품절·재입고, 가격·지난 시즌 참고가, 배송비·합배송, 보관법, 파손 보상, 무농약 인증 정보.">
 <meta name="google-site-verification" content="wQbbueHhoPxpZ-4g2NCUNaTB92ToppN3zFxI01X31Kc" />
 <meta name="naver-site-verification" content="5be9e720f830b8245576a90c83d40688195f03d9" />
-<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)" data-theme-color="light">
-<meta name="theme-color" content="#12130F" media="(prefers-color-scheme: dark)" data-theme-color="dark">
-<script>try{var t=localStorage.getItem('soli_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#FAF8F3" data-theme-color="light">
+<meta name="theme-color" content="#12130F" media="not all" data-theme-color="dark">
+<script>try{var t=localStorage.getItem('soli_theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
 <link rel="canonical" href="https://soliforest.com/faq.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -86,7 +86,7 @@
       <p class="fine">문의는 스레드 DM(@soli_forest) 또는 네이버 스마트스토어 문의로 받습니다.</p>
     </div>
     <nav class="footer-links" aria-label="외부 채널">
-      <a href="https://m.smartstore.naver.com/soli_forest" target="_blank" rel="noopener">네이버 스마트스토어 <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="https://mkt.shopping.naver.com/link/69fc1e6ec3c3252792cb99cf" target="_blank" rel="noopener noreferrer">네이버 스마트스토어 <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.threads.com/@soli_forest" target="_blank" rel="noopener">스레드 @soli_forest <span class="arrow" aria-hidden="true">↗</span></a>
     </nav>
     <p class="copy">© 2026 솔이숲농장</p>
@@ -109,7 +109,6 @@
   var KEY='soli_theme', root=document.documentElement;
   var btn=document.querySelector('.theme-toggle');
   var metas=document.querySelectorAll('meta[name="theme-color"][data-theme-color]');
-  var mq=window.matchMedia('(prefers-color-scheme: dark)');
   function syncMeta(theme){
     for(var i=0;i<metas.length;i++){
       var on=metas[i].getAttribute('data-theme-color')===theme;
@@ -119,9 +118,10 @@
   function apply(theme){ root.dataset.theme=theme; syncMeta(theme); }
   var saved=null;
   try{ saved=localStorage.getItem(KEY); }catch(e){}
-  if(saved==='light'||saved==='dark'){ apply(saved); }
+  var initial = saved==='dark' ? 'dark' : 'light';
+  apply(initial);
   if(btn){ btn.addEventListener('click', function(){
-    var now=root.dataset.theme || (mq.matches ? 'dark' : 'light');
+    var now=root.dataset.theme==='dark' ? 'dark' : 'light';
     var next=now==='dark' ? 'light' : 'dark';
     try{ localStorage.setItem(KEY, next); }catch(e){}
     apply(next);

@@ -88,26 +88,9 @@
 }
 
 /* 다크 모드 — 차분한 먹색 + 짙은 밤 톤. 변수 이름만 다시 정의
-   같은 변수 세트를 두 셀렉터에 그대로 적용합니다(값을 바꿀 때는 둘 다 함께)
-   ① OS가 다크이고 사용자가 '라이트'를 고르지 않았을 때의 자동 모드
-   ② 사용자가 헤더 버튼으로 직접 '다크'를 골랐을 때(:root[data-theme="dark"]) */
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --bg:#12130F; --card:#1A1C17; --fill:#23261F; --line:#363A31;
-    --text:#EFEBE1; --quiet:#C3BFB2; --faint:#A7A396;
-    --cta-bg:#E8E1CE; --cta-text:#1A1C17; --cta-bg-hover:#F4EEDD; --focus:#E8E1CE;
-    --salad-accent:#8FB998; --salad-ink:#C3E0C5; --salad-soft:#1E2A1E;
-    --melon-accent:#D98B80; --melon-ink:#F3C4BD; --melon-soft:#32201D;
-    --grape-accent:#B798CC; --grape-ink:#DCC7EA; --grape-soft:#2A2232;
-    --fig-accent:#C98A9C;   --fig-ink:#EDC0CD;   --fig-soft:#2F1F25;
-    --neutral-ink:#C3BFB2;  --neutral-soft:#262922;
-    --note-bg:#2A2518; --note-ink:#E8D49C; --note-line:#6B5C3A;
-    --dot-sage:#8FB998; --dot-plum:#B798CC; --dot-fresh:#A9C883; --dot-butter:#E4CE8A;
-    --thumb-bg:#1D201A;
-    --slot-bg:#1D1F19; --slot-line:#4A5044; --slot-mat:#2C3027;
-  }
-}
+   2026-12-28 ray — 첫 방문은 기기 설정과 무관하게 무조건 라이트(흰색).
+   다크는 사용자가 헤더 버튼으로 직접 고를 때(:root[data-theme="dark"])에만 적용한다.
+   (OS 자동 @media prefers-color-scheme: dark 규칙은 없다) */
 :root[data-theme="dark"]{
   color-scheme: dark;
   --bg:#12130F; --card:#1A1C17; --fill:#23261F; --line:#363A31;
@@ -218,10 +201,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
 }
 .theme-toggle .icon-sun{ display:none; }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .theme-toggle .icon-sun{ display:block; }
-  :root:not([data-theme="light"]) .theme-toggle .icon-moon{ display:none; }
-}
 :root[data-theme="dark"] .theme-toggle .icon-sun{ display:block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon{ display:none; }
 @media (max-width:719.98px){
@@ -254,6 +233,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   font-size:var(--fs-1); font-weight:700; color:var(--text);
   text-decoration:underline; text-underline-offset:4px;
 }
+
+/* ==========================================================================
+   출하 알림 1개 CTA — 비수기 방문자가 빈손으로 나가지 않도록 조용한 1줄 띠
+   (홈: 히어로 상태 바 바로 아래 / order: 상태 카드 버튼 + 안내 한 줄)
+   ========================================================================== */
+.ship-alert{ background:var(--note-bg); border-bottom:1px solid var(--note-line); }
+.ship-alert-inner{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:0 var(--sp-4); padding-block:6px;
+}
+.ship-alert-note{ font-size:var(--fs-1); line-height:1.6; color:var(--note-ink); }
+.ship-alert-note b{ font-weight:700; }
+.ship-alert-link{
+  display:inline-flex; align-items:center; gap:6px; min-height:44px;
+  font-size:var(--fs-2); font-weight:700; color:var(--note-ink);
+  text-decoration:underline; text-underline-offset:4px;
+}
+.ship-alert-link:hover{ text-decoration-thickness:2px; }
+.ship-alert-hint{ margin-top:10px; font-size:var(--fs-1); line-height:1.6; color:var(--quiet); }
 
 /* ==========================================================================
    버튼 · 배지 · 기본 블록
@@ -1148,14 +1146,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 
 /* ==========================================================================
-   손그림 단색 선화 — 다크모드 자동 반전 (먹색 선 → 크림색 선)
+   손그림 단색 선화 — 다크 선택 시 반전 (먹색 선 → 크림색 선)
    ========================================================================== */
 .botanical-art{ display:block; height:auto; flex:none; object-fit:contain; }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .botanical-art{
-    filter: brightness(0) invert(0.92) sepia(0.08);
-  }
-}
 :root[data-theme="dark"] .botanical-art{
   filter: brightness(0) invert(0.92) sepia(0.08);
 }
