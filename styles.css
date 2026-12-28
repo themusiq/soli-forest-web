@@ -916,9 +916,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   display:inline-block; margin-right:4px; font-size:var(--fs-1); font-weight:600; color:var(--quiet);
 }
 
-/* 2026-12-28 지난 시즌 사실 한 줄 페이드 박스 (.review-ticker / .farm-notes-fade)
+/* 2026-12-29 실제 스마트스토어 후기 한 줄 페이드 박스 (.review-ticker / .farm-notes-fade)
    영화 엔딩크레딧처럼 한 줄이 부드럽게 뜨고 3.5초 머문 뒤 위로 스르르 올라가며 사라진다.
-   데이터: crops.html ROTATE_ITEMS 배열 — 탭/호버 시 일시정지, prefers-reduced-motion 시 첫 줄 고정 + '다음 기록' 버튼 */
+   데이터: crops.html ROTATE_ITEMS 배열(실제 후기 26건) — 탭/호버 시 일시정지, prefers-reduced-motion 시 첫 줄 고정 + '다음 후기' 버튼 */
 .section-notes{ padding-block:clamp(20px, 3vw, 40px); }
 .review-ticker{
   position:relative; display:flex; flex-direction:column; align-items:center; gap:6px;
@@ -934,7 +934,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   position:relative; display:grid; place-items:center; width:100%;
   font-family:var(--font-serif); font-size:clamp(17px, 1.3vw + 11px, 22px); font-weight:600;
   line-height:1.55; letter-spacing:-.01em; color:var(--text);
-  min-height:calc(1.55em * 2);
+  /* 2026-12-29 실제 후기 26건 — 모바일 가장 긴 후기(4줄)까지 자리를 미리 잡아 둬 후기가 바뀔 때 아래 내용이 튀지 않는다 */
+  min-height:calc(1.55em * 4);
 }
 .ticker-line{
   grid-area:1 / 1; margin:0; max-width:100%; text-wrap:balance;
@@ -946,7 +947,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .ticker-line.is-leaving{ opacity:0; transform:translateY(-18px); }
 .ticker-line.is-reset{ transition:none !important; opacity:0; transform:translateY(16px); }
 @media (min-width:640px){
-  .ticker-stage{ min-height:1.55em; }
+  .ticker-stage{ min-height:calc(1.55em * 2); }   /* PC는 가장 긴 후기도 2줄 — 2줄 자리 고정 */
 }
 .ticker-foot{
   display:flex; flex-direction:column; align-items:center; gap:0 var(--sp-3);
@@ -1184,7 +1185,7 @@ html.reveal-ready .reveal.is-in{
   /* 히어로 슬라이드쇼: 1번 컷 고정(JS도 자동 넘김을 시작하지 않음) · 컨트롤 숨김 */
   .hero-slide{ transition:none !important; }
   .hero-controls{ display:none; }
-  /* 지난 시즌 한 줄 박스: 첫 줄 고정 + 작은 '다음 기록' 버튼 (자동 넘김 JS 미시작) */
+  /* 실제 후기 한 줄 박스: 첫 줄 고정 + 작은 '다음 후기' 버튼 (자동 넘김 JS 미시작) */
   .ticker-pause{ display:none; }
   .ticker-next{ display:inline-flex; }
 }
