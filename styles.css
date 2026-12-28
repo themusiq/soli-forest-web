@@ -358,7 +358,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 
 /* ==========================================================================
-   홈 — 100% 풀블리드 히어로 (IMG_8265 · 하단 다크 그라데이션 스크림 위 흰 명조 카피)
+   홈 — 100% 풀블리드 히어로 (실사 사진이 주인공 · 작고 단정한 카피 + 상태 바를 히어로 안에)
    ========================================================================== */
 .hero-full{
   position:relative; display:flex; flex-direction:column; justify-content:flex-end;
@@ -366,6 +366,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   background:#12150f; color:#ffffff;
 }
 @media (min-width:720px){ .hero-full{ min-height:78vh; } }
+/* 히어로 안 하단 상태 바 — 사진·스크림 위에서 흰 글자, 상태 값은 status.json 그대로 */
+.hero-full .status-bar{
+  position:relative; z-index:1; background:rgba(8,10,7,.62);
+  border-top:1px solid rgba(255,255,255,.2); border-bottom:0;
+}
+.hero-full .status-bar-main,
+.hero-full .status-bar-main .status-note{ color:#ffffff; }
+.hero-full .status-dot{ background:#ffffff; }
+.hero-full .status-bar-links a{ color:#ffffff; }
 .hero-figure{ position:absolute; inset:0; z-index:-2; margin:0; overflow:hidden; }
 .hero-img{ width:100%; height:100%; object-fit:cover; object-position:50% 50%; }
 /* 2026-12-28 21번 개선 — 농장 내부 풍경 3장 크로스페이드 슬라이드쇼 (JS가 6초마다 .is-active 교체) */
@@ -400,24 +409,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .hero-scrim{
   position:absolute; inset:0; z-index:-1; pointer-events:none;
   background:linear-gradient(to top,
-    rgba(8,10,7,.92) 0%, rgba(8,10,7,.74) 30%, rgba(8,10,7,.46) 56%,
-    rgba(8,10,7,.14) 80%, rgba(8,10,7,0) 100%);
+    rgba(8,10,7,.96) 0%, rgba(8,10,7,.9) 24%, rgba(8,10,7,.8) 46%,
+    rgba(8,10,7,.6) 60%, rgba(8,10,7,.3) 76%, rgba(8,10,7,.08) 90%, rgba(8,10,7,0) 100%);
 }
-.hero-copy{ position:relative; padding-top:64px; padding-bottom:clamp(28px, 4.5vw, 56px); }
+.hero-copy{ position:relative; padding-top:32px; padding-bottom:clamp(10px, 1.8vw, 18px); }
 .hero-eyebrow{
-  font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
-  color:#ffffff; line-height:1.5; text-shadow:0 1px 14px rgba(0,0,0,.45);
+  font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  color:#ffffff; line-height:1.5; text-shadow:0 1px 10px rgba(0,0,0,.55);
 }
 .hero-title{
-  margin-top:10px; font-family:var(--font-serif); color:#ffffff;
-  font-size:var(--fs-5); font-weight:700; line-height:1.16; letter-spacing:-.03em;
-  text-shadow:0 2px 22px rgba(0,0,0,.4);
+  margin-top:6px; font-family:var(--font-serif); color:#ffffff;
+  font-size:clamp(26px, 7vw, 42px); font-weight:700; line-height:1.18; letter-spacing:-.03em;
+  text-shadow:0 2px 18px rgba(0,0,0,.5);
 }
+@media (min-width:720px){ .hero-title{ font-size:clamp(32px, 3.6vw, 44px); } }
 .hero-sub{
-  margin-top:16px; color:#ffffff; font-size:var(--fs-2); line-height:1.72;
-  max-width:46ch; text-shadow:0 1px 12px rgba(0,0,0,.5);
+  margin-top:8px; color:#ffffff; font-size:var(--fs-1); line-height:1.6;
+  max-width:48ch; text-shadow:0 1px 10px rgba(0,0,0,.6);
 }
-.hero-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+@media (min-width:720px){ .hero-sub{ font-size:14px; } }
+.hero-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.hero-actions .btn{ min-height:44px; padding:0 16px; font-size:var(--fs-1); }
 .btn-hero-primary{ background:#FBF9F3; border-color:#FBF9F3; color:#1B201B; }
 .btn-hero-primary:hover{ background:#ffffff; border-color:#ffffff; }
 .btn-hero-ghost{ background:rgba(8,10,7,.28); border-color:#ffffff; color:#ffffff; }
@@ -574,6 +586,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   margin-top:var(--sp-3); font-size:var(--fs-3); line-height:1.9; color:var(--text);
 }
 .summary-text .link-inline{ white-space:nowrap; }
+/* 농부 소개 — 얼굴 사진(촬영 전) 자리는 빈 회색 박스 대신 담담한 텍스트 블록으로 */
+.farmer-note{
+  margin-top:var(--sp-4); padding-top:var(--sp-3); border-top:1px solid var(--line);
+}
+.farmer-kicker{
+  font-size:var(--fs-1); font-weight:700; letter-spacing:.14em; color:var(--quiet); line-height:1.5;
+}
+.farmer-text{
+  margin-top:6px; max-width:64ch; font-size:var(--fs-2); line-height:1.78; color:var(--text);
+}
 /* ABOUT THE FARM — 한눈에 스캔되는 사실 그리드 4항목 (모바일 2×2 / PC 4열) */
 .fact-grid{
   display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--sp-4);
