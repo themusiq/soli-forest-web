@@ -918,6 +918,69 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   display:inline-block; margin-right:4px; font-size:var(--fs-1); font-weight:600; color:var(--quiet);
 }
 
+/* 2026-12-28 지난 시즌 사실 한 줄 페이드 박스 (.review-ticker / .farm-notes-fade)
+   영화 엔딩크레딧처럼 한 줄이 부드럽게 뜨고 3.5초 머문 뒤 위로 스르르 올라가며 사라진다.
+   데이터: crops.html ROTATE_ITEMS 배열 — 탭/호버 시 일시정지, prefers-reduced-motion 시 첫 줄 고정 + '다음 기록' 버튼 */
+.section-notes{ padding-block:clamp(20px, 3vw, 40px); }
+.review-ticker{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding:clamp(22px, 3.2vw, 32px) clamp(18px, 4vw, 48px) clamp(14px, 2vw, 20px);
+  background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  text-align:center; overflow:hidden;
+}
+.ticker-kicker{
+  font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--quiet); line-height:1.5;
+}
+.ticker-stage{
+  position:relative; display:grid; place-items:center; width:100%;
+  font-family:var(--font-serif); font-size:clamp(17px, 1.3vw + 11px, 22px); font-weight:600;
+  line-height:1.55; letter-spacing:-.01em; color:var(--text);
+  min-height:calc(1.55em * 2);
+}
+.ticker-line{
+  grid-area:1 / 1; margin:0; max-width:100%; text-wrap:balance;
+  opacity:0; transform:translateY(16px);
+  transition:opacity .55s ease, transform .65s cubic-bezier(.2,.6,.2,1);
+  will-change:opacity, transform;
+}
+.ticker-line.is-active{ opacity:1; transform:translateY(0); }
+.ticker-line.is-leaving{ opacity:0; transform:translateY(-18px); }
+.ticker-line.is-reset{ transition:none !important; opacity:0; transform:translateY(16px); }
+@media (min-width:640px){
+  .ticker-stage{ min-height:1.55em; }
+}
+.ticker-foot{
+  display:flex; flex-direction:column; align-items:center; gap:0 var(--sp-3);
+  font-size:var(--fs-1); color:var(--quiet); line-height:1.6;
+}
+@media (min-width:640px){
+  .ticker-foot{ flex-direction:row; justify-content:center; flex-wrap:wrap; gap:0 18px; }
+}
+.ticker-caption{ color:var(--quiet); }
+.ticker-link{
+  display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 2px;
+  color:var(--cta-bg); font-weight:700; text-decoration:underline; text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+.ticker-link:hover{ text-decoration-thickness:2px; }
+.ticker-pause{
+  position:absolute; top:6px; right:6px; display:inline-flex; align-items:center; justify-content:center;
+  width:44px; height:44px; padding:0; border:0; border-radius:50%;
+  background:transparent; color:var(--quiet); cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.ticker-pause:hover{ background:var(--fill); }
+.ticker-ico{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.ticker-ico-play{ display:none; fill:currentColor; stroke:none; }
+.ticker-pause[aria-pressed="true"] .ticker-ico-pause{ display:none; }
+.ticker-pause[aria-pressed="true"] .ticker-ico-play{ display:block; }
+.ticker-next{
+  display:none; align-items:center; min-height:44px; padding:0 14px; margin-top:2px;
+  border:1px solid var(--line); border-radius:var(--r-pill); background:transparent;
+  color:var(--text); font-size:var(--fs-1); font-weight:700; cursor:pointer;
+}
+.ticker-next:hover{ background:var(--fill); }
+
 /* 작물 상세 팝업(<dialog>) — ESC·배경 클릭·닫기 버튼으로 닫힘, 모바일은 사진 위·내용 아래 / PC는 2열 */
 .crop-dialog{
   width:min(880px, calc(100vw - 24px)); max-width:none; max-height:calc(100svh - 24px);
@@ -1128,4 +1191,7 @@ html.reveal-ready .reveal.is-in{
   /* 히어로 슬라이드쇼: 1번 컷 고정(JS도 자동 넘김을 시작하지 않음) · 컨트롤 숨김 */
   .hero-slide{ transition:none !important; }
   .hero-controls{ display:none; }
+  /* 지난 시즌 한 줄 박스: 첫 줄 고정 + 작은 '다음 기록' 버튼 (자동 넘김 JS 미시작) */
+  .ticker-pause{ display:none; }
+  .ticker-next{ display:inline-flex; }
 }
