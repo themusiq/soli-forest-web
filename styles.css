@@ -55,6 +55,12 @@
   --note-ink:#6A5324;
   --note-line:#C9B27C;
 
+  /* 2026-12-30 작물 달력 4단계 — harvest(수확·판매) > grow(정식·생육) > seed(파종·육묘) > off(그 밖의 달)
+     진한 톤 → 중간 톤 → 밝은 톤 + 점선 테두리 → 연한 무채색. 글자 명암비는 모두 4.5:1 이상 */
+  --cal-harvest-bg:#2E4234; --cal-harvest-fg:#FBF9F3;
+  --cal-grow-bg:#4E7359;    --cal-grow-fg:#F7FAF6;
+  --cal-seed-bg:#EAF2E7;    --cal-seed-fg:#2E4234; --cal-seed-line:#4E7359;
+
   /* 작목 포인트 점(6~8px) 전용 색 — 카드 제목 앞 점 하나에만 */
   --dot-sage:#5E8767; --dot-plum:#7A5A82; --dot-fresh:#86A95C; --dot-butter:#D6BE73;
   --thumb-bg:#F5F1E6;      /* 사진 없는 카드의 따뜻한 미색 썸네일 바탕 */
@@ -102,6 +108,9 @@
   --fig-accent:#C98A9C;   --fig-ink:#EDC0CD;   --fig-soft:#2F1F25;
   --neutral-ink:#C3BFB2;  --neutral-soft:#262922;
   --note-bg:#2A2518; --note-ink:#E8D49C; --note-line:#6B5C3A;
+  --cal-harvest-bg:#E8E1CE; --cal-harvest-fg:#1A1C17;
+  --cal-grow-bg:#3F5B48;    --cal-grow-fg:#E9F1E6;
+  --cal-seed-bg:#1E2A1E;    --cal-seed-fg:#C3E0C5; --cal-seed-line:#8FB998;
   --dot-sage:#8FB998; --dot-plum:#B798CC; --dot-fresh:#A9C883; --dot-butter:#E4CE8A;
   --thumb-bg:#1D201A;
   --slot-bg:#1D1F19; --slot-line:#4A5044; --slot-mat:#2C3027;
@@ -694,14 +703,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
    작목 · 시즌 — 작물 달력 · 3초 요약 표 · 잡지형 1:1 작물 그리드
    ========================================================================== */
 .legend{
-  display:flex; flex-wrap:wrap; gap:var(--sp-2) var(--sp-4);
+  display:grid; grid-template-columns:repeat(2, max-content); gap:var(--sp-2) var(--sp-5);
   font-size:var(--fs-1); font-weight:600; color:var(--quiet);
 }
+@media (min-width:720px){ .legend{ display:flex; flex-wrap:wrap; gap:var(--sp-2) var(--sp-4); } }
 .legend span{ display:inline-flex; align-items:center; gap:8px; }
 .sw{ width:14px; height:14px; border-radius:2px; display:inline-block; flex:none; }
-.sw.on{ background:var(--text); }
-.sw.seed{ background:var(--fill); border:1px solid var(--faint); }
-.sw.off{ background:var(--card); border:1px solid var(--line); }
+.sw.harvest{ background:var(--cal-harvest-bg); }
+.sw.grow{ background:var(--cal-grow-bg); }
+.sw.seed{ background:var(--cal-seed-bg); border:1.5px dashed var(--cal-seed-line); }
+.sw.off{ background:var(--fill); border:1px solid var(--line); }
 
 .cal{
   margin-top:var(--sp-4); padding:var(--sp-1) var(--sp-3); background:var(--card);
@@ -723,8 +734,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   font-size:12px; font-weight:600; line-height:1;
   background:var(--fill); color:var(--faint);
 }
-.cal-cells .c.seed{ background:var(--card); border:1px solid var(--faint); color:var(--quiet); }
-.cal-cells .c.on{ background:var(--text); color:var(--bg); font-weight:700; }
+.cal-cells .c.seed{ background:var(--cal-seed-bg); color:var(--cal-seed-fg); border:1.5px dashed var(--cal-seed-line); font-weight:700; }
+.cal-cells .c.grow{ background:var(--cal-grow-bg); color:var(--cal-grow-fg); font-weight:700; }
+.cal-cells .c.harvest{ background:var(--cal-harvest-bg); color:var(--cal-harvest-fg); font-weight:700; }
 @media (min-width:720px){
   .cal{ padding:var(--sp-1) var(--sp-4); }
   .cal-row{ grid-template-columns:220px minmax(0,1fr); gap:var(--sp-4); align-items:center; padding-block:var(--sp-4); }
@@ -962,7 +974,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   .crop-dialog-body{ padding:28px; }
 }
 
-/* 작목 메모 · 그 밖의 제철 작물 — 카드 상자 없이 미니 캡션 리스트 */
+/* 작물 한 줄 메모 · 그 밖의 제철 작물 — 2026-12-30 나열식 문장 → 작은 시맨틱 표 (작물 | 시기 | 한 줄 특징) */
 .memo-grid{
   display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-5);
   margin-top:clamp(40px, 6vw, 72px);
@@ -971,15 +983,41 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
   letter-spacing:-.01em; line-height:1.4;
 }
-.plain-list{ list-style:none; padding:0; margin-top:var(--sp-2); display:grid; }
-.plain-list li{
-  display:flex; flex-wrap:wrap; gap:2px 12px; align-items:baseline;
-  padding-block:12px; border-top:1px solid var(--line);
-  font-size:var(--fs-2); color:var(--text); line-height:1.65;
+.memo-table{ width:100%; margin-top:var(--sp-2); border-collapse:collapse; }
+.memo-table th, .memo-table td{
+  padding:11px 0; border-top:1px solid var(--line); text-align:left; vertical-align:top;
+  font-size:var(--fs-2); line-height:1.55;
 }
-.plain-list li:last-child{ border-bottom:1px solid var(--line); }
-.plain-list b{ font-weight:700; }
-.plain-list span{ color:var(--quiet); }
+.memo-table thead th{
+  border-top:0; padding-top:0; font-size:var(--fs-1); font-weight:700;
+  color:var(--quiet); letter-spacing:.02em; white-space:nowrap;
+}
+.memo-table tbody th{ font-weight:700; color:var(--text); padding-right:12px; white-space:nowrap; }
+.memo-table td{ color:var(--quiet); }
+.memo-table tbody td + td, .memo-table tbody th + td{ padding-left:12px; }
+.memo-table tbody tr:last-child th, .memo-table tbody tr:last-child td{ border-bottom:1px solid var(--line); }
+.memo-none{ color:var(--faint); }
+@media (max-width:639px){
+  .memo-table thead{
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+  .memo-table, .memo-table tbody, .memo-table tr, .memo-table th, .memo-table td{ display:block; }
+  .memo-table tr{ padding:12px 0; border-top:1px solid var(--line); }
+  .memo-table thead + tbody tr:first-child{ border-top:0; padding-top:0; }
+  .memo-table tbody th{ padding:0 0 4px; border-top:0; }
+  .memo-table tbody td{
+    display:grid; grid-template-columns:76px minmax(0,1fr); gap:8px;
+    padding:2px 0; border-top:0;
+  }
+  .memo-table tbody td + td, .memo-table tbody th + td{ padding-left:0; }
+  .memo-table tbody td::before{
+    content:attr(data-label); font-size:var(--fs-1); font-weight:700;
+    color:var(--quiet); padding-top:2px; white-space:nowrap;
+  }
+  .memo-table tbody tr:last-child{ border-bottom:1px solid var(--line); }
+  .memo-table tbody tr:last-child th, .memo-table tbody tr:last-child td{ border-bottom:0; }
+}
 .memo-list li{ align-items:flex-start; }
 .memo-list b{ flex:none; }
 @media (min-width:800px){
