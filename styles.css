@@ -245,6 +245,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 .ship-alert-note{ font-size:var(--fs-1); line-height:1.6; color:var(--note-ink); }
 .ship-alert-note b{ font-weight:700; }
+.ship-alert-links{ display:flex; flex-wrap:wrap; align-items:center; gap:0 var(--sp-4); }
 .ship-alert-link{
   display:inline-flex; align-items:center; gap:6px; min-height:44px;
   font-size:var(--fs-2); font-weight:700; color:var(--note-ink);
@@ -406,9 +407,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .hero-pause[aria-pressed="true"] .hero-ico-play{ display:block; }
 .hero-scrim{
   position:absolute; inset:0; z-index:-1; pointer-events:none;
+  /* 2026-12-29 ray 승인 — 히어로 사진이 검게 덮여 보이지 않도록 스크림을 살짝 완화(글자 가독성은 text-shadow와 아래쪽 그라데이션이 받친다) */
   background:linear-gradient(to top,
-    rgba(8,10,7,.96) 0%, rgba(8,10,7,.9) 24%, rgba(8,10,7,.8) 46%,
-    rgba(8,10,7,.6) 60%, rgba(8,10,7,.3) 76%, rgba(8,10,7,.08) 90%, rgba(8,10,7,0) 100%);
+    rgba(8,10,7,.88) 0%, rgba(8,10,7,.8) 20%, rgba(8,10,7,.66) 40%,
+    rgba(8,10,7,.46) 56%, rgba(8,10,7,.22) 72%, rgba(8,10,7,.06) 86%, rgba(8,10,7,0) 100%);
 }
 .hero-copy{ position:relative; padding-top:32px; padding-bottom:clamp(10px, 1.8vw, 18px); }
 .hero-eyebrow{
@@ -524,49 +526,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   .principles{ grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--sp-6); border-top:0; }
   .principles li{ border-top:1px solid var(--line); border-bottom:0; padding-block:var(--sp-4); }
 }
-
-.cert-band{
-  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
-  gap:var(--sp-2) var(--sp-4);
-  margin-top:var(--sp-6); padding-block:var(--sp-4);
-  background:transparent; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+/* 인증 요약 1줄 (2026-12-29 홈 — 따로 떠 있던 CERTIFICATION 박스를 한 줄로) */
+.cert-line{
+  display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px;
+  margin-top:var(--sp-4); padding-top:var(--sp-4); border-top:1px solid var(--line);
+  font-size:var(--fs-2); line-height:1.7; color:var(--quiet);
 }
-.cert-band-main{ display:grid; gap:2px; min-width:0; }
-.cert-band-title{
-  font-family:var(--font-serif); font-size:var(--fs-4); font-weight:700;
-  letter-spacing:-.01em; line-height:1.35; color:var(--text);
-}
-.cert-band-meta{ font-size:var(--fs-2); color:var(--quiet); line-height:1.65; }
-.cert-band .card-link{ margin-top:0; }
-
-/* 홈 — 지금은 비수기 · 최근 상태 기록 · AT A GLANCE 요약 */
-.now-block{ max-width:780px; }
-.now-block .section-title{ margin-top:var(--sp-2); }
-.now-lead{ margin-top:var(--sp-3); color:var(--quiet); font-size:var(--fs-3); line-height:1.82; max-width:62ch; }
-.season-brief{
-  margin-top:var(--sp-4); padding-top:var(--sp-3); border-top:1px solid var(--line);
-  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
-  letter-spacing:-.01em; color:var(--text);
-}
-.price-link-row{ margin-top:var(--sp-2); }
-.now-actions{ display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-4); }
-.status-sub{
-  margin-top:var(--sp-6); font-family:var(--font-serif); font-size:var(--fs-3);
-  font-weight:700; letter-spacing:.01em; color:var(--text);
-}
-.status-history{ list-style:none; padding:0; margin-top:var(--sp-2); border-top:1px solid var(--line); }
-.status-history li{
-  display:grid; grid-template-columns:74px minmax(0,1fr); gap:2px 12px;
-  padding-block:10px; border-bottom:1px solid var(--line);
-  font-size:var(--fs-2); line-height:1.55;
-}
-.h-date{ font-size:var(--fs-1); font-weight:700; color:var(--quiet); padding-top:3px; letter-spacing:.02em; }
-.h-crop{ font-weight:700; color:var(--text); }
-.h-state{ grid-column:2; color:var(--quiet); }
-@media (min-width:720px){
-  .status-history li{ grid-template-columns:84px 110px minmax(0,1fr); align-items:baseline; }
-  .h-state{ grid-column:3; }
-}
+.cert-line b{ color:var(--text); font-weight:700; }
+.cert-line .card-link{ margin-top:0; }
 
 /* 2026-12-28 21번 개선 — 손그림 선화 배경 워터마크: 영역 한쪽 모서리에 크게(220~360px) 아주 희미하게(0.06)
    라이트/다크 자동 반전은 .botanical-art 필터 그대로 · pointer-events:none · aria-hidden · 부모 overflow hidden으로 가로 넘침 0 */
@@ -578,39 +545,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 .bg-art--br{ right:clamp(-12px, 2vw, 40px); bottom:-40px; }
 .bg-art--bl{ left:clamp(-12px, 2vw, 40px); bottom:-40px; }
-
-.summary-wrap{ max-width:900px; }
-.summary-text{
-  margin-top:var(--sp-3); font-size:var(--fs-3); line-height:1.9; color:var(--text);
-}
-.summary-text .link-inline{ white-space:nowrap; }
-/* 농부 소개 — 얼굴 사진(촬영 전) 자리는 빈 회색 박스 대신 담담한 텍스트 블록으로 */
-.farmer-note{
-  margin-top:var(--sp-4); padding-top:var(--sp-3); border-top:1px solid var(--line);
-}
-.farmer-kicker{
-  font-size:var(--fs-1); font-weight:700; letter-spacing:.14em; color:var(--quiet); line-height:1.5;
-}
-.farmer-text{
-  margin-top:6px; max-width:64ch; font-size:var(--fs-2); line-height:1.78; color:var(--text);
-}
-/* ABOUT THE FARM — 한눈에 스캔되는 사실 그리드 4항목 (모바일 2×2 / PC 4열) */
-.fact-grid{
-  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--sp-4);
-  margin-top:var(--sp-4); border-top:1px solid var(--line);
-}
-.fact-item{ display:grid; gap:3px; padding:var(--sp-3) 0; border-bottom:1px solid var(--line); min-width:0; }
-.fact-item dt{ font-size:var(--fs-1); font-weight:700; letter-spacing:.06em; color:var(--quiet); line-height:1.5; }
-.fact-item dd{ display:grid; gap:2px; min-width:0; }
-.fact-item dd b{
-  font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700;
-  letter-spacing:-.01em; line-height:1.4; color:var(--text);
-}
-.fact-item dd span{ font-size:var(--fs-1); color:var(--quiet); line-height:1.6; }
-@media (min-width:800px){
-  .fact-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); column-gap:var(--sp-4); }
-}
-.fact-links{ display:flex; flex-wrap:wrap; gap:0 var(--sp-4); margin-top:var(--sp-2); }
 
 /* 주문 안내의 현재 상태 카드 (order.html) — 카드 상자 없이 헤어라인 블록 */
 .note-card .status-line{
