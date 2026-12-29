@@ -925,8 +925,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   display:grid; grid-template-columns:minmax(0,1fr); max-height:calc(100svh - 24px);
   overflow-y:auto; overscroll-behavior:contain;
 }
-.crop-dialog-photo{ margin:0; background:var(--thumb-bg); aspect-ratio:4/3; overflow:hidden; }
-.crop-dialog-photo img{ display:block; width:100%; height:100%; object-fit:cover; }
+.crop-dialog-photo{ position:relative; margin:0; background:var(--thumb-bg); aspect-ratio:4/3; overflow:hidden; }
+/* 2026-12-29 Part 3 — 사진은 자기 틀 안에만 그린다(absolute + object-fit) → 사진이 아래 글자 영역을 절대 덮지 않는다 */
+.crop-dialog-photo img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
 .crop-dialog-close{
   position:absolute; top:8px; right:8px; z-index:2; display:inline-flex; align-items:center; justify-content:center;
   width:44px; height:44px; padding:0; border:0; border-radius:50%;
@@ -936,11 +937,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .crop-dialog-close:focus-visible{ outline:2px solid #ffffff; outline-offset:-4px; }
 .crop-dialog-close svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
 .crop-dialog-body{
+  /* 2026-12-29 Part 3 — 글자는 사진 아래 단색(--card) 영역에만. 이름·가격 등 글자 배경 대조 15:1 이상 */
+  position:relative; z-index:1; background:var(--card);
   display:flex; flex-direction:column; align-items:flex-start; gap:10px;
   padding:20px 20px 24px; min-width:0;
 }
+.crop-dialog-head{ display:flex; flex-direction:column; gap:4px; width:100%; }
 .crop-dialog-kicker{ font-size:var(--fs-1); font-weight:700; letter-spacing:.06em; color:var(--quiet); line-height:1.5; }
 .crop-dialog-title{ font-size:clamp(24px, 3.4vw, 34px); line-height:1.25; letter-spacing:-.02em; }
+.crop-price-note{ display:block; margin-top:3px; font-size:var(--fs-1); font-weight:500; color:var(--quiet); line-height:1.5; }
 .crop-dialog-facts{ display:grid; width:100%; margin-top:4px; border-top:1px solid var(--line); }
 .crop-dialog-facts > div{
   display:grid; grid-template-columns:94px minmax(0,1fr); gap:12px;
@@ -953,7 +958,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .crop-dialog-cta{ margin-top:6px; align-self:stretch; }
 @media (min-width:720px){
   .crop-dialog-inner{ grid-template-columns:46fr 54fr; }
-  .crop-dialog-photo{ aspect-ratio:auto; height:100%; }
+  .crop-dialog-photo{ aspect-ratio:auto; }
   .crop-dialog-body{ padding:28px; }
 }
 
@@ -1062,7 +1067,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .footer-inner{ display:grid; gap:var(--sp-3); }
 .footer-brand{ font-family:var(--font-serif); font-size:22px; font-weight:700; letter-spacing:.04em; color:var(--text); }
 .site-footer p{ font-size:var(--fs-2); color:var(--quiet); line-height:1.7; max-width:66ch; }
-.site-footer .fine{ font-size:var(--fs-1); color:var(--quiet); }
+.footer-id{ display:grid; gap:2px; }
+.footer-line{ font-size:var(--fs-1) !important; color:var(--quiet); }
 .footer-links{ display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-4); }
 .footer-links a{
   display:inline-flex; align-items:center; gap:4px; min-height:44px;
@@ -1075,10 +1081,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   padding-bottom:var(--sp-2);
 }
 .footer-art{ width:36px; height:36px; opacity:.65; }
-.site-footer p.footer-date{
-  max-width:none; text-align:center; font-size:var(--fs-1);
-  color:var(--quiet); letter-spacing:.04em;
-}
 
 /* ==========================================================================
    손그림 단색 선화 — 다크 선택 시 반전 (먹색 선 → 크림색 선)
