@@ -931,17 +931,31 @@
 
     function renderCard() {
       const counters = statusData.counters || {};
-      const crops = Array.isArray(statusData.crops) ? statusData.crops : [];
+      const baseCrops = Array.isArray(statusData.crops) ? statusData.crops : [];
       const recentLogs = Array.isArray(statusData.recent_logs) ? statusData.recent_logs : [];
+      const seen = new Set(baseCrops.map((c) => c.crop));
+      const extraCrops = Object.keys(WATERCOLOR_CROP_KEY)
+        .filter((name) => name !== "과일무" && !seen.has(name))
+        .map((name) => ({
+          crop: name,
+          last_date: "",
+          last_stage: "",
+          days_this_year: null,
+          typical_harvest_months: [],
+          care_note: ""
+        }));
+      const crops = [...baseCrops, ...extraCrops];
       if (!crops.length) return;
 
-      const current = crops.find((c) => c.crop === selectedCropName) || crops[0];
+      const resolvedName = selectedCropName === "과일무" ? "수박무" : selectedCropName;
+      const current = crops.find((c) => c.crop === resolvedName) || crops[0];
       selectedCropName = current.crop;
 
-      // 상단 실사 사진 경로 (../images/ 유지)
+      // 상단 실사 사진 경로 (없으면 해당 작물 4단계 수채화로 대체)
       const photoEl = document.getElementById("sfHeaderPhoto");
-      const photoPath = CROP_PHOTO_MAP[current.crop] || "../images/crop-grape.jpg";
-      photoEl.style.opacity = "0.52";
+      const wcKey = WATERCOLOR_CROP_KEY[current.crop];
+      const photoPath = CROP_PHOTO_MAP[current.crop] || (wcKey ? `../images/${wcKey}-stage-4.webp` : "../images/crop-grape.jpg");
+      photoEl.style.opacity = CROP_PHOTO_MAP[current.crop] ? "0.52" : "0.28";
       photoEl.src = photoPath;
       photoEl.alt = `${current.crop} 현장 사진`;
 
@@ -981,7 +995,7 @@
 
       // 핵심 숫자 3칸
       document.getElementById("sfTotalDays").textContent = `${counters.total_days ?? "-"}일`;
-      document.getElementById("sfYearDays").textContent = `${current.days_this_year ?? counters.days_in_year ?? "-"}일`;
+      document.getElementById("sfYearDays").textContent = current.days_this_year != null ? `${current.days_this_year}일` : "-";
       const hm = current.typical_harvest_months;
       const hmText = Array.isArray(hm)
         ? (hm.length === 0 ? "-" : hm.length === 1 ? `${hm[0]}월` : `${hm[0]}~${hm[hm.length - 1]}월`)
