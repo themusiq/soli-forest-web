@@ -230,12 +230,12 @@
       height: 100%;
       background: #f9faf8;
       transform-origin: 50% 18%;
-      animation: wcBreatheSway 4.8s ease-in-out infinite;
+      animation: wcBreatheSway 3.6s ease-in-out infinite;
     }
 
     @keyframes wcBreatheSway {
-      0%, 100% { transform: rotate(-0.35deg) scale(1); }
-      50% { transform: rotate(0.35deg) scale(1.012); }
+      0%, 100% { transform: rotate(-1.2deg) scale(1.0) translateY(0px); }
+      50% { transform: rotate(1.2deg) scale(1.075) translateY(-3px); }
     }
 
     .sf-sun-sheen {
@@ -749,7 +749,7 @@
       celTimer = setInterval(() => {
         celSeqIdx = (celSeqIdx + 1) % seq.length;
         imgEl.src = frames[seq[celSeqIdx]];
-      }, 520);
+      }, 480);
     }
 
     function buildGrapeSvg() {
