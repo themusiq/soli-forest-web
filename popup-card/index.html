@@ -765,7 +765,34 @@
       return `<div class="sf-wc-stack">${stages}</div>`;
     }
 
+    const WATERCOLOR_CROP_KEY = {
+      양배추: "cabbage",
+      양상추: "lettuce",
+      애플수박: "watermelon",
+      칼리플라워: "cauliflower",
+      참두릅: "dureup",
+      초당옥수수: "corn",
+      청상추: "salad",
+      포기찹: "pogichap"
+    };
+
+    function buildCropWatercolorStack(cropName, key) {
+      const stages = [1, 2, 3, 4].map((n, i) => `
+        <img
+          class="sf-wc-img stage-layer"
+          data-stage="${i}"
+          src="../images/${key}-stage-${n}.webp"
+          alt="${escapeHtml(cropName)} ${i + 1}단계 수채화 일러스트"
+          decoding="async"
+        />
+      `).join("");
+      return `<div class="sf-wc-stack">${stages}</div>`;
+    }
+
     function buildGeneralCropSvg(cropName) {
+      const wcKey = WATERCOLOR_CROP_KEY[cropName];
+      if (wcKey) return buildCropWatercolorStack(cropName, wcKey);
+
       const isWatermelon = cropName.includes("수박");
       const isCauliflower = cropName.includes("칼리플라워");
 
