@@ -234,8 +234,8 @@
     }
 
     @keyframes wcBreatheSway {
-      0%, 100% { transform: rotate(-1.15deg) scale(1); }
-      50% { transform: rotate(1.15deg) scale(1.035); }
+      0%, 100% { transform: rotate(-0.35deg) scale(1); }
+      50% { transform: rotate(0.35deg) scale(1.012); }
     }
 
     .sf-sun-sheen {
@@ -710,6 +710,48 @@
       }).join("");
     }
 
+    // 단계별 손그림 셀 프레임 맵 (3장 있으면 지브리풍 3프레임 루프 재생)
+    const GRAPE_CEL_FRAMES = {
+      0: ["../images/grape-stage-1.webp"],
+      1: ["../images/grape-stage-2.webp"],
+      2: ["../images/grape-stage-3.webp"],
+      3: ["../images/grape-stage-4.webp", "../images/grape-stage-4b.webp", "../images/grape-stage-4c.webp"],
+      4: ["../images/grape-stage-5.webp"]
+    };
+
+    let celTimer = null;
+    let celSeqIdx = 0;
+
+    function stopCelLoop() {
+      if (celTimer) {
+        clearInterval(celTimer);
+        celTimer = null;
+      }
+    }
+
+    function startCelLoopForStage(stageIdx) {
+      stopCelLoop();
+      if (!isGrape(selectedCropName)) return;
+      const frames = GRAPE_CEL_FRAMES[stageIdx] || [];
+      if (frames.length < 2) return;
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) return;
+
+      // 0 -> 1 -> 2 -> 1 핑퐁 루프 (부드러운 옛날 만화 바람결)
+      const seq = [0, 1, 2, 1];
+      celSeqIdx = 0;
+      const imgEl = svgMount.querySelector(`.sf-wc-img[data-stage="${stageIdx}"]`);
+      if (!imgEl) return;
+
+      // 해당 시기 프레임만 미리 로드 (불필요한 용량 0)
+      frames.forEach((u) => { const p = new Image(); p.src = u; });
+
+      celTimer = setInterval(() => {
+        celSeqIdx = (celSeqIdx + 1) % seq.length;
+        imgEl.src = frames[seq[celSeqIdx]];
+      }, 520);
+    }
+
     function buildGrapeSvg() {
       const stages = [1, 2, 3, 4, 5].map((n, i) => `
         <img
@@ -720,7 +762,7 @@
           decoding="async"
         />
       `).join("");
-      return `<div class="sf-wc-stack sway-branch">${stages}</div>`;
+      return `<div class="sf-wc-stack">${stages}</div>`;
     }
 
     function buildGeneralCropSvg(cropName) {
@@ -830,6 +872,7 @@
       const info = stages[stageIdx] || stages[0];
 
       document.getElementById("sfStageCaption").textContent = info.caption;
+      startCelLoopForStage(stageIdx);
 
       svgMount.querySelectorAll(".stage-layer").forEach((el) => {
         el.classList.toggle("is-active", Number(el.dataset.stage) === stageIdx);
@@ -892,14 +935,13 @@
         });
       });
 
-      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (isGrape(current.crop) && !reduceMotion && !window._sfDidAutoPlay) {
-        window._sfDidAutoPlay = true;
-        applyStageVisual(0, false);
-        startAutoPlay(stages.length);
-      } else {
-        applyStageVisual(guessInitialStage(current), false);
-      }
+      // 해당 시기 그림에 딱 멈춰서 그 시기 3프레임 루프를 바로 재생
+      // URL에 ?stage=3 처럼 시기를 직접 지정하면 바로 확인 가능
+      const qStage = new URLSearchParams(window.location.search).get("stage");
+      const initStage = (qStage !== null && !Number.isNaN(Number(qStage)))
+        ? Math.max(0, Math.min(stages.length - 1, Number(qStage)))
+        : guessInitialStage(current);
+      applyStageVisual(initStage, false);
 
       // 핵심 숫자 3칸
       document.getElementById("sfTotalDays").textContent = `${counters.total_days ?? "-"}일`;
@@ -981,6 +1023,7 @@
 
     function closePopup() {
       stopAutoPlay();
+      stopCelLoop();
       backdrop.classList.remove("is-open");
       openBtn.focus();
     }
