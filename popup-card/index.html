@@ -187,7 +187,7 @@
     .sf-stage-canvas {
       position: relative;
       width: 100%;
-      height: 118px;
+      height: 158px;
       border-radius: 8px;
       background: var(--canvas);
       overflow: hidden;
@@ -220,6 +220,39 @@
 
     .sf-stage-canvas.is-transitioning .sf-light-flash {
       opacity: 1;
+    }
+
+
+    /* 수채화 5단계 크로스디졸브 레이어 */
+    .sf-wc-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #f9faf8;
+    }
+
+    .sf-wc-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .sf-wc-img.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sf-wc-img { transition: opacity 0.2s ease !important; transform: none !important; }
     }
 
     .sf-botanical-svg {
@@ -261,7 +294,7 @@
 
     @keyframes gentleSway {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(0.75deg); }
+      50% { transform: rotate(0.35deg); }
     }
 
     @keyframes leafFlutter {
@@ -626,136 +659,16 @@
     }
 
     function buildGrapeSvg() {
-      const greenCluster = renderBerryCluster("berryGreen", 0.45);
-      const veraisonCluster = renderBerryCluster(
-        ["berryVeraisonA", "berryVeraisonB", "berryGreen", "berryVeraisonB", "berryPurple", "berryVeraisonA"],
-        0.5
-      );
-      const ripeCluster = renderBerryCluster("berryPurple", 0.62);
-
-      return `
-        <svg class="sf-botanical-svg" viewBox="0 0 340 118" role="img" aria-label="캠벨 포도 성장 단계 보태니컬 일러스트">
-          <defs>
-            <filter id="wcSoft" x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" />
-            </filter>
-            <filter id="wcWash" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="8" />
-            </filter>
-            <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="0.4">
-              <stop offset="0%" stop-color="#6b5344" />
-              <stop offset="55%" stop-color="#876b58" />
-              <stop offset="100%" stop-color="#5d4739" />
-            </linearGradient>
-            <linearGradient id="leafYoung" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#a8cf82" />
-              <stop offset="100%" stop-color="#6ea35a" />
-            </linearGradient>
-            <linearGradient id="leafRich" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#6aa36a" />
-              <stop offset="100%" stop-color="#2e6844" />
-            </linearGradient>
-            <radialGradient id="berryGreen" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#d8eb9e" />
-              <stop offset="58%" stop-color="#8ec163" />
-              <stop offset="100%" stop-color="#5a8e43" />
-            </radialGradient>
-            <radialGradient id="berryVeraisonA" cx="35%" cy="30%" r="72%">
-              <stop offset="0%" stop-color="#c9d68e" />
-              <stop offset="52%" stop-color="#9e6d8e" />
-              <stop offset="100%" stop-color="#5f3b68" />
-            </radialGradient>
-            <radialGradient id="berryVeraisonB" cx="32%" cy="28%" r="72%">
-              <stop offset="0%" stop-color="#c89cb8" />
-              <stop offset="55%" stop-color="#7c4775" />
-              <stop offset="100%" stop-color="#482552" />
-            </radialGradient>
-            <radialGradient id="berryPurple" cx="30%" cy="28%" r="75%">
-              <stop offset="0%" stop-color="#9a6ea8" />
-              <stop offset="45%" stop-color="#4c235c" />
-              <stop offset="100%" stop-color="#261033" />
-            </radialGradient>
-          </defs>
-
-          <!-- 수채화 배경 워시 -->
-          <ellipse cx="176" cy="64" rx="110" ry="40" fill="#e5f1e7" opacity="0.7" filter="url(#wcWash)" />
-          <ellipse cx="242" cy="48" rx="54" ry="24" fill="#f3ebd8" opacity="0.55" filter="url(#wcWash)" />
-
-          <!-- 공통 포도나무 가지 (5단계 동일 위치 고정) -->
-          <g class="sway-branch">
-            <path d="M18 42 C82 32, 146 28, 214 35 C256 39, 294 34, 324 27"
-                  fill="none" stroke="url(#woodGrad)" stroke-width="6.2" stroke-linecap="round" filter="url(#wcSoft)" />
-            <path d="M18 42 C82 32, 146 28, 214 35 C256 39, 294 34, 324 27"
-                  fill="none" stroke="#3f2f25" stroke-opacity="0.35" stroke-width="1" />
-            <!-- 송이 줄기 -->
-            <path d="M168 33 C169 44, 168 52, 169 58" fill="none" stroke="#6f5a47" stroke-width="2.2" stroke-linecap="round" />
-
-            <!-- 1단계: 휴면·전정 -->
-            <g class="stage-layer" data-stage="0">
-              <path d="M116 33 L126 21" stroke="#6b5344" stroke-width="3.2" stroke-linecap="round" />
-              <ellipse cx="127" cy="20" rx="2.6" ry="1.6" transform="rotate(-35 127 20)" fill="#d8c3a5" stroke="#6b5344" stroke-width="0.8" />
-              <path d="M228 36 L239 24" stroke="#6b5344" stroke-width="3" stroke-linecap="round" />
-              <ellipse cx="240" cy="23" rx="2.4" ry="1.5" transform="rotate(-35 240 23)" fill="#d8c3a5" stroke="#6b5344" stroke-width="0.8" />
-              <!-- 겨울 눈(동아) -->
-              <ellipse cx="168" cy="31" rx="3.4" ry="4.5" fill="#9c7e62" />
-              <ellipse cx="88" cy="34" rx="2.8" ry="3.8" fill="#9c7e62" />
-              <ellipse cx="268" cy="35" rx="2.8" ry="3.6" fill="#9c7e62" />
-            </g>
-
-            <!-- 2단계: 발아·개화 -->
-            <g class="stage-layer" data-stage="1">
-              <g class="sway-leaf">
-                <path d="M118 33 C112 18, 128 12, 136 24 C132 32, 124 35, 118 33 Z" fill="url(#leafYoung)" filter="url(#wcSoft)" />
-                <path d="M168 33 C152 16, 136 20, 140 34 C149 38, 160 37, 168 33 Z" fill="url(#leafYoung)" filter="url(#wcSoft)" />
-                <path d="M172 33 C186 15, 206 20, 199 35 C190 39, 179 37, 172 33 Z" fill="url(#leafYoung)" filter="url(#wcSoft)" />
-              </g>
-              <!-- 여린 꽃송이 -->
-              <g fill="#dfe8b4" stroke="#7c9c59" stroke-width="0.5">
-                <circle cx="163" cy="60" r="2.4" /><circle cx="169" cy="58" r="2.5" /><circle cx="175" cy="60" r="2.3" />
-                <circle cx="160" cy="67" r="2.3" /><circle cx="167" cy="66" r="2.5" /><circle cx="173" cy="67" r="2.4" />
-                <circle cx="164" cy="74" r="2.2" /><circle cx="171" cy="74" r="2.2" />
-                <circle cx="168" cy="81" r="2.0" />
-              </g>
-            </g>
-
-            <!-- 3단계: 알솎기 (초록 알송이) -->
-            <g class="stage-layer" data-stage="2">
-              <g class="sway-leaf">
-                <path d="M126 32 C102 10, 74 22, 86 44 C100 50, 118 44, 126 32 Z" fill="url(#leafRich)" opacity="0.92" filter="url(#wcSoft)" />
-                <path d="M208 35 C226 10, 258 20, 246 44 C232 50, 216 45, 208 35 Z" fill="url(#leafRich)" opacity="0.9" filter="url(#wcSoft)" />
-                <path d="M168 33 C146 14, 128 24, 134 42 C146 46, 159 42, 168 33 Z" fill="url(#leafYoung)" opacity="0.88" />
-                <path d="M170 33 C192 14, 210 24, 204 42 C192 46, 179 42, 170 33 Z" fill="url(#leafRich)" opacity="0.88" />
-              </g>
-              ${greenCluster}
-            </g>
-
-            <!-- 4단계: 착색 (초록→보랏빛 그라데이션) -->
-            <g class="stage-layer" data-stage="3">
-              <g class="sway-leaf">
-                <path d="M126 32 C102 10, 74 22, 86 44 C100 50, 118 44, 126 32 Z" fill="url(#leafRich)" opacity="0.94" filter="url(#wcSoft)" />
-                <path d="M208 35 C226 10, 258 20, 246 44 C232 50, 216 45, 208 35 Z" fill="url(#leafRich)" opacity="0.92" filter="url(#wcSoft)" />
-                <path d="M168 33 C146 14, 128 24, 134 42 C146 46, 159 42, 168 33 Z" fill="url(#leafRich)" opacity="0.9" />
-                <path d="M170 33 C192 14, 210 24, 204 42 C192 46, 179 42, 170 33 Z" fill="url(#leafRich)" opacity="0.9" />
-              </g>
-              <ellipse cx="169" cy="83" rx="28" ry="26" fill="#9a6ea8" opacity="0.18" filter="url(#wcWash)" />
-              ${veraisonCluster}
-            </g>
-
-            <!-- 5단계: 수확 (진보라 송이 + 자연광 윤기) -->
-            <g class="stage-layer" data-stage="4">
-              <ellipse cx="170" cy="82" rx="38" ry="30" fill="#f7e8b8" opacity="0.42" filter="url(#wcWash)" />
-              <g class="sway-leaf">
-                <path d="M126 32 C102 10, 74 22, 86 44 C100 50, 118 44, 126 32 Z" fill="url(#leafRich)" filter="url(#wcSoft)" />
-                <path d="M208 35 C226 10, 258 20, 246 44 C232 50, 216 45, 208 35 Z" fill="url(#leafRich)" filter="url(#wcSoft)" />
-                <path d="M168 33 C146 14, 128 24, 134 42 C146 46, 159 42, 168 33 Z" fill="url(#leafRich)" />
-                <path d="M170 33 C192 14, 210 24, 204 42 C192 46, 179 42, 170 33 Z" fill="url(#leafRich)" />
-              </g>
-              ${ripeCluster}
-            </g>
-          </g>
-        </svg>
-      `;
+      const stages = [1, 2, 3, 4, 5].map((n, i) => `
+        <img
+          class="sf-wc-img stage-layer"
+          data-stage="${i}"
+          src="../images/grape-stage-${n}.webp"
+          alt="캠벨 포도 ${i + 1}단계 수채화 일러스트"
+          decoding="async"
+        />
+      `).join("");
+      return `<div class="sf-wc-stack sway-branch">${stages}</div>`;
     }
 
     function buildGeneralCropSvg(cropName) {
