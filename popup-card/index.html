@@ -3,609 +3,998 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>어떻게 키웠나요? · 솔이숲농장</title>
+  <title>어떻게 키웠나요? - 솔이숲농장</title>
   <style>
     :root {
-      --bg: #eef3ee;
-      --card: #ffffff;
-      --surface: #f5f8f5;
-      --border: #d5dfd7;
-      --text: #132019;
-      --muted: #45564c;
-      --green: #143a28;
-      --green-mid: #246143;
-      --green-soft: #e6f0ea;
-      --grape-green: #7cb342;
-      --grape-mid: #7b4f9d;
-      --grape-ripe: #4a235a;
-      --stem: #5d4037;
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --canvas: #f8fbf8;
+      --border: #d5dfd8;
+      --text: #122018;      /* 명도 대비 16.4:1 */
+      --muted: #405247;     /* 명도 대비 8.2:1 */
+      --green: #143a28;     /* 명도 대비 12.8:1 */
+      --green-mid: #1f5c3f; /* 명도 대비 7.9:1 */
+      --green-soft: #e8f1eb;
+      --backdrop: rgba(14, 28, 20, 0.58);
     }
 
     * { box-sizing: border-box; }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      min-height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      overflow-x: hidden;
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
 
-    .backdrop {
-      min-height: 100dvh;
+    /* 단독 미리보기용 래퍼 */
+    .demo-shell {
+      min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      background: rgba(19, 32, 25, 0.32);
-    }
-
-    .card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 18px 48px rgba(19, 32, 25, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* 상단 실사 이미지 헤더 */
-    .hero {
-      position: relative;
-      height: 148px;
-      background: linear-gradient(135deg, #1b4332, #2d6a4f);
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px 16px;
-      color: #ffffff;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(16, 36, 26, 0.42) 0%, rgba(16, 36, 26, 0.78) 100%);
-    }
-
-    .hero-top, .hero-bottom {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .eco-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--green);
-    }
-
-    .crop-select {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(20, 58, 40, 0.65);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 24px 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
-      background-position: calc(100% - 12px) 52%, calc(100% - 8px) 52%;
-      background-size: 4px 4px;
-      background-repeat: no-repeat;
-    }
-
-    .crop-select option {
-      color: var(--text);
-      background: #ffffff;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-    }
-
-    .hero-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.9);
-      font-weight: 600;
-    }
-
-    /* 중앙 성장 단계 애니메이션 */
-    .stage-panel {
-      padding: 12px 16px 10px;
-      background: linear-gradient(180deg, #f8fbf8 0%, #ffffff 100%);
-      border-bottom: 1px solid var(--border);
+      padding: 20px 16px;
       text-align: center;
     }
 
-    .stage-svg-wrap {
-      height: 138px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .stage-svg {
-      width: 170px;
-      height: 134px;
-      overflow: visible;
-    }
-
-    .stage-status {
-      margin: 2px 0 0;
-      font-size: 16px;
+    .demo-title {
+      margin: 0 0 6px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--green);
-      letter-spacing: -0.02em;
     }
 
-    .stage-desc {
-      margin: 2px 0 10px;
-      font-size: 12px;
+    .demo-desc {
+      margin: 0 0 18px;
+      font-size: 13px;
       color: var(--muted);
-      font-weight: 500;
     }
 
-    .stage-steps {
-      display: flex;
+    .open-btn {
+      appearance: none;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* 팝업 모달 */
+    .sf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      display: none;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      padding: 10px;
+      z-index: 9999;
     }
 
-    .step-btn {
+    .sf-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    /* 390px 모바일 한 화면 맞춤 카드 */
+    .sf-card {
+      width: 100%;
+      max-width: 370px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.25s ease;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    .step-btn.active {
-      background: var(--green);
-      border-color: var(--green);
+    /* 상단 실사 사진 헤더 (../images/ 유지) */
+    .sf-photo-header {
+      position: relative;
+      height: 76px;
+      background: linear-gradient(120deg, #143a28 0%, #24573e 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 14px;
+    }
+
+    .sf-photo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.52;
+      transition: opacity 0.35s ease;
+    }
+
+    .sf-photo-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 36, 25, 0.28) 0%, rgba(16, 36, 25, 0.78) 100%);
+    }
+
+    .sf-head-left,
+    .sf-head-right {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sf-crop-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sf-crop-name {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
       color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    /* SVG 애니메이션 */
-    .svg-transition {
-      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), fill 0.65s ease;
-      transform-origin: center;
+    .sf-eco-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
     }
 
-    @keyframes gentleSway {
-      0%, 100% { transform: rotate(-1.2deg); }
-      50% { transform: rotate(1.2deg); }
+    .sf-crop-select {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 7px;
+      background: rgba(18, 36, 26, 0.75);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      outline: none;
     }
 
-    .sway {
-      transform-origin: 85px 24px;
-      animation: gentleSway 4.2s ease-in-out infinite;
-    }
-
-    .sway-ground {
-      transform-origin: 85px 108px;
-      animation: gentleSway 4.5s ease-in-out infinite;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .sway, .sway-ground { animation: none; }
-      .svg-transition { transition: none; }
-    }
-
-    /* 핵심 숫자 & 원칙 & 최근 기록 */
-    .body {
-      padding: 12px 16px 14px;
+    /* 카드 본문 */
+    .sf-body {
+      padding: 12px 14px 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .kpi-row {
+    /* 보태니컬 수채화 일러스트 영역 */
+    .sf-stage-box {
+      background: var(--canvas);
+      border: 1px solid #dce6de;
+      border-radius: 10px;
+      padding: 8px 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sf-stage-canvas {
+      position: relative;
+      width: 100%;
+      height: 118px;
+      border-radius: 8px;
+      background: var(--canvas);
+      overflow: hidden;
+    }
+
+    .sf-stage-caption {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      z-index: 3;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green);
+      background: rgba(248, 251, 248, 0.88);
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid #dce6de;
+    }
+
+    /* 전환 시 미세 빛 번짐 효과 */
+    .sf-light-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 55% 42%, rgba(255, 252, 232, 0.65) 0%, rgba(248, 251, 248, 0) 68%);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .sf-stage-canvas.is-transitioning .sf-light-flash {
+      opacity: 1;
+    }
+
+    .sf-botanical-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 크로스디졸브 + 미세 스케일 전환 */
+    .stage-layer {
+      opacity: 0;
+      transform: scale(0.975);
+      transform-origin: 170px 62px;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .stage-layer.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 잔잔한 바람 흔들림 */
+    .sway-branch {
+      transform-origin: 20px 38px;
+      animation: gentleSway 6.5s ease-in-out infinite;
+    }
+
+    .sway-leaf {
+      transform-origin: 170px 44px;
+      animation: leafFlutter 5.2s ease-in-out infinite;
+    }
+
+    .sway-plant {
+      transform-origin: 170px 104px;
+      animation: plantSway 5.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(0.75deg); }
+    }
+
+    @keyframes leafFlutter {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(-1.4deg) translateY(0.8px); }
+    }
+
+    @keyframes plantSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.1deg); }
+    }
+
+    /* 단계 선택 버튼 */
+    .sf-stage-tabs {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 4px;
+    }
+
+    .sf-stage-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sf-stage-btn.is-active {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    /* 핵심 숫자 3칸 */
+    .sf-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
 
-    .kpi {
-      background: var(--surface);
+    .sf-metric {
+      background: var(--canvas);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 6px;
-      text-align: center;
+      border-radius: 8px;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
     }
 
-    .kpi-label {
-      display: block;
-      font-size: 11px;
+    .sf-metric-label {
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--muted);
-      font-weight: 600;
     }
 
-    .kpi-val {
-      display: block;
-      margin-top: 2px;
+    .sf-metric-val {
       font-size: 15px;
       font-weight: 800;
       color: var(--green);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
-    .principle {
+    /* 재배 원칙 1줄 */
+    .sf-principle {
+      border-left: 3px solid var(--green);
       background: var(--green-soft);
-      color: var(--green);
-      border-radius: 9px;
-      padding: 8px 11px;
+      padding: 7px 10px;
+      border-radius: 0 7px 7px 0;
       font-size: 12px;
       font-weight: 700;
-      line-height: 1.4;
+      color: var(--text);
+      line-height: 1.35;
     }
 
-    .logs {
+    /* 최근 현장 기록 3줄 */
+    .sf-logs-title {
+      margin: 0 0 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .sf-logs {
+      list-style: none;
       margin: 0;
       padding: 0;
-      list-style: none;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .logs li {
+    .sf-log-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
       font-size: 12px;
-      color: var(--text);
-      font-weight: 600;
-      padding: 5px 9px;
-      border-left: 3px solid var(--green-mid);
-      background: var(--surface);
-      border-radius: 0 6px 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #edf2ee;
     }
 
-    .footer {
+    .sf-log-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .sf-log-date {
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .sf-log-line {
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 하단 닫기 + 서명 */
+    .sf-foot {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
       padding-top: 2px;
     }
 
-    .sign {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .close-btn {
+    .sf-close-btn {
+      appearance: none;
+      width: 100%;
       border: 1px solid var(--green);
       background: var(--green);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
-      padding: 7px 14px;
+      padding: 9px;
       border-radius: 8px;
       cursor: pointer;
     }
 
-    .close-btn:hover {
+    .sf-close-btn:hover {
       background: var(--green-mid);
+    }
+
+    .sf-sign {
+      margin: 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* 모션 최소화 설정 존중 */
+    @media (prefers-reduced-motion: reduce) {
+      .sway-branch,
+      .sway-leaf,
+      .sway-plant {
+        animation: none !important;
+      }
+      .stage-layer {
+        transition: opacity 0.2s ease !important;
+        transform: none !important;
+      }
+      .sf-light-flash {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="backdrop" id="backdrop">
-    <article class="card" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
-      <div class="hero" id="hero">
-        <div class="hero-top">
-          <span class="eco-badge" id="ecoBadge">친환경농법 2년차 (2027)</span>
-          <select class="crop-select" id="cropSelect" aria-label="작물 선택"></select>
-        </div>
-        <div class="hero-bottom">
-          <div>
-            <h1 class="hero-title" id="cropTitle">캠벨 포도</h1>
-            <p class="hero-sub">솔이숲농장 · 재배 과정 안내</p>
+  <main class="demo-shell">
+    <h1 class="demo-title">솔이숲농장 QR 팝업 카드 미리보기</h1>
+    <p class="demo-desc">URL 뒤에 <strong>?crop=캠벨</strong> 또는 <strong>?crop=양배추</strong>를 붙여 바로 열 수 있습니다.</p>
+    <button type="button" class="open-btn" id="openPopupBtn">어떻게 키웠나요?</button>
+  </main>
+
+  <div class="sf-modal-backdrop is-open" id="sfBackdrop" role="dialog" aria-modal="true" aria-labelledby="sfCropName">
+    <article class="sf-card">
+      <!-- 상단 실사 사진 헤더 -->
+      <div class="sf-photo-header">
+        <img class="sf-photo-bg" id="sfHeaderPhoto" src="../images/crop-grape.jpg" alt="" onerror="this.style.opacity='0'" />
+        <div class="sf-photo-scrim"></div>
+        <div class="sf-head-left">
+          <div class="sf-crop-row">
+            <h2 class="sf-crop-name" id="sfCropName">-</h2>
+            <span class="sf-eco-badge" id="sfEcoBadge">-</span>
           </div>
+        </div>
+        <div class="sf-head-right">
+          <select class="sf-crop-select" id="sfCropSelect" aria-label="작물 선택"></select>
         </div>
       </div>
 
-      <section class="stage-panel" aria-live="polite">
-        <div class="stage-svg-wrap" id="svgWrap"></div>
-        <p class="stage-status" id="stageStatus">-</p>
-        <p class="stage-desc" id="stageDesc">-</p>
-        <div class="stage-steps" id="stageSteps" role="tablist" aria-label="성장 단계 미리보기"></div>
-      </section>
+      <div class="sf-body">
+        <!-- 보태니컬 수채화 성장단계 일러스트 + 버튼 -->
+        <div class="sf-stage-box">
+          <div class="sf-stage-canvas" id="sfStageCanvas">
+            <span class="sf-stage-caption" id="sfStageCaption">-</span>
+            <div class="sf-light-flash"></div>
+            <div id="sfSvgMount" style="width:100%;height:100%;"></div>
+          </div>
+          <div class="sf-stage-tabs" id="sfStageTabs" role="tablist" aria-label="성장 단계"></div>
+        </div>
 
-      <div class="body">
-        <div class="kpi-row">
-          <div class="kpi">
-            <span class="kpi-label">누적 기록</span>
-            <span class="kpi-val" id="kpiTotal">-</span>
+        <!-- 핵심 숫자 3칸 -->
+        <div class="sf-metrics">
+          <div class="sf-metric">
+            <span class="sf-metric-label">누적 기록</span>
+            <span class="sf-metric-val" id="sfTotalDays">-</span>
           </div>
-          <div class="kpi">
-            <span class="kpi-label">올해 현장</span>
-            <span class="kpi-val" id="kpiYear">-</span>
+          <div class="sf-metric">
+            <span class="sf-metric-label">올해 현장</span>
+            <span class="sf-metric-val" id="sfYearDays">-</span>
           </div>
-          <div class="kpi">
-            <span class="kpi-label">예상 수확</span>
-            <span class="kpi-val" id="kpiHarvest">-</span>
+          <div class="sf-metric">
+            <span class="sf-metric-label">예상 수확</span>
+            <span class="sf-metric-val" id="sfHarvest">-</span>
           </div>
         </div>
 
-        <div class="principle" id="carePrinciple">식물추출물 등 유기농업자재 성분 중심 관리</div>
+        <!-- 재배 원칙 1줄 -->
+        <div class="sf-principle" id="sfPrinciple">-</div>
 
-        <ul class="logs" id="recentLogs"></ul>
+        <!-- 최근 현장 기록 3줄 -->
+        <div>
+          <h3 class="sf-logs-title">최근 현장 기록</h3>
+          <ul class="sf-logs" id="sfLogs"></ul>
+        </div>
 
-        <div class="footer">
-          <span class="sign">솔이숲농장 · 충남 부여</span>
-          <button type="button" class="close-btn" id="closeBtn">닫기</button>
+        <!-- 하단 닫기 + 서명 -->
+        <div class="sf-foot">
+          <button type="button" class="sf-close-btn" id="sfCloseBtn">닫기</button>
+          <p class="sf-sign">솔이숲농장 · 충남 부여 · soliforest.com</p>
         </div>
       </div>
     </article>
   </div>
 
   <script>
-    const CROP_IMAGES = {
-      '캠벨': '../images/crop-grape.jpg',
-      '양배추': '../images/crop-cabbage.jpg',
-      '양상추': '../images/crop-lettuce.jpg',
-      '애플수박': '../images/crop-apple-watermelon.jpg',
-      '칼리플라워': '../images/crop-cauliflower-white.jpg',
-      '청상추': '../images/crop-salad.jpg',
-      '포기찹': '../images/crop-lettuce.jpg',
-      '참두릅': '../images/story-seedlings.jpg',
-      '초당옥수수': '../images/story-tunnel.jpg',
+    const FALLBACK_STATUS = {
+      counters: {
+        total_days: 425,
+        period: "2024.01 ~ 2027.01",
+        year: 2027,
+        days_in_year: 40,
+        eco_stage: "친환경농법 2년차"
+      },
+      care_principle: "식물추출물 등 유기농업자재 성분 중심 관리",
+      crops: [
+        { crop: "캠벨", last_date: "2026-10-28", last_stage: "수확", days_this_year: 40, typical_harvest_months: "7~9월", care_note: "하우스 초생재배와 자연순환 방식 중심 관리" },
+        { crop: "양배추", last_date: "2026-10-25", last_stage: "생육·관리", days_this_year: 24, typical_harvest_months: "4~5월", care_note: "유기농 상토 육묘 및 친환경 성분 중심 관리" },
+        { crop: "양상추", last_date: "2026-10-14", last_stage: "정식", days_this_year: 19, typical_harvest_months: "4~5월", care_note: "기상 데이터 기반 수분 균형 관리" },
+        { crop: "애플수박", last_date: "2026-08-19", last_stage: "수확", days_this_year: 21, typical_harvest_months: "6~8월", care_note: "적산온도 기록 및 친환경 관리" },
+        { crop: "칼리플라워", last_date: "2026-10-30", last_stage: "생육·관리", days_this_year: 18, typical_harvest_months: "5~6월", care_note: "하우스 환기 및 수분 균형 관리" }
+      ],
+      recent_logs: [
+        { date: "2026-10-30", crop: "칼리플라워", stage: "관리", line: "칼리플라워 생육 상태 점검" },
+        { date: "2026-10-28", crop: "캠벨", stage: "관리", line: "캠벨 수확 후 잎·토양 관리" },
+        { date: "2026-10-25", crop: "양배추", stage: "생육", line: "양배추 결구 상태 점검" }
+      ]
+    };
+
+    // 기존 ../images/ 경로 매핑
+    const CROP_PHOTO_MAP = {
+      캠벨: "../images/crop-grape.jpg",
+      양배추: "../images/crop-cabbage.jpg",
+      양상추: "../images/crop-lettuce.jpg",
+      애플수박: "../images/crop-apple-watermelon.jpg",
+      칼리플라워: "../images/crop-cauliflower-white.jpg",
+      청상추: "../images/crop-salad.jpg",
+      포기찹: "../images/crop-lettuce.jpg",
+      참두릅: "../images/story-seedlings.jpg",
+      초당옥수수: "../images/story-tunnel.jpg"
     };
 
     const GRAPE_STAGES = [
-      { key: 'dormant', label: '휴면·전정', status: '겨울 가지 정리를 마쳤습니다', desc: '봄 새순을 잘 받기 위해 마디를 다듬는 시기입니다.' },
-      { key: 'sprout', label: '발아·개화', status: '연두빛 새순이 올라옵니다', desc: '하우스 안 온도를 맞추며 꽃송이를 돌봅니다.' },
-      { key: 'thinning', label: '알솎기', status: '알솎기 중입니다', desc: '한 송이에 햇빛과 양분이 고루 가도록 알을 솎아냅니다.' },
-      { key: 'coloring', label: '착색', status: '착색이 오기 시작했습니다', desc: '초록 알이 보랏빛으로 물들며 당도가 오르는 중입니다.' },
-      { key: 'harvest', label: '수확', status: '수확 중입니다', desc: '잘 익은 송이만 아침에 골라 바로 보내드립니다.' },
+      { id: 0, short: "휴면·전정", caption: "1단계 · 휴면·전정 (겨울 가지 정리)" },
+      { id: 1, short: "발아·개화", caption: "2단계 · 발아·개화 (새순과 꽃송이)" },
+      { id: 2, short: "알솎기", caption: "3단계 · 알솎기 (초록 알송이 형성)" },
+      { id: 3, short: "착색", caption: "4단계 · 착색 (초록에서 보랏빛으로)" },
+      { id: 4, short: "수확", caption: "5단계 · 수확 (진보라 송이 · 자연광 윤기)" }
     ];
 
-    const PLANT_STAGES = [
-      { key: 'seed', label: '육묘', status: '작은 모종을 키우고 있습니다', desc: '튼튼한 뿌리를 내릴 수 있도록 세심히 돌봅니다.' },
-      { key: 'plant', label: '정식', status: '밭에 자리를 잡았습니다', desc: '물과 통풍을 조절하며 환경에 적응하는 시기입니다.' },
-      { key: 'care', label: '생육·관리', status: '건강하게 자라고 있습니다', desc: '식물추출물 등 친환경 자재로 잎과 열매를 관리합니다.' },
-      { key: 'harvest', label: '수확', status: '수확 시기입니다', desc: '가장 알맞게 여문 작물부터 순서대로 거둡니다.' },
+    const GENERAL_STAGES = [
+      { id: 0, short: "육묘", caption: "1단계 · 육묘 (건강한 모종 기르기)" },
+      { id: 1, short: "정식", caption: "2단계 · 정식 (본밭 옮겨심기)" },
+      { id: 2, short: "생육·관리", caption: "3단계 · 생육·관리 (잎·과실 키우기)" },
+      { id: 3, short: "수확", caption: "4단계 · 수확 (제철 신선 수확)" }
     ];
 
-    const FALLBACK = {
-      counters: { total_days: 425, period: '2024-01-15 ~ 2026-10-30', year: 2026, days_in_year: 173, eco_stage: '친환경농법 2년차 (2027)' },
-      care_principle: '식물추출물 등 유기농업자재 성분 중심 관리',
-      crops: [
-        { crop: '캠벨', last_date: '2026-09-09', last_stage: '수확', days_this_year: 115, typical_harvest_months: [7, 8, 9], care_note: '식물추출물 기반 친환경 자재 관리' },
-        { crop: '양배추', last_date: '2026-10-30', last_stage: '관리', days_this_year: 40, typical_harvest_months: [4, 5], care_note: '식물추출물 기반 친환경 자재 관리' },
-      ],
-      recent_logs: [
-        { date: '2026-10-30', crop: '칼리플라워', stage: '관리', line: '10.30 · 칼리플라워 관리' },
-        { date: '2026-10-27', crop: '칼리플라워', stage: '관리', line: '10.27 · 칼리플라워 관리' },
-        { date: '2026-10-24', crop: '칼리플라워', stage: '관리', line: '10.24 · 칼리플라워 관리' },
-      ],
-    };
+    // 포도송이 공통 알 좌표 (3→4→5단계 동일 위치에서 색이 물들도록 설계)
+    const BERRY_COORDS = [
+      [158, 63, 7.2], [170, 62, 7.5], [182, 64, 7.1],
+      [152, 73, 7.4], [164, 73, 7.8], [176, 73, 7.7], [187, 74, 7.0],
+      [156, 84, 7.5], [168, 85, 7.9], [180, 84, 7.4],
+      [162, 95, 7.3], [174, 95, 7.3],
+      [168, 105, 6.9]
+    ];
 
-    let data = FALLBACK;
-    let selectedCrop = '캠벨';
-    let selectedStageIdx = null;
+    let statusData = FALLBACK_STATUS;
+    let selectedCropName = "";
+    let activeStageIdx = 0;
 
-    function grapeSvg(idx) {
-      const hasLeaves = idx >= 1;
-      const hasBerries = idx >= 2;
-      const color = idx === 2 ? '#8bc34a' : idx === 3 ? '#7e5796' : '#4a235a';
-      const shine = idx >= 3 ? 0.45 : 0.2;
-      const berryCoords = [
-        [72, 62], [85, 60], [98, 62],
-        [68, 74], [80, 73], [92, 73], [102, 74],
-        [74, 86], [85, 86], [96, 86],
-        [79, 98], [91, 98],
-        [85, 110],
-      ];
-      const r = idx === 2 ? 6.2 : idx === 3 ? 7.2 : 7.8;
+    const backdrop = document.getElementById("sfBackdrop");
+    const openBtn = document.getElementById("openPopupBtn");
+    const closeBtn = document.getElementById("sfCloseBtn");
+    const cropSelect = document.getElementById("sfCropSelect");
+    const stageCanvas = document.getElementById("sfStageCanvas");
+    const svgMount = document.getElementById("sfSvgMount");
 
-      const buds = idx === 1
-        ? `<circle cx="62" cy="40" r="5" fill="#9ccc65"/><circle cx="108" cy="38" r="5" fill="#9ccc65"/><circle cx="85" cy="48" r="4" fill="#dce775"/>`
-        : '';
-
-      const berries = hasBerries
-        ? berryCoords.map(([x, y], i) => {
-            const c = (idx === 3 && i % 3 === 0) ? '#9ccc65' : color;
-            return `<g class="svg-transition">
-              <circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#2f183a" stroke-opacity="0.18" stroke-width="0.8"/>
-              <circle cx="${x - 2.3}" cy="${y - 2.3}" r="${r * 0.27}" fill="#ffffff" opacity="${shine}"/>
-            </g>`;
-          }).join('')
-        : '';
-
-      const leaves = hasLeaves
-        ? `<g class="svg-transition">
-            <path d="M84 36 C64 26, 44 38, 48 56 C62 56, 76 48, 84 36Z" fill="#2e7d32"/>
-            <path d="M86 36 C106 26, 126 38, 122 56 C108 56, 94 48, 86 36Z" fill="#388e3c"/>
-          </g>`
-        : '';
-
-      return `
-        <svg class="stage-svg" viewBox="0 0 170 134" aria-hidden="true">
-          <path d="M18 24 Q85 16 152 24" stroke="#5d4037" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <g class="sway">
-            <path d="M85 21 L85 48" stroke="#6d4c41" stroke-width="3.5" stroke-linecap="round"/>
-            ${leaves}
-            ${buds}
-            ${berries}
-          </g>
-        </svg>
-      `;
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function plantSvg(idx, cropName) {
-      const isFruit = cropName.includes('수박');
-      const scale = [0.5, 0.72, 0.94, 1.08][idx] || 0.8;
-      const leafColor = ['#7cb342', '#558b2f', '#2e7d32', '#1b5e20'][idx] || '#2e7d32';
-      const fruit = (isFruit && idx >= 2)
-        ? `<circle cx="85" cy="90" r="${idx === 2 ? 12 : 17}" fill="${idx === 2 ? '#66bb6a' : '#2e7d32'}" stroke="#1b5e20" stroke-width="1.5"/>
-           <path d="M80 ${idx === 2 ? 79 : 74} Q85 90 80 ${idx === 2 ? 101 : 106}" stroke="#1b5e20" stroke-width="2" fill="none"/>
-           <path d="M90 ${idx === 2 ? 79 : 74} Q85 90 90 ${idx === 2 ? 101 : 106}" stroke="#1b5e20" stroke-width="2" fill="none"/>`
-        : '';
-      const head = (!isFruit && idx >= 3)
-        ? `<circle cx="85" cy="86" r="20" fill="${cropName.includes('칼리') ? '#f1f5f0' : '#43a047'}" stroke="#1b5e20" stroke-width="1.5"/>
-           <circle cx="85" cy="84" r="13" fill="${cropName.includes('칼리') ? '#ffffff' : '#66bb6a'}" opacity="0.65"/>`
-        : '';
+    function formatMMDD(dateStr) {
+      const s = String(dateStr || "").trim();
+      return s.length >= 10 ? `${s.slice(5, 7)}.${s.slice(8, 10)}` : s;
+    }
+
+    function isGrape(cropName) {
+      return String(cropName || "").includes("캠벨");
+    }
+
+    function guessInitialStage(cropObj) {
+      const text = String(cropObj?.last_stage || "");
+      if (isGrape(cropObj?.crop)) {
+        if (text.includes("수확")) return 4;
+        if (text.includes("착색")) return 3;
+        if (text.includes("알솎") || text.includes("적과")) return 2;
+        if (text.includes("발아") || text.includes("개화")) return 1;
+        return 0;
+      }
+      if (text.includes("수확")) return 3;
+      if (text.includes("생육") || text.includes("관리")) return 2;
+      if (text.includes("정식")) return 1;
+      return 0;
+    }
+
+    function renderBerryCluster(fillIds, highlightOpacity) {
+      return BERRY_COORDS.map(([cx, cy, r], i) => {
+        const fillId = Array.isArray(fillIds) ? fillIds[i % fillIds.length] : fillIds;
+        return `
+          <g>
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${fillId})" stroke="#2d3b32" stroke-opacity="0.18" stroke-width="0.6" />
+            <ellipse cx="${cx - r * 0.3}" cy="${cy - r * 0.32}" rx="${(r * 0.28).toFixed(1)}" ry="${(r * 0.17).toFixed(1)}"
+                     transform="rotate(-24 ${cx - r * 0.3} ${cy - r * 0.32})"
+                     fill="#ffffff" fill-opacity="${highlightOpacity}" />
+          </g>
+        `;
+      }).join("");
+    }
+
+    function buildGrapeSvg() {
+      const greenCluster = renderBerryCluster("berryGreen", 0.45);
+      const veraisonCluster = renderBerryCluster(
+        ["berryVeraisonA", "berryVeraisonB", "berryGreen", "berryVeraisonB", "berryPurple", "berryVeraisonA"],
+        0.5
+      );
+      const ripeCluster = renderBerryCluster("berryPurple", 0.62);
 
       return `
-        <svg class="stage-svg" viewBox="0 0 170 134" aria-hidden="true">
-          <ellipse cx="85" cy="112" rx="58" ry="12" fill="#d7ccc8"/>
-          <path d="M35 110 Q85 100 135 110" stroke="#8d6e63" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <g class="sway-ground">
-            <g class="svg-transition" style="transform: translate(85px,108px) scale(${scale}) translate(-85px,-108px);">
-              <path d="M85 108 L85 72" stroke="#33691e" stroke-width="4" stroke-linecap="round"/>
-              <path d="M85 94 C60 92, 46 72, 60 60 C76 62, 82 78, 85 94Z" fill="${leafColor}"/>
-              <path d="M85 94 C110 92, 124 72, 110 60 C94 62, 88 78, 85 94Z" fill="${leafColor}"/>
-              ${idx >= 1 ? `<path d="M85 80 C68 62, 70 40, 85 38 C100 40, 102 62, 85 80Z" fill="#43a047"/>` : ''}
-              ${fruit}
-              ${head}
+        <svg class="sf-botanical-svg" viewBox="0 0 340 118" role="img" aria-label="캠벨 포도 성장 단계 보태니컬 일러스트">
+          <defs>
+            <filter id="wcSoft" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" />
+            </filter>
+            <filter id="wcWash" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="8" />
+            </filter>
+            <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#6b5344" />
+              <stop offset="55%" stop-color="#876b58" />
+              <stop offset="100%" stop-color="#5d4739" />
+            </linearGradient>
+            <linearGradient id="leafYoung" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a8cf82" />
+              <stop offset="100%" stop-color="#6ea35a" />
+            </linearGradient>
+            <linearGradient id="leafRich" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6aa36a" />
+              <stop offset="100%" stop-color="#2e6844" />
+            </linearGradient>
+            <radialGradient id="berryGreen" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#d8eb9e" />
+              <stop offset="58%" stop-color="#8ec163" />
+              <stop offset="100%" stop-color="#5a8e43" />
+            </radialGradient>
+            <radialGradient id="berryVeraisonA" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#c9d68e" />
+              <stop offset="52%" stop-color="#9e6d8e" />
+              <stop offset="100%" stop-color="#5f3b68" />
+            </radialGradient>
+            <radialGradient id="berryVeraisonB" cx="32%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#c89cb8" />
+              <stop offset="55%" stop-color="#7c4775" />
+              <stop offset="100%" stop-color="#482552" />
+            </radialGradient>
+            <radialGradient id="berryPurple" cx="30%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#9a6ea8" />
+              <stop offset="45%" stop-color="#4c235c" />
+              <stop offset="100%" stop-color="#261033" />
+            </radialGradient>
+          </defs>
+
+          <!-- 수채화 배경 워시 -->
+          <ellipse cx="176" cy="64" rx="110" ry="40" fill="#e5f1e7" opacity="0.7" filter="url(#wcWash)" />
+          <ellipse cx="242" cy="48" rx="54" ry="24" fill="#f3ebd8" opacity="0.55" filter="url(#wcWash)" />
+
+          <!-- 공통 포도나무 가지 (5단계 동일 위치 고정) -->
+          <g class="sway-branch">
+            <path d="M18 42 C82 32, 146 28, 214 35 C256 39, 294 34, 324 27"
+                  fill="none" stroke="url(#woodGrad)" stroke-width="6.2" stroke-linecap="round" filter="url(#wcSoft)" />
+            <path d="M18 42 C82 32, 146 28, 214 35 C256 39, 294 34, 324 27"
+                  fill="none" stroke="#3f2f25" stroke-opacity="0.35" stroke-width="1" />
+            <!-- 송이 줄기 -->
+            <path d="M168 33 C169 44, 168 52, 169 58" fill="none" stroke="#6f5a47" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- 1단계: 휴면·전정 -->
+            <g class="stage-layer" data-stage="0">
+              <path d="M116 33 L126 21" stroke="#6b5344" stroke-width="3.2" stroke-linecap="round" />
+              <ellipse cx="127" cy="20" rx="2.6" ry="1.6" transform="rotate(-35 127 20)" fill="#d8c3a5" stroke="#6b5344" stroke-width="0.8" />
+              <path d="M228 36 L239 24" stroke="#6b5344" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="240" cy="23" rx="2.4" ry="1.5" transform="rotate(-35 240 23)" fill="#d8c3a5" stroke="#6b5344" stroke-width="0.8" />
+              <!-- 겨울 눈(동아) -->
+              <ellipse cx="168" cy="31" rx="3.4" ry="4.5" fill="#9c7e62" />
+              <ellipse cx="88" cy="34" rx="2.8" ry="3.8" fill="#9c7e62" />
+              <ellipse cx="268" cy="35" rx="2.8" ry="3.6" fill="#9c7e62" />
+            </g>
+
+            <!-- 2단계: 발아·개화 -->
+            <g class="stage-layer" data-stage="1">
+              <g class="sway-leaf">
+                <path d="M118 33 C112 18, 128 12, 136 24 C132 32, 124 35, 118 33 Z" fill="url(#leafYoung)" filter="url(#wcSoft)" />
+                <path d="M168 33 C152 16, 136 20, 140 34 C149 38, 160 37, 168 33 Z" fill="url(#leafYoung)" filter="url(#wcSoft)" />
+                <path d="M172 33 C186 15, 206 20, 199 35 C190 39, 179 37, 172 33 Z" fill="url(#leafYoung)" filter="url(#wcSoft)" />
+              </g>
+              <!-- 여린 꽃송이 -->
+              <g fill="#dfe8b4" stroke="#7c9c59" stroke-width="0.5">
+                <circle cx="163" cy="60" r="2.4" /><circle cx="169" cy="58" r="2.5" /><circle cx="175" cy="60" r="2.3" />
+                <circle cx="160" cy="67" r="2.3" /><circle cx="167" cy="66" r="2.5" /><circle cx="173" cy="67" r="2.4" />
+                <circle cx="164" cy="74" r="2.2" /><circle cx="171" cy="74" r="2.2" />
+                <circle cx="168" cy="81" r="2.0" />
+              </g>
+            </g>
+
+            <!-- 3단계: 알솎기 (초록 알송이) -->
+            <g class="stage-layer" data-stage="2">
+              <g class="sway-leaf">
+                <path d="M126 32 C102 10, 74 22, 86 44 C100 50, 118 44, 126 32 Z" fill="url(#leafRich)" opacity="0.92" filter="url(#wcSoft)" />
+                <path d="M208 35 C226 10, 258 20, 246 44 C232 50, 216 45, 208 35 Z" fill="url(#leafRich)" opacity="0.9" filter="url(#wcSoft)" />
+                <path d="M168 33 C146 14, 128 24, 134 42 C146 46, 159 42, 168 33 Z" fill="url(#leafYoung)" opacity="0.88" />
+                <path d="M170 33 C192 14, 210 24, 204 42 C192 46, 179 42, 170 33 Z" fill="url(#leafRich)" opacity="0.88" />
+              </g>
+              ${greenCluster}
+            </g>
+
+            <!-- 4단계: 착색 (초록→보랏빛 그라데이션) -->
+            <g class="stage-layer" data-stage="3">
+              <g class="sway-leaf">
+                <path d="M126 32 C102 10, 74 22, 86 44 C100 50, 118 44, 126 32 Z" fill="url(#leafRich)" opacity="0.94" filter="url(#wcSoft)" />
+                <path d="M208 35 C226 10, 258 20, 246 44 C232 50, 216 45, 208 35 Z" fill="url(#leafRich)" opacity="0.92" filter="url(#wcSoft)" />
+                <path d="M168 33 C146 14, 128 24, 134 42 C146 46, 159 42, 168 33 Z" fill="url(#leafRich)" opacity="0.9" />
+                <path d="M170 33 C192 14, 210 24, 204 42 C192 46, 179 42, 170 33 Z" fill="url(#leafRich)" opacity="0.9" />
+              </g>
+              <ellipse cx="169" cy="83" rx="28" ry="26" fill="#9a6ea8" opacity="0.18" filter="url(#wcWash)" />
+              ${veraisonCluster}
+            </g>
+
+            <!-- 5단계: 수확 (진보라 송이 + 자연광 윤기) -->
+            <g class="stage-layer" data-stage="4">
+              <ellipse cx="170" cy="82" rx="38" ry="30" fill="#f7e8b8" opacity="0.42" filter="url(#wcWash)" />
+              <g class="sway-leaf">
+                <path d="M126 32 C102 10, 74 22, 86 44 C100 50, 118 44, 126 32 Z" fill="url(#leafRich)" filter="url(#wcSoft)" />
+                <path d="M208 35 C226 10, 258 20, 246 44 C232 50, 216 45, 208 35 Z" fill="url(#leafRich)" filter="url(#wcSoft)" />
+                <path d="M168 33 C146 14, 128 24, 134 42 C146 46, 159 42, 168 33 Z" fill="url(#leafRich)" />
+                <path d="M170 33 C192 14, 210 24, 204 42 C192 46, 179 42, 170 33 Z" fill="url(#leafRich)" />
+              </g>
+              ${ripeCluster}
             </g>
           </g>
         </svg>
       `;
     }
 
-    function defaultStageIdx(cropObj, isGrape) {
-      const st = cropObj?.last_stage || '';
-      if (isGrape) {
-        if (st.includes('수확')) return 4;
-        if (st.includes('착색')) return 3;
-        if (st.includes('알솎') || st.includes('관리')) return 2;
-        if (st.includes('발아') || st.includes('육묘')) return 1;
-        return 0;
-      }
-      if (st.includes('수확')) return 3;
-      if (st.includes('관리')) return 2;
-      if (st.includes('정식')) return 1;
-      return 0;
+    function buildGeneralCropSvg(cropName) {
+      const isWatermelon = cropName.includes("수박");
+      const isCauliflower = cropName.includes("칼리플라워");
+
+      const harvestCore = isWatermelon
+        ? `
+          <circle cx="170" cy="81" r="24" fill="url(#melonGrad)" filter="url(#wcSoft)" />
+          <path d="M158 60 C152 72, 152 90, 158 102 M170 57 C168 72, 168 90, 170 105 M182 60 C188 72, 188 90, 182 102"
+                fill="none" stroke="#1b4332" stroke-width="2.2" stroke-opacity="0.55" />
+          <ellipse cx="161" cy="72" rx="6" ry="3.5" transform="rotate(-25 161 72)" fill="#ffffff" fill-opacity="0.45" />
+        `
+        : isCauliflower
+        ? `
+          <path d="M134 86 C126 62, 146 54, 158 76 Z" fill="url(#genLeafDark)" filter="url(#wcSoft)" />
+          <path d="M206 86 C214 62, 194 54, 182 76 Z" fill="url(#genLeafDark)" filter="url(#wcSoft)" />
+          <g fill="#f5f3e7" stroke="#d5d0bc" stroke-width="0.8">
+            <circle cx="160" cy="76" r="11" /><circle cx="170" cy="70" r="12" /><circle cx="180" cy="76" r="11" />
+            <circle cx="165" cy="85" r="11" /><circle cx="176" cy="85" r="11" />
+          </g>
+        `
+        : `
+          <path d="M130 88 C122 58, 148 48, 162 72 Z" fill="url(#genLeafDark)" filter="url(#wcSoft)" />
+          <path d="M210 88 C218 58, 192 48, 178 72 Z" fill="url(#genLeafDark)" filter="url(#wcSoft)" />
+          <circle cx="170" cy="79" r="23" fill="url(#cabbageGrad)" filter="url(#wcSoft)" />
+          <path d="M156 64 C168 62, 178 72, 184 86 M152 80 C164 74, 176 76, 186 90"
+                fill="none" stroke="#f4f9ef" stroke-width="1.6" stroke-opacity="0.6" />
+        `;
+
+      return `
+        <svg class="sf-botanical-svg" viewBox="0 0 340 118" role="img" aria-label="${escapeHtml(cropName)} 성장 단계 보태니컬 일러스트">
+          <defs>
+            <filter id="wcSoft" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" />
+            </filter>
+            <filter id="wcWash" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="8" />
+            </filter>
+            <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8b705c" />
+              <stop offset="100%" stop-color="#614c3d" />
+            </linearGradient>
+            <linearGradient id="genLeafYoung" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#b5d98a" />
+              <stop offset="100%" stop-color="#6da458" />
+            </linearGradient>
+            <linearGradient id="genLeafDark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#69a266" />
+              <stop offset="100%" stop-color="#2b6340" />
+            </linearGradient>
+            <radialGradient id="cabbageGrad" cx="38%" cy="32%" r="70%">
+              <stop offset="0%" stop-color="#d4ebb4" />
+              <stop offset="65%" stop-color="#7eb96e" />
+              <stop offset="100%" stop-color="#3e7a4e" />
+            </radialGradient>
+            <radialGradient id="melonGrad" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#9bd07f" />
+              <stop offset="65%" stop-color="#4e8f50" />
+              <stop offset="100%" stop-color="#255736" />
+            </radialGradient>
+          </defs>
+
+          <!-- 수채화 배경 워시 + 흙 라인 -->
+          <ellipse cx="170" cy="70" rx="108" ry="38" fill="#e6f2e8" opacity="0.72" filter="url(#wcWash)" />
+          <path d="M56 105 C120 98, 220 98, 284 105 L284 114 L56 114 Z" fill="url(#soilGrad)" opacity="0.82" filter="url(#wcSoft)" />
+
+          <g class="sway-plant">
+            <!-- 1단계: 육묘 -->
+            <g class="stage-layer" data-stage="0">
+              <path d="M152 103 L156 88 L184 88 L188 103 Z" fill="#b38466" opacity="0.85" />
+              <path d="M170 88 L170 72" stroke="#5b8f48" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M170 74 C161 66, 152 69, 156 77 C161 80, 167 78, 170 74 Z" fill="url(#genLeafYoung)" />
+              <path d="M170 74 C179 66, 188 69, 184 77 C179 80, 173 78, 170 74 Z" fill="url(#genLeafYoung)" />
+            </g>
+
+            <!-- 2단계: 정식 -->
+            <g class="stage-layer" data-stage="1">
+              <path d="M170 102 L170 70" stroke="#487c43" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M170 84 C150 70, 138 78, 146 90 C156 94, 165 90, 170 84 Z" fill="url(#genLeafDark)" filter="url(#wcSoft)" />
+              <path d="M170 84 C190 70, 202 78, 194 90 C184 94, 175 90, 170 84 Z" fill="url(#genLeafDark)" filter="url(#wcSoft)" />
+              <path d="M170 74 C158 58, 150 64, 156 74 Z" fill="url(#genLeafYoung)" />
+              <path d="M170 74 C182 58, 190 64, 184 74 Z" fill="url(#genLeafYoung)" />
+            </g>
+
+            <!-- 3단계: 생육·관리 -->
+            <g class="stage-layer" data-stage="2">
+              <path d="M170 102 C142 96, 120 76, 134 58 C150 56, 164 76, 170 102 Z" fill="url(#genLeafDark)" filter="url(#wcSoft)" />
+              <path d="M170 102 C198 96, 220 76, 206 58 C190 56, 176 76, 170 102 Z" fill="url(#genLeafDark)" filter="url(#wcSoft)" />
+              <path d="M170 100 C154 78, 152 54, 170 46 C188 54, 186 78, 170 100 Z" fill="url(#genLeafYoung)" opacity="0.92" filter="url(#wcSoft)" />
+            </g>
+
+            <!-- 4단계: 수확 -->
+            <g class="stage-layer" data-stage="3">
+              <ellipse cx="170" cy="76" rx="44" ry="28" fill="#f7e8b8" opacity="0.48" filter="url(#wcWash)" />
+              ${harvestCore}
+            </g>
+          </g>
+        </svg>
+      `;
     }
 
-    function render() {
-      const cropObj = data.crops.find((c) => c.crop === selectedCrop) || data.crops[0];
-      selectedCrop = cropObj.crop;
-      const isGrape = selectedCrop.includes('캠벨') || selectedCrop.includes('포도');
-      const stages = isGrape ? GRAPE_STAGES : PLANT_STAGES;
-      if (selectedStageIdx === null || selectedStageIdx >= stages.length) {
-        selectedStageIdx = defaultStageIdx(cropObj, isGrape);
-      }
+    function applyStageVisual(stageIdx, animateFlash = false) {
+      activeStageIdx = stageIdx;
+      const stages = isGrape(selectedCropName) ? GRAPE_STAGES : GENERAL_STAGES;
+      const info = stages[stageIdx] || stages[0];
 
-      const hero = document.getElementById('hero');
-      const imgUrl = CROP_IMAGES[selectedCrop] || '../images/art-grape.png';
-      hero.style.backgroundImage = `url('${imgUrl}')`;
+      document.getElementById("sfStageCaption").textContent = info.caption;
 
-      document.getElementById('ecoBadge').textContent = data.counters.eco_stage;
-      document.getElementById('cropTitle').textContent = isGrape ? `${selectedCrop} 포도` : selectedCrop;
-
-      const cur = stages[selectedStageIdx];
-      document.getElementById('svgWrap').innerHTML = isGrape
-        ? grapeSvg(selectedStageIdx)
-        : plantSvg(selectedStageIdx, selectedCrop);
-      document.getElementById('stageStatus').textContent = cur.status;
-      document.getElementById('stageDesc').textContent = cur.desc;
-
-      const stepsEl = document.getElementById('stageSteps');
-      stepsEl.innerHTML = stages.map((s, i) =>
-        `<button type="button" class="step-btn ${i === selectedStageIdx ? 'active' : ''}" data-idx="${i}" role="tab" aria-selected="${i === selectedStageIdx}">${s.label}</button>`
-      ).join('');
-      stepsEl.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectedStageIdx = Number(btn.dataset.idx);
-          render();
-        });
+      svgMount.querySelectorAll(".stage-layer").forEach((el) => {
+        el.classList.toggle("is-active", Number(el.dataset.stage) === stageIdx);
       });
 
-      document.getElementById('kpiTotal').textContent = `${data.counters.total_days}일`;
-      document.getElementById('kpiYear').textContent = `${cropObj.days_this_year}일`;
-      const hm = cropObj.typical_harvest_months || [];
-      document.getElementById('kpiHarvest').textContent = hm.length
-        ? (hm.length === 1 ? `${hm[0]}월` : `${hm[0]}~${hm[hm.length - 1]}월`)
-        : '계절 확인';
-
-      document.getElementById('carePrinciple').textContent = data.care_principle;
-
-      const cropLogs = data.recent_logs.filter((l) => l.crop === selectedCrop);
-      const shownLogs = (cropLogs.length ? cropLogs : data.recent_logs).slice(0, 3);
-      document.getElementById('recentLogs').innerHTML = shownLogs
-        .map((l) => `<li>${l.line}</li>`)
-        .join('');
-    }
-
-    function populateSelect() {
-      const sel = document.getElementById('cropSelect');
-      sel.innerHTML = data.crops.map((c) =>
-        `<option value="${c.crop}" ${c.crop === selectedCrop ? 'selected' : ''}>${c.crop}</option>`
-      ).join('');
-      sel.addEventListener('change', (e) => {
-        selectedCrop = e.target.value;
-        selectedStageIdx = null;
-        render();
+      document.getElementById("sfStageTabs").querySelectorAll("button").forEach((btn) => {
+        const active = Number(btn.dataset.stage) === stageIdx;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
       });
+
+      if (animateFlash) {
+        stageCanvas.classList.add("is-transitioning");
+        clearTimeout(stageCanvas._flashTimer);
+        stageCanvas._flashTimer = setTimeout(() => {
+          stageCanvas.classList.remove("is-transitioning");
+        }, 320);
+      }
     }
 
-    async function load() {
-      const paths = ['../data/public_status.json', './data/public_status.json', '/data/public_status.json'];
-      for (const p of paths) {
-        try {
-          const res = await fetch(p, { cache: 'no-store' });
-          if (res.ok) {
-            data = await res.json();
-            break;
-          }
-        } catch (e) {}
-      }
-      const paramCrop = new URLSearchParams(location.search).get('crop');
-      if (paramCrop && data.crops.some((c) => c.crop === paramCrop)) {
-        selectedCrop = paramCrop;
-      } else if (data.crops.length) {
-        selectedCrop = data.crops[0].crop;
-      }
-      populateSelect();
-      render();
+    function renderCard() {
+      const counters = statusData.counters || {};
+      const crops = Array.isArray(statusData.crops) ? statusData.crops : [];
+      const recentLogs = Array.isArray(statusData.recent_logs) ? statusData.recent_logs : [];
+      if (!crops.length) return;
+
+      const current = crops.find((c) => c.crop === selectedCropName) || crops[0];
+      selectedCropName = current.crop;
+
+      // 상단 실사 사진 경로 (../images/ 유지)
+      const photoEl = document.getElementById("sfHeaderPhoto");
+      const photoPath = CROP_PHOTO_MAP[current.crop] || "../images/crop-grape.jpg";
+      photoEl.style.opacity = "0.52";
+      photoEl.src = photoPath;
+      photoEl.alt = `${current.crop} 현장 사진`;
+
+      cropSelect.innerHTML = crops
+        .map((c) => `<option value="${escapeHtml(c.crop)}" ${c.crop === current.crop ? "selected" : ""}>${escapeHtml(c.crop)}</option>`)
+        .join("");
+
+      document.getElementById("sfCropName").textContent = current.crop;
+      const ecoStage = String(counters.eco_stage || "친환경농법");
+      const yr = counters.year && !ecoStage.includes("(") ? ` (${counters.year})` : "";
+      document.getElementById("sfEcoBadge").textContent = `${ecoStage}${yr}`;
+
+      // 성장단계 SVG 및 버튼 렌더링
+      const stages = isGrape(current.crop) ? GRAPE_STAGES : GENERAL_STAGES;
+      svgMount.innerHTML = isGrape(current.crop) ? buildGrapeSvg() : buildGeneralCropSvg(current.crop);
+
+      const tabsEl = document.getElementById("sfStageTabs");
+      tabsEl.innerHTML = stages
+        .map((s) => `<button type="button" class="sf-stage-btn" role="tab" data-stage="${s.id}">${escapeHtml(s.short)}</button>`)
+        .join("");
+
+      tabsEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => applyStageVisual(Number(btn.dataset.stage), true));
+      });
+
+      applyStageVisual(guessInitialStage(current), false);
+
+      // 핵심 숫자 3칸
+      document.getElementById("sfTotalDays").textContent = `${counters.total_days ?? "-"}일`;
+      document.getElementById("sfYearDays").textContent = `${current.days_this_year ?? counters.days_in_year ?? "-"}일`;
+      const hm = current.typical_harvest_months;
+      const hmText = Array.isArray(hm)
+        ? (hm.length === 0 ? "-" : hm.length === 1 ? `${hm[0]}월` : `${hm[0]}~${hm[hm.length - 1]}월`)
+        : (hm || "-");
+      document.getElementById("sfHarvest").textContent = hmText;
+
+      // 재배 원칙
+      document.getElementById("sfPrinciple").textContent =
+        statusData.care_principle || current.care_note || "유기농업자재 성분 중심 관리";
+
+      // 최근 현장 기록 최대 3줄
+      const cropLogs = recentLogs.filter((l) => l.crop === current.crop);
+      const otherLogs = recentLogs.filter((l) => l.crop !== current.crop);
+      const picked = [...cropLogs, ...otherLogs].slice(0, 3);
+
+      const logsEl = document.getElementById("sfLogs");
+      logsEl.innerHTML = picked.length
+        ? picked.map((item) => `
+            <li class="sf-log-item">
+              <span class="sf-log-date">${escapeHtml(formatMMDD(item.date))}</span>
+              <span class="sf-log-line">${escapeHtml(item.line || `${item.crop || ""} ${item.stage || ""}`.trim())}</span>
+            </li>
+          `).join("")
+        : `<li class="sf-log-item"><span class="sf-log-line">최근 기록을 준비 중입니다.</span></li>`;
+    }
+
+    function openPopup() {
+      backdrop.classList.add("is-open");
+      closeBtn.focus();
     }
 
     function closePopup() {
-      if (history.length > 1) history.back();
-      else location.href = '../';
+      backdrop.classList.remove("is-open");
+      openBtn.focus();
     }
 
-    document.getElementById('closeBtn').addEventListener('click', closePopup);
-    document.getElementById('backdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'backdrop') closePopup();
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePopup();
+    async function loadStatus() {
+      const paths = ["../data/public_status.json", "./data/public_status.json", "/data/public_status.json"];
+      for (const path of paths) {
+        try {
+          const res = await fetch(path, { cache: "no-store" });
+          if (res.ok) {
+            statusData = await res.json();
+            break;
+          }
+        } catch (_) {}
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const queryCrop = params.get("crop");
+      if (queryCrop) selectedCropName = queryCrop;
+      renderCard();
+    }
+
+    cropSelect.addEventListener("change", (e) => {
+      selectedCropName = e.target.value;
+      renderCard();
     });
 
-    load();
+    openBtn.addEventListener("click", openPopup);
+    closeBtn.addEventListener("click", closePopup);
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closePopup(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && backdrop.classList.contains("is-open")) closePopup();
+    });
+
+    loadStatus();
   </script>
 </body>
 </html>
