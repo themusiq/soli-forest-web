@@ -229,6 +229,55 @@
       width: 100%;
       height: 100%;
       background: #f9faf8;
+      transform-origin: 50% 18%;
+      animation: wcBreatheSway 4.8s ease-in-out infinite;
+    }
+
+    @keyframes wcBreatheSway {
+      0%, 100% { transform: rotate(-1.15deg) scale(1); }
+      50% { transform: rotate(1.15deg) scale(1.035); }
+    }
+
+    .sf-sun-sheen {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 250, 224, 0) 35%,
+        rgba(255, 250, 224, 0.36) 49%,
+        rgba(255, 250, 224, 0) 63%
+      );
+      transform: translateX(-60%);
+      animation: sunDrift 6.5s ease-in-out infinite;
+    }
+
+    @keyframes sunDrift {
+      0%, 100% { transform: translateX(-65%); opacity: 0.45; }
+      50% { transform: translateX(65%); opacity: 0.85; }
+    }
+
+    .sf-play-btn {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      z-index: 3;
+      appearance: none;
+      border: 1px solid #c9d7cc;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .sf-play-btn.is-playing {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
     }
 
     .sf-wc-img {
@@ -253,6 +302,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .sf-wc-img { transition: opacity 0.2s ease !important; transform: none !important; }
+      .sf-wc-stack, .sf-sun-sheen { animation: none !important; }
     }
 
     .sf-botanical-svg {
@@ -503,6 +553,8 @@
           <div class="sf-stage-canvas" id="sfStageCanvas">
             <span class="sf-stage-caption" id="sfStageCaption">-</span>
             <div class="sf-light-flash"></div>
+            <div class="sf-sun-sheen" aria-hidden="true"></div>
+            <button type="button" class="sf-play-btn" id="sfPlayBtn">성장 보기</button>
             <div id="sfSvgMount" style="width:100%;height:100%;"></div>
           </div>
           <div class="sf-stage-tabs" id="sfStageTabs" role="tablist" aria-label="성장 단계"></div>
@@ -832,11 +884,22 @@
         .map((s) => `<button type="button" class="sf-stage-btn" role="tab" data-stage="${s.id}">${escapeHtml(s.short)}</button>`)
         .join("");
 
+      stopAutoPlay();
       tabsEl.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => applyStageVisual(Number(btn.dataset.stage), true));
+        btn.addEventListener("click", () => {
+          stopAutoPlay();
+          applyStageVisual(Number(btn.dataset.stage), true);
+        });
       });
 
-      applyStageVisual(guessInitialStage(current), false);
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (isGrape(current.crop) && !reduceMotion && !window._sfDidAutoPlay) {
+        window._sfDidAutoPlay = true;
+        applyStageVisual(0, false);
+        startAutoPlay(stages.length);
+      } else {
+        applyStageVisual(guessInitialStage(current), false);
+      }
 
       // 핵심 숫자 3칸
       document.getElementById("sfTotalDays").textContent = `${counters.total_days ?? "-"}일`;
@@ -867,12 +930,57 @@
         : `<li class="sf-log-item"><span class="sf-log-line">최근 기록을 준비 중입니다.</span></li>`;
     }
 
+    let autoPlayTimer = null;
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      const btn = document.getElementById("sfPlayBtn");
+      if (btn) {
+        btn.classList.remove("is-playing");
+        btn.textContent = "성장 보기";
+      }
+    }
+
+    function startAutoPlay(totalStages) {
+      stopAutoPlay();
+      const btn = document.getElementById("sfPlayBtn");
+      if (btn) {
+        btn.classList.add("is-playing");
+        btn.textContent = "재생 중";
+      }
+      autoPlayTimer = setInterval(() => {
+        const next = activeStageIdx + 1;
+        if (next >= totalStages) {
+          stopAutoPlay();
+          return;
+        }
+        applyStageVisual(next, true);
+      }, 1150);
+    }
+
+    const playBtnEl = document.getElementById("sfPlayBtn");
+    if (playBtnEl) {
+      playBtnEl.addEventListener("click", () => {
+        const stages = isGrape(selectedCropName) ? GRAPE_STAGES : GENERAL_STAGES;
+        if (autoPlayTimer) {
+          stopAutoPlay();
+        } else {
+          applyStageVisual(0, false);
+          startAutoPlay(stages.length);
+        }
+      });
+    }
+
     function openPopup() {
       backdrop.classList.add("is-open");
       closeBtn.focus();
     }
 
     function closePopup() {
+      stopAutoPlay();
       backdrop.classList.remove("is-open");
       openBtn.focus();
     }
