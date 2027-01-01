@@ -1,0 +1,126 @@
+{
+  "updated_at": "2027-01-01",
+  "counters": {
+    "total_days": 425,
+    "period": "2024-01-15 ~ 2026-10-30",
+    "year": 2026,
+    "days_in_year": 173,
+    "eco_stage": "친환경농법 2년차 (2027)"
+  },
+  "care_principle": "식물추출물 등 유기농업자재 성분 중심 관리",
+  "crops": [
+    {
+      "crop": "캠벨",
+      "last_date": "2026-09-09",
+      "last_stage": "수확",
+      "days_this_year": 115,
+      "typical_harvest_months": [],
+      "care_note": "식물추출물 기반 친환경 자재 관리"
+    },
+    {
+      "crop": "양배추",
+      "last_date": "2026-10-30",
+      "last_stage": "관리",
+      "days_this_year": 40,
+      "typical_harvest_months": [
+        4,
+        5
+      ],
+      "care_note": "식물추출물 기반 친환경 자재 관리"
+    },
+    {
+      "crop": "양상추",
+      "last_date": "2026-10-30",
+      "last_stage": "관리",
+      "days_this_year": 32,
+      "typical_harvest_months": [],
+      "care_note": "식물추출물 기반 친환경 자재 관리"
+    },
+    {
+      "crop": "애플수박",
+      "last_date": "2026-07-09",
+      "last_stage": "현장관리",
+      "days_this_year": 27,
+      "typical_harvest_months": [
+        4,
+        5,
+        6
+      ],
+      "care_note": "식물추출물 기반 친환경 자재 관리"
+    },
+    {
+      "crop": "참두릅",
+      "last_date": "2026-04-13",
+      "last_stage": "현장관리",
+      "days_this_year": 5,
+      "typical_harvest_months": [
+        4
+      ],
+      "care_note": "식물추출물 기반 친환경 자재 관리"
+    },
+    {
+      "crop": "초당옥수수",
+      "last_date": "2026-07-02",
+      "last_stage": "현장관리",
+      "days_this_year": 14,
+      "typical_harvest_months": [],
+      "care_note": "식물추출물 기반 친환경 자재 관리"
+    },
+    {
+      "crop": "칼리플라워",
+      "last_date": "2026-10-30",
+      "last_stage": "관리",
+      "days_this_year": 18,
+      "typical_harvest_months": [],
+      "care_note": "식물추출물 기반 친환경 자재 관리"
+    },
+    {
+      "crop": "청상추",
+      "last_date": "2026-05-18",
+      "last_stage": "현장관리",
+      "days_this_year": 15,
+      "typical_harvest_months": [],
+      "care_note": "식물추출물 기반 친환경 자재 관리"
+    },
+    {
+      "crop": "포기찹",
+      "last_date": "2026-08-28",
+      "last_stage": "수확",
+      "days_this_year": 23,
+      "typical_harvest_months": [],
+      "care_note": "식물추출물 기반 친환경 자재 관리"
+    }
+  ],
+  "recent_logs": [
+    {
+      "date": "2026-10-30",
+      "crop": "칼리플라워",
+      "stage": "관리",
+      "line": "10.30 · 칼리플라워 관리"
+    },
+    {
+      "date": "2026-10-27",
+      "crop": "칼리플라워",
+      "stage": "관리",
+      "line": "10.27 · 칼리플라워 관리"
+    },
+    {
+      "date": "2026-10-24",
+      "crop": "칼리플라워",
+      "stage": "관리",
+      "line": "10.24 · 칼리플라워 관리"
+    },
+    {
+      "date": "2026-10-22",
+      "crop": "칼리플라워",
+      "stage": "관리",
+      "line": "10.22 · 칼리플라워 관리"
+    },
+    {
+      "date": "2026-10-20",
+      "crop": "양상추",
+      "stage": "관리",
+      "line": "10.20 · 양상추 관리"
+    }
+  ]
+}

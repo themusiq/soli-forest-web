@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>어떻게 키웠나요? - 솔이숲농장</title>
+  <style>
+    :root {
+      /* 명도 대비 4.5:1 이상 */
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --surface-soft: #f6f9f7;
+      --border: #d4ded7;
+      --text: #122018;      /* #fff 대비 16.4:1 */
+      --muted: #405247;     /* #fff 대비 8.2:1 */
+      --green: #143a28;     /* #fff 대비 12.8:1 */
+      --green-soft: #e6f0ea;
+      --backdrop: rgba(14, 28, 20, 0.56);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 단독 미리보기용 데모 래퍼 */
+    .demo-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .demo-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+
+    .demo-desc {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .open-btn {
+      appearance: none;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .open-btn:hover {
+      background: #1d4f37;
+    }
+
+    /* 팝업 모달 백드롭 */
+    .sf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 9999;
+    }
+
+    .sf-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    /* 모바일(390px) 한 화면 무스크롤 잡지형 카드 */
+    .sf-card {
+      width: 100%;
+      max-width: 366px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 작물 전환 바 */
+    .sf-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sf-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .sf-crop-select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 10px;
+      outline: none;
+    }
+
+    .sf-crop-select:focus {
+      border-color: var(--green);
+    }
+
+    /* 1) 상단 제목 + 친환경 배지 */
+    .sf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sf-crop-name {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .sf-eco-badge {
+      display: inline-block;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* 2) 핵심 숫자 3칸 */
+    .sf-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .sf-metric {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sf-metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .sf-metric-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    /* 3) 재배 원칙 1줄 */
+    .sf-principle {
+      border-left: 3px solid var(--green);
+      background: var(--green-soft);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .sf-principle-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 2px;
+    }
+
+    .sf-principle-text {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* 4) 최근 현장 기록 최대 3줄 */
+    .sf-logs-title {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .sf-logs {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sf-log-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #edf2ee;
+    }
+
+    .sf-log-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .sf-log-date {
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .sf-log-line {
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 5) 하단 닫기 버튼 + 서명 */
+    .sf-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .sf-close-btn {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .sf-close-btn:hover {
+      background: #1d4f37;
+    }
+
+    .sf-sign {
+      margin: 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- 홈페이지/QR 연동 미리보기 버튼 -->
+  <main class="demo-shell">
+    <h1 class="demo-title">솔이숲농장 QR 팝업 카드 미리보기</h1>
+    <p class="demo-desc">URL 뒤에 <strong>?crop=캠벨</strong>처럼 작물명을 붙여 바로 열 수도 있습니다.</p>
+    <button type="button" class="open-btn" id="openPopupBtn">어떻게 키웠나요?</button>
+  </main>
+
+  <!-- 팝업 모달 컴포넌트 -->
+  <div class="sf-modal-backdrop is-open" id="sfBackdrop" role="dialog" aria-modal="true" aria-labelledby="sfCropName">
+    <article class="sf-card" id="sfCard">
+      <div class="sf-switcher">
+        <span class="sf-kicker">어떻게 키웠나요?</span>
+        <select class="sf-crop-select" id="sfCropSelect" aria-label="작물 선택"></select>
+      </div>
+
+      <div class="sf-head">
+        <h2 class="sf-crop-name" id="sfCropName">-</h2>
+        <span class="sf-eco-badge" id="sfEcoBadge">-</span>
+      </div>
+
+      <div class="sf-metrics">
+        <div class="sf-metric">
+          <span class="sf-metric-label">누적 기록</span>
+          <span class="sf-metric-val" id="sfTotalDays">-</span>
+        </div>
+        <div class="sf-metric">
+          <span class="sf-metric-label">올해 현장</span>
+          <span class="sf-metric-val" id="sfYearDays">-</span>
+        </div>
+        <div class="sf-metric">
+          <span class="sf-metric-label">예상 수확</span>
+          <span class="sf-metric-val" id="sfHarvest">-</span>
+        </div>
+      </div>
+
+      <div class="sf-principle">
+        <div class="sf-principle-label">재배 원칙</div>
+        <p class="sf-principle-text" id="sfPrinciple">-</p>
+      </div>
+
+      <div>
+        <h3 class="sf-logs-title">최근 현장 기록</h3>
+        <ul class="sf-logs" id="sfLogs"></ul>
+      </div>
+
+      <div class="sf-foot">
+        <button type="button" class="sf-close-btn" id="sfCloseBtn">닫기</button>
+        <p class="sf-sign">솔이숲농장 · 충남 부여 · soliforest.com</p>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    // 로컬 파일(file://) 미리보기용 폴백 샘플 (서버에서는 public_status.json 자동 로드)
+    const FALLBACK_STATUS = {
+  "counters": {
+    "total_days": 425,
+    "period": "2024.01 ~ 2027.01",
+    "year": 2027,
+    "days_in_year": 40,
+    "eco_stage": "친환경농법 2년차"
+  },
+  "care_principle": "식물추출물 등 유기농업자재 성분 중심 관리",
+  "crops": [
+    {
+      "crop": "캠벨",
+      "last_date": "2026-10-28",
+      "last_stage": "수확 후 관리",
+      "days_this_year": 40,
+      "typical_harvest_months": "7~9월",
+      "care_note": "하우스 초생재배와 자연순환 방식 중심 관리"
+    },
+    {
+      "crop": "양배추",
+      "last_date": "2026-10-25",
+      "last_stage": "생육 관리",
+      "days_this_year": 24,
+      "typical_harvest_months": "4~5월",
+      "care_note": "유기농 상토 육묘 및 친환경 성분 중심 관리"
+    },
+    {
+      "crop": "칼리플라워",
+      "last_date": "2026-10-30",
+      "last_stage": "관리",
+      "days_this_year": 18,
+      "typical_harvest_months": "5~6월",
+      "care_note": "기상 데이터 기반 환기 및 수분 균형 관리"
+    },
+    {
+      "crop": "애플수박",
+      "last_date": "2026-08-19",
+      "last_stage": "수확",
+      "days_this_year": 21,
+      "typical_harvest_months": "6~8월",
+      "care_note": "착과 시기 적산온도 기록 및 친환경 관리"
+    },
+    {
+      "crop": "참두릅",
+      "last_date": "2026-05-04",
+      "last_stage": "수확",
+      "days_this_year": 12,
+      "typical_harvest_months": "4~5월",
+      "care_note": "노지 자연 생육 중심 순환 관리"
+    }
+  ],
+  "recent_logs": [
+    {
+      "date": "2026-10-30",
+      "crop": "칼리플라워",
+      "stage": "관리",
+      "line": "칼리플라워 관리"
+    },
+    {
+      "date": "2026-10-28",
+      "crop": "캠벨",
+      "stage": "관리",
+      "line": "캠벨 수확 후 잎·토양 관리"
+    },
+    {
+      "date": "2026-10-25",
+      "crop": "양배추",
+      "stage": "생육",
+      "line": "양배추 결구 상태 점검"
+    },
+    {
+      "date": "2026-10-19",
+      "crop": "캠벨",
+      "stage": "환경",
+      "line": "하우스 보온 및 환기 점검"
+    },
+    {
+      "date": "2026-10-14",
+      "crop": "양상추",
+      "stage": "정식",
+      "line": "가을 양상추 정식 완료"
+    }
+  ]
+};
+
+    let statusData = FALLBACK_STATUS;
+    let selectedCropName = '';
+
+    const backdrop = document.getElementById('sfBackdrop');
+    const openBtn = document.getElementById('openPopupBtn');
+    const closeBtn = document.getElementById('sfCloseBtn');
+    const cropSelect = document.getElementById('sfCropSelect');
+
+    function formatMMDD(dateStr) {
+      const s = String(dateStr || '').trim();
+      if (s.length >= 10) return s.slice(5, 7) + '.' + s.slice(8, 10);
+      return s;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openPopup() {
+      backdrop.classList.add('is-open');
+      closeBtn.focus();
+    }
+
+    function closePopup() {
+      backdrop.classList.remove('is-open');
+      openBtn.focus();
+    }
+
+    function renderCard() {
+      const counters = statusData.counters || {};
+      const crops = Array.isArray(statusData.crops) ? statusData.crops : [];
+      const recentLogs = Array.isArray(statusData.recent_logs) ? statusData.recent_logs : [];
+
+      if (!crops.length) return;
+      const current = crops.find((c) => c.crop === selectedCropName) || crops[0];
+      selectedCropName = current.crop;
+
+      cropSelect.innerHTML = crops
+        .map((c) => `<option value="${escapeHtml(c.crop)}" ${c.crop === current.crop ? 'selected' : ''}>${escapeHtml(c.crop)}</option>`)
+        .join('');
+
+      document.getElementById('sfCropName').textContent = current.crop;
+      const ecoStage = counters.eco_stage || '친환경농법';
+      const yr = counters.year ? ` (${counters.year})` : '';
+      document.getElementById('sfEcoBadge').textContent = `${ecoStage}${yr}`;
+
+      const totalDays = counters.total_days ?? '-';
+      const daysThisYear = current.days_this_year ?? counters.days_in_year ?? '-';
+      document.getElementById('sfTotalDays').textContent = `${totalDays}일`;
+      document.getElementById('sfYearDays').textContent = `${daysThisYear}일`;
+      document.getElementById('sfHarvest').textContent = current.typical_harvest_months || '-';
+
+      document.getElementById('sfPrinciple').textContent =
+        statusData.care_principle || current.care_note || '유기농업자재 성분 중심 관리';
+
+      // 선택 작물 기록 우선, 최대 3줄로 제한 (부족하면 전체 최근 기록으로 보완)
+      const cropLogs = recentLogs.filter((l) => l.crop === current.crop);
+      const otherLogs = recentLogs.filter((l) => l.crop !== current.crop);
+      const picked = [...cropLogs, ...otherLogs].slice(0, 3);
+
+      const logsEl = document.getElementById('sfLogs');
+      if (!picked.length) {
+        logsEl.innerHTML = `<li class="sf-log-item"><span class="sf-log-line">최근 기록을 준비 중입니다.</span></li>`;
+      } else {
+        logsEl.innerHTML = picked
+          .map((item) => {
+            const text = item.line || `${item.crop || ''} ${item.stage || ''}`.trim();
+            return `
+              <li class="sf-log-item">
+                <span class="sf-log-date">${escapeHtml(formatMMDD(item.date))}</span>
+                <span class="sf-log-line">${escapeHtml(text)}</span>
+              </li>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    async function loadStatus() {
+      const paths = ['../data/public_status.json', './data/public_status.json', '/data/public_status.json'];
+      for (const path of paths) {
+        try {
+          const res = await fetch(path, { cache: 'no-store' });
+          if (res.ok) {
+            statusData = await res.json();
+            break;
+          }
+        } catch (_) {
+          // 다음 경로 또는 폴백 사용
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const queryCrop = params.get('crop');
+      if (queryCrop) selectedCropName = queryCrop;
+
+      renderCard();
+    }
+
+    cropSelect.addEventListener('change', (e) => {
+      selectedCropName = e.target.value;
+      renderCard();
+    });
+
+    openBtn.addEventListener('click', openPopup);
+    closeBtn.addEventListener('click', closePopup);
+
+    // 배경 클릭 시 닫기
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closePopup();
+    });
+
+    // ESC 키로 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+        closePopup();
+      }
+    });
+
+    loadStatus();
+  </script>
+</body>
+</html>
