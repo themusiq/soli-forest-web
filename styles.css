@@ -1241,6 +1241,20 @@ html.reveal-ready .reveal.is-in{
   white-space:nowrap; text-decoration:underline; text-underline-offset:3px;
 }
 .farm-pulse:hover .farm-pulse-cta{ color:var(--text); }
+@media (max-width:719px){
+  .ship-alert-inner{ padding-block:8px; gap:2px var(--sp-3); }
+  .ship-alert-note{ font-size:13px; line-height:1.45; }
+  .ship-alert-link{ min-height:36px; font-size:13px; }
+  .farm-pulse-inner{ padding-block:8px; gap:8px; align-items:flex-start; }
+  .farm-pulse-main{ align-items:flex-start; }
+  .farm-pulse-tag{ margin-top:2px; }
+  .farm-pulse-text{
+    white-space:normal; display:-webkit-box;
+    -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    line-height:1.45;
+  }
+  .farm-pulse-cta{ display:none; }
+}
 
 /* crops.html public_status.json 기반 작물별 최근 기록 1줄 배지 */
 .crop-live-meta{
