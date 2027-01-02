@@ -601,6 +601,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .story-head{ padding-bottom:clamp(28px, 5vw, 72px); }
 .story-head-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-5); align-items:end; }
 .story-head-text{ min-width:0; }
+.story-head-text .page-lead{
+  font-family:var(--font-sans); font-size:clamp(15px, 1.3vw, 17px);
+  font-weight:400; line-height:1.72; letter-spacing:-.01em;
+  color:var(--quiet); max-width:34ch;
+}
 .story-lead-photo{
   margin:0; overflow:hidden; background:var(--fill);
   display:flex; flex-direction:column;
