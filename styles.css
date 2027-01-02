@@ -683,6 +683,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 
 .card.prose h3 + p{ margin-top:var(--sp-2); }
 .card.prose p + p{ margin-top:var(--sp-3); }
+.prose strong, .faq-item p strong{ color:var(--text); font-weight:700; }
+.hl{
+  color:var(--text); font-weight:700;
+  background:linear-gradient(transparent 56%, var(--salad-soft) 56%);
+  padding:0 .12em; border-radius:2px;
+}
+:root[data-theme="dark"] .hl{
+  background:linear-gradient(transparent 56%, rgba(94, 135, 103, .35) 56%);
+}
 .card p.placeholder{
   margin-top:var(--sp-3); padding:12px 16px; border-radius:var(--r-inner);
   background:var(--note-bg); color:var(--note-ink);
