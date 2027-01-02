@@ -742,7 +742,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   padding-block:var(--sp-3);
 }
 .cal-row + .cal-row{ border-top:1px solid var(--line); }
-.cal-name{ font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700; letter-spacing:-.01em; line-height:1.4; }
+.cal-name{ display:flex; align-items:center; gap:10px; font-family:var(--font-serif); font-size:var(--fs-3); font-weight:700; letter-spacing:-.01em; line-height:1.4; min-width:0; }
+.cal-name > span{ min-width:0; }
+.cal-thumb{
+  width:40px; height:40px; flex:none; object-fit:cover;
+  border-radius:8px; background:#F8FBF8; border:1px solid var(--line);
+}
+:root[data-theme="dark"] .cal-thumb{ opacity:.92; }
 .cal-name small{
   display:block; font-family:var(--font-sans); font-size:var(--fs-1); font-weight:600;
   color:var(--quiet); letter-spacing:0;
