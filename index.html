@@ -253,5 +253,37 @@
     .catch(function(){});
 })();
 </script>
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var arts=[].slice.call(document.querySelectorAll('.bg-art'));
+  if(!arts.length) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight || 800;
+    for(var i=0; i<arts.length; i++){
+      var el=arts[i];
+      var host=el.parentElement;
+      if(!host) continue;
+      var r=host.getBoundingClientRect();
+      if(r.bottom < -120 || r.top > vh + 120) continue;
+      var center=r.top + r.height * 0.5;
+      var p=(center - vh * 0.5) / (vh * 0.8 + r.height * 0.5);
+      if(p < -1) p=-1;
+      if(p > 1) p=1;
+      var dir=el.classList.contains('bg-art--bl') ? -1 : 1;
+      el.style.setProperty('--bg-art-y', (p * 26).toFixed(1) + 'px');
+      el.style.setProperty('--bg-art-r', (p * 3.5 * dir).toFixed(2) + 'deg');
+    }
+  }
+  function onScroll(){
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  }
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+</script>
 </body>
 </html>
