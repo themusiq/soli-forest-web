@@ -72,11 +72,11 @@
     </p>
   </div>
 </aside>
-  <a class="farm-pulse" href="popup-card/" aria-label="솔이숲농장 현장 기록 요약 — 눌러서 어떻게 키웠나요? 보기">
+  <a class="farm-pulse" href="popup-card/" aria-label="솔이숲농장 실제 구매 후기 — 눌러서 어떻게 키웠나요? 보기">
     <div class="wrap farm-pulse-inner">
       <span class="farm-pulse-main">
-        <span class="farm-pulse-tag">현장 기록</span>
-        <span class="farm-pulse-text" id="farm-pulse-text">2026년 현장 기록 173일 (누적 425일) · 친환경농법 2년차</span>
+        <span class="farm-pulse-tag">구매 후기</span>
+        <span class="farm-pulse-text" id="farm-pulse-text">보라색 콜리플라워 · ★5 · 야채들이 싱싱하고 친절하셔요:)</span>
       </span>
       <span class="farm-pulse-cta">어떻게 키웠나요? →</span>
     </div>
@@ -212,23 +212,24 @@
   var el=document.getElementById('farm-pulse-text');
   if(!el) return;
   var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  fetch('data/public_status.json', { cache: 'no-cache' })
+  fetch('data/reviews.json', { cache: 'no-cache' })
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(d){
-      if(!d || !d.counters) return;
-      var c=d.counters;
-      var items=[c.year + '년 현장 기록 ' + c.days_in_year + '일 (누적 ' + c.total_days + '일) · ' + (c.eco_stage || '친환경농법 2년차')];
+      if(!d || !Array.isArray(d.reviews)) return;
       var seen={};
-      (d.recent_logs || []).forEach(function(log){
-        if(!log || !log.line || !log.crop) return;
-        if(seen[log.crop]) return;
-        seen[log.crop]=true;
-        if(items.length < 3) items.push('최근 기록 · ' + log.line);
+      var items=[];
+      d.reviews.forEach(function(s){
+        var t=String(s || '').trim();
+        if(!t || seen[t] || t.length > 48) return;
+        seen[t]=true;
+        items.push(t);
       });
-      if(items.length < 3 && d.care_principle) items.push(d.care_principle);
-      el.textContent=items[0];
+      if(!items.length) return;
+      // 방문마다 다른 첫 후기로 시작(가볍게 섞어 반복감 줄이기)
+      var idx=Math.floor(Math.random() * items.length);
+      el.textContent=items[idx];
       if(items.length < 2 || reduce) return;
-      var idx=0, timer=null;
+      var timer=null;
       function next(){
         el.classList.add('is-fading');
         setTimeout(function(){
@@ -237,7 +238,7 @@
           el.classList.remove('is-fading');
         }, 240);
       }
-      function start(){ if(!timer) timer=setInterval(next, 4000); }
+      function start(){ if(!timer) timer=setInterval(next, 4200); }
       function stop(){ if(timer){ clearInterval(timer); timer=null; } }
       start();
       document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
