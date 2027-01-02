@@ -317,5 +317,43 @@ var ROTATE_DWELL_MS = 3500, ROTATE_EVERY_MS = 4100;
   }); }
 })();
 </script>
+<script>
+(function(){
+  var MAP={
+    lettuce: '양상추',
+    cabbage: '양배추',
+    watermelon: '애플수박',
+    grape: '캠벨',
+    'cauliflower-white': '칼리플라워',
+    'cauliflower-purple': '칼리플라워'
+  };
+  fetch('data/public_status.json', { cache: 'no-cache' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d || !Array.isArray(d.crops)) return;
+      var byCrop={};
+      d.crops.forEach(function(item){ if(item && item.crop) byCrop[item.crop]=item; });
+      Object.keys(MAP).forEach(function(id){
+        var card=document.getElementById(id);
+        var info=byCrop[MAP[id]];
+        if(!card || !info || !info.last_date) return;
+        var body=card.querySelector('.crop-tile-body');
+        if(!body || body.querySelector('.crop-live-meta')) return;
+        var md=String(info.last_date).slice(5).replace('-', '.');
+        var span=document.createElement('span');
+        span.className='crop-live-meta';
+        var dot=document.createElement('span');
+        dot.className='crop-live-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        span.appendChild(dot);
+        var txt='최근 ' + (info.last_stage || '관리') + ' ' + md;
+        if(info.days_this_year) txt += ' · ' + info.days_this_year + '일 기록';
+        span.appendChild(document.createTextNode(txt));
+        body.appendChild(span);
+      });
+    })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>
